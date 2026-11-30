@@ -5,9 +5,11 @@ import '../data/player_photos.dart';
 import '../data/players.dart';
 import '../engine/engine.dart' as E;
 import '../engine/models.dart';
+import '../platform/screen_secure.dart';
 import '../state/match_controller.dart';
 import '../theme/usa94_theme.dart';
 import '../widgets/pass_phone_banner.dart';
+import '../widgets/player_portrait.dart';
 import '../widgets/scoreboard.dart';
 import '../widgets/secret_card.dart';
 
@@ -26,7 +28,14 @@ class _MatchScreenState extends State<MatchScreen> {
   bool _phoneReady = false;
 
   @override
+  void initState() {
+    super.initState();
+    ScreenSecure.setEnabled(true);
+  }
+
+  @override
   void dispose() {
+    ScreenSecure.setEnabled(false);
     _hintCtrl.dispose();
     super.dispose();
   }
@@ -51,17 +60,21 @@ class _MatchScreenState extends State<MatchScreen> {
             ),
             const Spacer(),
             Container(
-              padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
+              padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
               decoration: BoxDecoration(
-                color: Usa94Colors.paper,
-                borderRadius: BorderRadius.circular(5),
-                border: Border.all(color: Usa94Colors.ink),
+                color: Usa94Colors.surface,
+                borderRadius: BorderRadius.circular(20),
+                border: Border.all(color: Usa94Colors.line),
               ),
               child: Text(
                 match.phase == 'finished'
                     ? 'النتيجة'
                     : 'الجولة ${match.current?.number ?? ''}',
-                style: const TextStyle(fontWeight: FontWeight.w700),
+                style: const TextStyle(
+                  fontWeight: FontWeight.w700,
+                  color: Usa94Colors.lime,
+                  fontSize: 12,
+                ),
               ),
             ),
             TextButton(
@@ -164,17 +177,21 @@ class _MatchScreenState extends State<MatchScreen> {
     final bg = active
         ? Usa94Colors.royal
         : done
-            ? const Color(0xFFF8E5B6)
+            ? Usa94Colors.surface
             : Usa94Colors.paper;
-    final fg = active ? Usa94Colors.paper : Usa94Colors.ink;
+    final fg = active
+        ? Usa94Colors.ink
+        : done
+            ? Usa94Colors.lime
+            : Usa94Colors.muted;
     return Expanded(
       child: Container(
         padding: const EdgeInsets.symmetric(vertical: 10, horizontal: 8),
         decoration: BoxDecoration(
           color: bg,
-          borderRadius: BorderRadius.circular(5),
+          borderRadius: BorderRadius.circular(10),
           border: Border.all(
-            color: active ? Usa94Colors.ink : const Color(0xFFC4CCDC),
+            color: active ? Usa94Colors.lime : Usa94Colors.line,
           ),
         ),
         child: Text(
@@ -196,12 +213,21 @@ class _MatchScreenState extends State<MatchScreen> {
     final starter = match.config.teams[match.current!.turn].name;
     return Column(
       children: [
-        const Icon(Icons.sports, color: Usa94Colors.royal, size: 48),
-        const SizedBox(height: 12),
+        Container(
+          width: 72,
+          height: 72,
+          decoration: BoxDecoration(
+            shape: BoxShape.circle,
+            color: Usa94Colors.royal.withValues(alpha: 0.25),
+            border: Border.all(color: Usa94Colors.lime.withValues(alpha: 0.45)),
+          ),
+          child: const Icon(Icons.sports, color: Usa94Colors.lime, size: 36),
+        ),
+        const SizedBox(height: 14),
         const Text(
           'السر صار مع الاثنين',
           style: TextStyle(
-            color: Usa94Colors.red,
+            color: Usa94Colors.lime,
             fontWeight: FontWeight.w700,
           ),
         ),
@@ -218,16 +244,14 @@ class _MatchScreenState extends State<MatchScreen> {
         ),
         const SizedBox(height: 18),
         ...List.generate(2, (i) {
+          final accent = i == 0 ? Usa94Colors.royal : Usa94Colors.red;
           return Container(
             margin: const EdgeInsets.only(bottom: 10),
             padding: const EdgeInsets.all(14),
             decoration: BoxDecoration(
-              color: i == 0 ? const Color(0xFFE9EDFB) : const Color(0xFFF9E9E6),
-              borderRadius: BorderRadius.circular(8),
-              border: Border.all(
-                color:
-                    i == 0 ? const Color(0xFFAABDE9) : const Color(0xFFE8B7BA),
-              ),
+              color: Usa94Colors.paper,
+              borderRadius: BorderRadius.circular(14),
+              border: Border.all(color: accent.withValues(alpha: 0.45)),
             ),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -235,7 +259,7 @@ class _MatchScreenState extends State<MatchScreen> {
                 Text(
                   match.config.teams[i].name,
                   style: TextStyle(
-                    color: i == 0 ? Usa94Colors.royal : Usa94Colors.red,
+                    color: i == 0 ? Usa94Colors.lime : Usa94Colors.red,
                     fontWeight: FontWeight.w800,
                   ),
                 ),
@@ -284,8 +308,8 @@ class _MatchScreenState extends State<MatchScreen> {
           padding: const EdgeInsets.all(16),
           decoration: BoxDecoration(
             color: Usa94Colors.paper,
-            borderRadius: BorderRadius.circular(10),
-            border: Border.all(color: Usa94Colors.ink),
+            borderRadius: BorderRadius.circular(16),
+            border: Border.all(color: Usa94Colors.line),
           ),
           child: Row(
             children: [
@@ -304,10 +328,9 @@ class _MatchScreenState extends State<MatchScreen> {
                 style: TextStyle(
                   fontSize: 36,
                   fontWeight: FontWeight.w900,
-                  fontStyle: FontStyle.italic,
                   color: (left != null && left <= 15)
                       ? Usa94Colors.red
-                      : Usa94Colors.ink,
+                      : Usa94Colors.lime,
                 ),
               ),
             ],
@@ -318,8 +341,9 @@ class _MatchScreenState extends State<MatchScreen> {
           Container(
             padding: const EdgeInsets.all(20),
             decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(10),
-              border: Border.all(color: Usa94Colors.royal),
+              color: Usa94Colors.paper,
+              borderRadius: BorderRadius.circular(16),
+              border: Border.all(color: Usa94Colors.lime.withValues(alpha: 0.4)),
             ),
             child: Column(
               children: [
@@ -339,19 +363,9 @@ class _MatchScreenState extends State<MatchScreen> {
           Container(
             padding: const EdgeInsets.all(18),
             decoration: BoxDecoration(
-              color: c.turn == 0
-                  ? const Color(0xFFE7ECFB)
-                  : const Color(0xFFF9E8E5),
-              borderRadius: BorderRadius.circular(12),
-              border: Border(
-                top: BorderSide(color: teamColor, width: 5),
-                left: const BorderSide(color: Usa94Colors.ink),
-                right: const BorderSide(color: Usa94Colors.ink),
-                bottom: const BorderSide(color: Usa94Colors.ink),
-              ),
-              boxShadow: const [
-                BoxShadow(color: Color(0xFFCAD3EC), offset: Offset(4, 4)),
-              ],
+              color: Usa94Colors.paper,
+              borderRadius: BorderRadius.circular(16),
+              border: Border.all(color: teamColor.withValues(alpha: 0.5)),
             ),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -359,7 +373,7 @@ class _MatchScreenState extends State<MatchScreen> {
                 Text(
                   'دور فريق ${match.config.teams[c.turn].name}',
                   style: TextStyle(
-                    color: teamColor,
+                    color: c.turn == 0 ? Usa94Colors.lime : Usa94Colors.red,
                     fontWeight: FontWeight.w900,
                     fontSize: 22,
                   ),
@@ -410,9 +424,6 @@ class _MatchScreenState extends State<MatchScreen> {
                   .map(
                     (h) => Chip(
                       label: Text(h.word.isEmpty ? '—' : h.word),
-                      backgroundColor: h.team == 0
-                          ? const Color(0xFFE3E9FA)
-                          : const Color(0xFFF9DFDF),
                     ),
                   )
                   .toList(),
@@ -429,6 +440,7 @@ class _MatchScreenState extends State<MatchScreen> {
             child: ElevatedButton(
               style: ElevatedButton.styleFrom(
                 backgroundColor: Usa94Colors.royal,
+                foregroundColor: Usa94Colors.ink,
               ),
               onPressed: () => ctrl.award(0),
               child: Text(
@@ -443,6 +455,7 @@ class _MatchScreenState extends State<MatchScreen> {
             child: ElevatedButton(
               style: ElevatedButton.styleFrom(
                 backgroundColor: Usa94Colors.red,
+                foregroundColor: Usa94Colors.ink,
               ),
               onPressed: () => ctrl.award(1),
               child: Text(
@@ -474,7 +487,7 @@ class _MatchScreenState extends State<MatchScreen> {
         Icon(
           won ? Icons.emoji_events : Icons.timer,
           size: 48,
-          color: won ? Usa94Colors.gold : Usa94Colors.ink,
+          color: won ? Usa94Colors.lime : Usa94Colors.muted,
         ),
         const SizedBox(height: 10),
         Text(
@@ -486,7 +499,7 @@ class _MatchScreenState extends State<MatchScreen> {
                       ? 'خلص الوقت'
                       : 'بدون نقاط هالجولة',
           style: const TextStyle(
-            color: Usa94Colors.red,
+            color: Usa94Colors.lime,
             fontWeight: FontWeight.w700,
           ),
         ),
@@ -506,25 +519,17 @@ class _MatchScreenState extends State<MatchScreen> {
           padding: const EdgeInsets.all(16),
           decoration: BoxDecoration(
             color: Usa94Colors.paper,
-            borderRadius: BorderRadius.circular(8),
-            border: const Border(
-              top: BorderSide(color: Usa94Colors.red, width: 5),
-              left: BorderSide(color: Usa94Colors.ink),
-              right: BorderSide(color: Usa94Colors.ink),
-              bottom: BorderSide(color: Usa94Colors.ink),
-            ),
+            borderRadius: BorderRadius.circular(16),
+            border: Border.all(color: Usa94Colors.line),
           ),
           child: Column(
             children: [
               const Text('اللاعب كان'),
               if (photo != null) ...[
-                const SizedBox(height: 10),
-                ClipRRect(
-                  borderRadius: BorderRadius.circular(8),
-                  child: Image.asset(photo, height: 140, fit: BoxFit.cover),
-                ),
+                const SizedBox(height: 12),
+                PlayerPortrait(assetPath: photo, size: 140),
               ],
-              const SizedBox(height: 10),
+              const SizedBox(height: 12),
               Text(
                 match.current!.player.name,
                 style: const TextStyle(
@@ -532,7 +537,10 @@ class _MatchScreenState extends State<MatchScreen> {
                   fontWeight: FontWeight.w900,
                 ),
               ),
-              Text(difficulty),
+              Text(
+                difficulty,
+                style: const TextStyle(color: Usa94Colors.muted),
+              ),
             ],
           ),
         ),
@@ -570,7 +578,7 @@ class _MatchScreenState extends State<MatchScreen> {
 
     return Column(
       children: [
-        const Icon(Icons.emoji_events, size: 64, color: Usa94Colors.gold),
+        const Icon(Icons.emoji_events, size: 64, color: Usa94Colors.lime),
         const SizedBox(height: 12),
         Text(
           title,
@@ -584,6 +592,7 @@ class _MatchScreenState extends State<MatchScreen> {
           style: const TextStyle(
             fontSize: 22,
             fontWeight: FontWeight.w800,
+            color: Usa94Colors.lime,
           ),
         ),
         const SizedBox(height: 8),

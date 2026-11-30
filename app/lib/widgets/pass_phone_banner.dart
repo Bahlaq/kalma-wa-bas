@@ -23,48 +23,73 @@ class PassPhoneBanner extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       width: double.infinity,
-      padding: const EdgeInsets.fromLTRB(20, 28, 20, 24),
+      padding: const EdgeInsets.fromLTRB(22, 28, 22, 24),
       decoration: BoxDecoration(
-        color: Usa94Colors.royal,
-        borderRadius: BorderRadius.circular(14),
-        border: Border.all(color: Usa94Colors.ink, width: 2),
-        boxShadow: const [
-          BoxShadow(color: Usa94Colors.ink, offset: Offset(6, 6)),
-        ],
+        gradient: const LinearGradient(
+          begin: Alignment.topRight,
+          end: Alignment.bottomLeft,
+          colors: [Usa94Colors.blueDeep, Usa94Colors.royal, Color(0xFF0C5A38)],
+        ),
+        borderRadius: BorderRadius.circular(20),
+        border: Border.all(color: Usa94Colors.lime.withValues(alpha: 0.35)),
       ),
       child: Column(
         children: [
-          Text(
-            stepLabel,
-            style: const TextStyle(
-              color: Usa94Colors.gold,
-              fontWeight: FontWeight.w800,
-              letterSpacing: 0.5,
+          Container(
+            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 5),
+            decoration: BoxDecoration(
+              color: Usa94Colors.bg.withValues(alpha: 0.35),
+              borderRadius: BorderRadius.circular(20),
+            ),
+            child: Text(
+              stepLabel,
+              style: const TextStyle(
+                color: Usa94Colors.lime,
+                fontWeight: FontWeight.w800,
+                letterSpacing: 0.4,
+                fontSize: 12,
+              ),
+            ),
+          ),
+          const SizedBox(height: 18),
+          Container(
+            width: 64,
+            height: 64,
+            decoration: BoxDecoration(
+              shape: BoxShape.circle,
+              color: Usa94Colors.bg.withValues(alpha: 0.3),
+              border: Border.all(color: Usa94Colors.lime.withValues(alpha: 0.5)),
+            ),
+            child: const Icon(
+              Icons.phone_android,
+              color: Usa94Colors.lime,
+              size: 32,
             ),
           ),
           const SizedBox(height: 16),
-          const Icon(Icons.phone_android, color: Usa94Colors.paper, size: 52),
-          const SizedBox(height: 16),
-          const Text(
+          Text(
             'أعطِ التلفون لـ',
-            style: TextStyle(color: Color(0xFFD0DAF9), fontSize: 16),
+            style: TextStyle(
+              color: Usa94Colors.ink.withValues(alpha: 0.75),
+              fontSize: 16,
+            ),
           ),
           const SizedBox(height: 6),
           Text(
             holderName,
             textAlign: TextAlign.center,
             style: const TextStyle(
-              color: Usa94Colors.paper,
+              color: Usa94Colors.ink,
               fontSize: 36,
               fontWeight: FontWeight.w900,
-              height: 1.2,
+              height: 1.15,
             ),
           ),
           const SizedBox(height: 10),
           Text(
             'من فريق $teamName',
             style: const TextStyle(
-              color: Usa94Colors.gold,
+              color: Usa94Colors.lime,
               fontWeight: FontWeight.w700,
               fontSize: 16,
             ),
@@ -73,17 +98,15 @@ class PassPhoneBanner extends StatelessWidget {
           Text(
             'خلي $guesserName يبعد نظره عن الشاشة',
             textAlign: TextAlign.center,
-            style: const TextStyle(color: Color(0xFFD0DAF9), height: 1.5),
+            style: TextStyle(
+              color: Usa94Colors.ink.withValues(alpha: 0.7),
+              height: 1.5,
+            ),
           ),
           const SizedBox(height: 24),
           SizedBox(
             width: double.infinity,
             child: ElevatedButton(
-              style: ElevatedButton.styleFrom(
-                backgroundColor: Usa94Colors.gold,
-                foregroundColor: Usa94Colors.ink,
-                minimumSize: const Size.fromHeight(52),
-              ),
               onPressed: onReady,
               child: Text(
                 'التلفون مع $holderName — يلا',

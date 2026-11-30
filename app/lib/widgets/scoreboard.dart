@@ -13,33 +13,41 @@ class Scoreboard extends StatelessWidget {
     return Container(
       decoration: BoxDecoration(
         color: Usa94Colors.paper,
-        borderRadius: BorderRadius.circular(10),
-        border: Border.all(color: Usa94Colors.ink),
-        boxShadow: const [
-          BoxShadow(color: Color(0xFFD5DCEC), offset: Offset(4, 4)),
-        ],
+        borderRadius: BorderRadius.circular(16),
+        border: Border.all(color: Usa94Colors.line),
       ),
       child: Column(
         children: [
           Container(
-            height: 4,
+            height: 3,
             decoration: const BoxDecoration(
               gradient: LinearGradient(
-                colors: [Usa94Colors.red, Usa94Colors.royal],
+                colors: [Usa94Colors.lime, Usa94Colors.royal, Usa94Colors.lime],
               ),
+              borderRadius: BorderRadius.vertical(top: Radius.circular(16)),
             ),
           ),
           Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
+            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 16),
             child: Row(
               children: [
                 Expanded(child: _team(0)),
-                Text(
-                  '${match.scores[0]} : ${match.scores[1]}',
-                  style: const TextStyle(
-                    fontSize: 28,
-                    fontWeight: FontWeight.w900,
-                    fontStyle: FontStyle.italic,
+                Container(
+                  padding:
+                      const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
+                  decoration: BoxDecoration(
+                    color: Usa94Colors.surface,
+                    borderRadius: BorderRadius.circular(12),
+                    border: Border.all(color: Usa94Colors.line),
+                  ),
+                  child: Text(
+                    '${match.scores[0]}  —  ${match.scores[1]}',
+                    style: const TextStyle(
+                      fontSize: 26,
+                      fontWeight: FontWeight.w900,
+                      color: Usa94Colors.lime,
+                      letterSpacing: 1,
+                    ),
                   ),
                 ),
                 Expanded(child: _team(1)),
@@ -59,16 +67,17 @@ class Scoreboard extends StatelessWidget {
           i == 0 ? CrossAxisAlignment.start : CrossAxisAlignment.end,
       children: [
         Container(
-          padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+          padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
           decoration: BoxDecoration(
-            color: color,
+            color: color.withValues(alpha: 0.2),
             borderRadius: BorderRadius.circular(8),
+            border: Border.all(color: color.withValues(alpha: 0.5)),
           ),
           child: Text(
             team.name,
-            style: const TextStyle(
-              color: Usa94Colors.paper,
-              fontWeight: FontWeight.w700,
+            style: TextStyle(
+              color: color == Usa94Colors.royal ? Usa94Colors.lime : Usa94Colors.red,
+              fontWeight: FontWeight.w800,
               fontSize: 12,
             ),
           ),

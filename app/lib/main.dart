@@ -7,6 +7,7 @@ import 'screens/match_screen.dart';
 import 'screens/setup_screen.dart';
 import 'state/match_controller.dart';
 import 'theme/usa94_theme.dart';
+import 'widgets/stadium_backdrop.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -54,14 +55,25 @@ class ShellScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final ctrl = context.watch<MatchController>();
     return Scaffold(
+      backgroundColor: Usa94Colors.bg,
       appBar: AppBar(
         title: Row(
           children: [
-            Image.asset(
-              'assets/icons/app-icon-192.png',
-              width: 36,
-              height: 36,
-              errorBuilder: (_, __, ___) => const Icon(Icons.sports_soccer),
+            Container(
+              width: 38,
+              height: 38,
+              decoration: BoxDecoration(
+                borderRadius: BorderRadius.circular(10),
+                gradient: const LinearGradient(
+                  colors: [Usa94Colors.royal, Usa94Colors.blueDeep],
+                ),
+                border: Border.all(color: Usa94Colors.lime.withValues(alpha: 0.4)),
+              ),
+              child: const Icon(
+                Icons.sports_soccer,
+                color: Usa94Colors.lime,
+                size: 22,
+              ),
             ),
             const SizedBox(width: 10),
             const Column(
@@ -73,19 +85,19 @@ class ShellScreen extends StatelessWidget {
                       TextSpan(text: 'كلمة '),
                       TextSpan(
                         text: 'وبس',
-                        style: TextStyle(color: Usa94Colors.red),
+                        style: TextStyle(color: Usa94Colors.lime),
                       ),
                     ],
                   ),
                   style: TextStyle(fontWeight: FontWeight.w900, fontSize: 20),
                 ),
                 Text(
-                  'THE ONE-WORD CUP',
+                  'PARTY FOOTBALL',
                   style: TextStyle(
-                    fontSize: 8,
-                    letterSpacing: 1.2,
+                    fontSize: 9,
+                    letterSpacing: 1.4,
                     color: Usa94Colors.muted,
-                    fontWeight: FontWeight.w600,
+                    fontWeight: FontWeight.w700,
                   ),
                 ),
               ],
@@ -94,44 +106,53 @@ class ShellScreen extends StatelessWidget {
         ),
         actions: [
           Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 8),
+            padding: const EdgeInsets.symmetric(horizontal: 12),
             child: Center(
-              child: Text(
-                'USA • 1994',
-                style: TextStyle(
-                  color: Usa94Colors.royal,
-                  fontWeight: FontWeight.w800,
-                  fontSize: 11,
-                  letterSpacing: 1,
+              child: Container(
+                padding:
+                    const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
+                decoration: BoxDecoration(
+                  color: Usa94Colors.surface,
+                  borderRadius: BorderRadius.circular(20),
+                  border: Border.all(color: Usa94Colors.line),
+                ),
+                child: const Text(
+                  'ملعب',
+                  style: TextStyle(
+                    color: Usa94Colors.lime,
+                    fontWeight: FontWeight.w800,
+                    fontSize: 11,
+                  ),
                 ),
               ),
             ),
           ),
         ],
         bottom: PreferredSize(
-          preferredSize: const Size.fromHeight(7),
+          preferredSize: const Size.fromHeight(2),
           child: Container(
-            height: 7,
+            height: 2,
             decoration: const BoxDecoration(
               gradient: LinearGradient(
                 colors: [
+                  Colors.transparent,
+                  Usa94Colors.lime,
                   Usa94Colors.royal,
-                  Usa94Colors.royal,
-                  Usa94Colors.paper,
-                  Usa94Colors.red,
-                  Usa94Colors.red,
+                  Usa94Colors.lime,
+                  Colors.transparent,
                 ],
-                stops: [0, 0.45, 0.48, 0.52, 1],
               ),
             ),
           ),
         ),
       ),
-      body: switch (ctrl.view) {
-        AppView.home => const HomeScreen(),
-        AppView.setup => const SetupScreen(),
-        AppView.match => const MatchScreen(),
-      },
+      body: StadiumBackdrop(
+        child: switch (ctrl.view) {
+          AppView.home => const HomeScreen(),
+          AppView.setup => const SetupScreen(),
+          AppView.match => const MatchScreen(),
+        },
+      ),
     );
   }
 }

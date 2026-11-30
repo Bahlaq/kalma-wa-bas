@@ -13,51 +13,52 @@ class HomeScreen extends StatelessWidget {
     final active = ctrl.hasActiveMatch;
 
     return ListView(
-      padding: const EdgeInsets.fromLTRB(20, 24, 20, 40),
+      padding: const EdgeInsets.fromLTRB(20, 28, 20, 40),
       children: [
         const Text(
-          'بروح مونديال أمريكا ٩٤',
+          'لعبة جماعية على جهاز واحد',
           style: TextStyle(
-            color: Usa94Colors.red,
+            color: Usa94Colors.lime,
             fontWeight: FontWeight.w700,
-            fontSize: 12,
+            fontSize: 13,
+            letterSpacing: 0.3,
           ),
         ),
-        const SizedBox(height: 12),
+        const SizedBox(height: 14),
         const Text.rich(
           TextSpan(
             style: TextStyle(
-              fontSize: 40,
+              fontSize: 38,
               fontWeight: FontWeight.w900,
-              height: 1.5,
+              height: 1.35,
               color: Usa94Colors.ink,
             ),
             children: [
               TextSpan(text: 'كلمة '),
               TextSpan(
                 text: 'واحدة.',
-                style: TextStyle(color: Usa94Colors.royal),
+                style: TextStyle(color: Usa94Colors.lime),
               ),
-              TextSpan(text: '\nوحماس '),
+              TextSpan(text: '\nحماس '),
               TextSpan(
-                text: 'مونديال.',
+                text: 'الملعب.',
                 style: TextStyle(color: Usa94Colors.royal),
               ),
             ],
           ),
         ),
-        const SizedBox(height: 12),
+        const SizedBox(height: 14),
         const Text(
           'فريقان × شخصان. واحد يشوف اللاعب ويعطي تلميح، والثاني يحزر. تتناوبون لحد ما أحد يحزر — وأول من يتجاوز ١٠ يفوز.',
           style: TextStyle(
-            color: Color(0xFF5E6A83),
-            height: 1.9,
+            color: Usa94Colors.muted,
+            height: 1.85,
             fontSize: 14,
           ),
         ),
         const SizedBox(height: 28),
         SizedBox(
-          height: 52,
+          height: 54,
           child: ElevatedButton(
             onPressed: () {
               if (active) {
@@ -80,8 +81,8 @@ class HomeScreen extends StatelessWidget {
             padding: const EdgeInsets.all(14),
             decoration: BoxDecoration(
               color: Usa94Colors.paper,
-              borderRadius: BorderRadius.circular(8),
-              border: Border.all(color: Usa94Colors.ink),
+              borderRadius: BorderRadius.circular(14),
+              border: Border.all(color: Usa94Colors.line),
             ),
             child: Row(
               children: [
@@ -89,7 +90,7 @@ class HomeScreen extends StatelessWidget {
                   width: 10,
                   height: 10,
                   decoration: const BoxDecoration(
-                    color: Usa94Colors.red,
+                    color: Usa94Colors.lime,
                     shape: BoxShape.circle,
                   ),
                 ),
@@ -108,7 +109,7 @@ class HomeScreen extends StatelessWidget {
             padding: EdgeInsets.only(top: 16),
             child: Text(
               'جهاز واحد.\nمرّر التلفون بالاسم.',
-              style: TextStyle(color: Color(0xFF7D6B60), height: 1.5),
+              style: TextStyle(color: Usa94Colors.muted, height: 1.5),
             ),
           ),
         const SizedBox(height: 28),
@@ -127,11 +128,8 @@ class HomeScreen extends StatelessWidget {
       padding: const EdgeInsets.all(18),
       decoration: BoxDecoration(
         color: Usa94Colors.paper,
-        borderRadius: BorderRadius.circular(12),
-        border: Border.all(color: Usa94Colors.ink, width: 2),
-        boxShadow: const [
-          BoxShadow(color: Usa94Colors.ink, offset: Offset(5, 5)),
-        ],
+        borderRadius: BorderRadius.circular(16),
+        border: Border.all(color: Usa94Colors.line),
       ),
       child: const Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -139,17 +137,17 @@ class HomeScreen extends StatelessWidget {
           Text(
             'بسرعة',
             style: TextStyle(
-              color: Usa94Colors.red,
+              color: Usa94Colors.lime,
               fontWeight: FontWeight.w800,
             ),
           ),
-          SizedBox(height: 10),
+          SizedBox(height: 12),
           Text('١) سجّلوا فريقين وأربعة أسماء'),
-          SizedBox(height: 6),
+          SizedBox(height: 8),
           Text('٢) مرّروا التلفون للي بيشوف اللاعب'),
-          SizedBox(height: 6),
+          SizedBox(height: 8),
           Text('٣) كلمة… تخمينة… وتناوبوا'),
-          SizedBox(height: 6),
+          SizedBox(height: 8),
           Text('٤) أول فريق يتجاوز ١٠ يفوز'),
         ],
       ),

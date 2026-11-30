@@ -96,9 +96,9 @@ class _SetupScreenState extends State<SetupScreen> {
         const Text(
           'قبل صافرة البداية',
           style: TextStyle(
-            color: Usa94Colors.red,
+            color: Usa94Colors.lime,
             fontWeight: FontWeight.w700,
-            fontSize: 12,
+            fontSize: 13,
           ),
         ),
         const SizedBox(height: 6),
@@ -136,18 +136,19 @@ class _SetupScreenState extends State<SetupScreen> {
           padding: const EdgeInsets.all(14),
           decoration: BoxDecoration(
             color: Usa94Colors.paper,
-            borderRadius: BorderRadius.circular(10),
-            border: Border.all(color: Usa94Colors.ink),
+            borderRadius: BorderRadius.circular(14),
+            border: Border.all(color: Usa94Colors.line),
           ),
           child: Row(
             children: [
               Container(
-                padding: const EdgeInsets.all(8),
+                padding: const EdgeInsets.all(10),
                 decoration: BoxDecoration(
-                  color: Usa94Colors.gold,
-                  borderRadius: BorderRadius.circular(8),
+                  color: Usa94Colors.lime.withValues(alpha: 0.15),
+                  borderRadius: BorderRadius.circular(10),
+                  border: Border.all(color: Usa94Colors.lime.withValues(alpha: 0.35)),
                 ),
-                child: const Icon(Icons.groups, color: Usa94Colors.ink),
+                child: const Icon(Icons.groups, color: Usa94Colors.lime),
               ),
               const SizedBox(width: 12),
               Expanded(
@@ -169,7 +170,7 @@ class _SetupScreenState extends State<SetupScreen> {
         const SizedBox(height: 20),
         SizedBox(
           width: double.infinity,
-          height: 52,
+          height: 54,
           child: ElevatedButton(
             onPressed: () {
               ctrl.updateSetup(_buildConfig());
@@ -193,25 +194,27 @@ class _SetupScreenState extends State<SetupScreen> {
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
         color: Usa94Colors.paper,
-        borderRadius: BorderRadius.circular(10),
-        border: Border(
-          top: BorderSide(color: color, width: 5),
-          left: const BorderSide(color: Usa94Colors.ink),
-          right: const BorderSide(color: Usa94Colors.ink),
-          bottom: const BorderSide(color: Usa94Colors.ink),
-        ),
-        boxShadow: const [
-          BoxShadow(color: Color(0xFFD9DEEB), offset: Offset(4, 4)),
-        ],
+        borderRadius: BorderRadius.circular(16),
+        border: Border.all(color: Usa94Colors.line),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text(
-            'الفريق ${index == 0 ? 'الأول' : 'الثاني'}',
-            style: const TextStyle(fontWeight: FontWeight.w800),
+          Row(
+            children: [
+              Container(
+                width: 8,
+                height: 8,
+                decoration: BoxDecoration(color: color, shape: BoxShape.circle),
+              ),
+              const SizedBox(width: 8),
+              Text(
+                'الفريق ${index == 0 ? 'الأول' : 'الثاني'}',
+                style: const TextStyle(fontWeight: FontWeight.w800),
+              ),
+            ],
           ),
-          const SizedBox(height: 10),
+          const SizedBox(height: 12),
           TextField(
             controller: teamCtrl,
             decoration: InputDecoration(
@@ -248,14 +251,14 @@ class _SetupScreenState extends State<SetupScreen> {
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
         color: Usa94Colors.paper,
-        borderRadius: BorderRadius.circular(10),
-        border: Border.all(color: Usa94Colors.ink),
+        borderRadius: BorderRadius.circular(16),
+        border: Border.all(color: Usa94Colors.line),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           const Text(
-            'المستوى (٣ خيارات)',
+            'المستوى',
             style: TextStyle(fontWeight: FontWeight.w800),
           ),
           const SizedBox(height: 12),
@@ -268,30 +271,27 @@ class _SetupScreenState extends State<SetupScreen> {
                   setState(() => _difficulty = e.key);
                   _sync();
                 },
-                borderRadius: BorderRadius.circular(8),
-                child: Container(
+                borderRadius: BorderRadius.circular(12),
+                child: AnimatedContainer(
+                  duration: const Duration(milliseconds: 160),
                   width: double.infinity,
                   padding: const EdgeInsets.symmetric(
                     horizontal: 14,
                     vertical: 14,
                   ),
                   decoration: BoxDecoration(
-                    color: selected ? Usa94Colors.royal : Usa94Colors.paper,
-                    borderRadius: BorderRadius.circular(8),
-                    border: Border.all(color: Usa94Colors.ink),
-                    boxShadow: selected
-                        ? const [
-                            BoxShadow(
-                              color: Usa94Colors.ink,
-                              offset: Offset(2, 2),
-                            ),
-                          ]
-                        : null,
+                    color: selected
+                        ? Usa94Colors.royal.withValues(alpha: 0.35)
+                        : Usa94Colors.surface,
+                    borderRadius: BorderRadius.circular(12),
+                    border: Border.all(
+                      color: selected ? Usa94Colors.lime : Usa94Colors.line,
+                    ),
                   ),
                   child: Text(
                     e.value,
                     style: TextStyle(
-                      color: selected ? Usa94Colors.paper : Usa94Colors.ink,
+                      color: selected ? Usa94Colors.lime : Usa94Colors.ink,
                       fontWeight: FontWeight.w800,
                     ),
                   ),
@@ -309,8 +309,8 @@ class _SetupScreenState extends State<SetupScreen> {
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
         color: Usa94Colors.paper,
-        borderRadius: BorderRadius.circular(10),
-        border: Border.all(color: Usa94Colors.ink),
+        borderRadius: BorderRadius.circular(16),
+        border: Border.all(color: Usa94Colors.line),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -332,11 +332,6 @@ class _SetupScreenState extends State<SetupScreen> {
                   setState(() => _seconds = s);
                   _sync();
                 },
-                selectedColor: Usa94Colors.gold,
-                labelStyle: TextStyle(
-                  fontWeight: FontWeight.w800,
-                  color: Usa94Colors.ink,
-                ),
               );
             }).toList(),
           ),
@@ -358,11 +353,6 @@ class _SetupScreenState extends State<SetupScreen> {
                   setState(() => _target = t);
                   _sync();
                 },
-                selectedColor: Usa94Colors.gold,
-                labelStyle: const TextStyle(
-                  fontWeight: FontWeight.w800,
-                  color: Usa94Colors.ink,
-                ),
               );
             }).toList(),
           ),
