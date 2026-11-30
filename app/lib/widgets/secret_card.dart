@@ -6,6 +6,7 @@ import '../data/players.dart';
 import '../engine/models.dart';
 import '../platform/screen_secure.dart';
 import '../theme/usa94_theme.dart';
+import 'player_meta_badge.dart';
 import 'player_portrait.dart';
 
 class SecretCard extends StatefulWidget {
@@ -145,6 +146,8 @@ class _SecretCardState extends State<SecretCard> {
                   color: Usa94Colors.ink,
                 ),
               ),
+              const SizedBox(height: 10),
+              PlayerMetaBadge(playerId: widget.player.id),
               const SizedBox(height: 10),
               Container(
                 padding:

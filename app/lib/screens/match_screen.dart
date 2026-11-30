@@ -9,6 +9,7 @@ import '../platform/screen_secure.dart';
 import '../state/match_controller.dart';
 import '../theme/usa94_theme.dart';
 import '../widgets/pass_phone_banner.dart';
+import '../widgets/player_meta_badge.dart';
 import '../widgets/player_portrait.dart';
 import '../widgets/scoreboard.dart';
 import '../widgets/secret_card.dart';
@@ -537,6 +538,12 @@ class _MatchScreenState extends State<MatchScreen> {
                   fontWeight: FontWeight.w900,
                 ),
               ),
+              const SizedBox(height: 8),
+              PlayerMetaBadge(
+                playerId: match.current!.player.id,
+                compact: true,
+              ),
+              const SizedBox(height: 8),
               Text(
                 difficulty,
                 style: const TextStyle(color: Usa94Colors.muted),

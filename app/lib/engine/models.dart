@@ -104,7 +104,7 @@ class MatchConfig {
         seconds: 60,
         target: 11, // أول من يتجاوز ١٠ يفوز
         category: 'all',
-        difficulty: 'easy',
+        difficulty: 'all',
       );
 }
 

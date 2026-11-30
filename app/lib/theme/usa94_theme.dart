@@ -70,25 +70,39 @@ ThemeData buildUsa94Theme() {
     ),
     inputDecorationTheme: InputDecorationTheme(
       filled: true,
-      fillColor: Usa94Colors.surface,
+      fillColor: const Color(0xFF1A3A2E),
+      floatingLabelBehavior: FloatingLabelBehavior.always,
+      contentPadding: const EdgeInsets.symmetric(horizontal: 14, vertical: 16),
       border: OutlineInputBorder(
         borderRadius: BorderRadius.circular(12),
-        borderSide: const BorderSide(color: Usa94Colors.line),
+        borderSide: const BorderSide(color: Usa94Colors.line, width: 1.4),
       ),
       enabledBorder: OutlineInputBorder(
         borderRadius: BorderRadius.circular(12),
-        borderSide: const BorderSide(color: Usa94Colors.line),
+        borderSide: const BorderSide(color: Usa94Colors.line, width: 1.4),
       ),
       focusedBorder: OutlineInputBorder(
         borderRadius: BorderRadius.circular(12),
         borderSide: const BorderSide(color: Usa94Colors.lime, width: 2),
       ),
-      labelStyle: const TextStyle(color: Usa94Colors.muted),
+      labelStyle: const TextStyle(
+        color: Usa94Colors.lime,
+        fontWeight: FontWeight.w700,
+      ),
+      floatingLabelStyle: const TextStyle(
+        color: Usa94Colors.lime,
+        fontWeight: FontWeight.w700,
+      ),
       hintStyle: const TextStyle(color: Usa94Colors.muted),
     ),
     textTheme: base.textTheme.apply(
       bodyColor: Usa94Colors.ink,
       displayColor: Usa94Colors.ink,
+    ),
+    textSelectionTheme: const TextSelectionThemeData(
+      cursorColor: Usa94Colors.lime,
+      selectionColor: Color(0x5531AF6B),
+      selectionHandleColor: Usa94Colors.lime,
     ),
     dialogTheme: DialogThemeData(
       backgroundColor: Usa94Colors.paper,

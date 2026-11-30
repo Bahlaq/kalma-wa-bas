@@ -2,6 +2,7 @@
 import '../engine/models.dart';
 
 const Map<String, String> difficultyLabels = {
+  'all': 'كل المستويات',
   'easy': 'سهل',
   'medium': 'متوسط',
   'hard': 'للخبراء',
@@ -9,9 +10,9 @@ const Map<String, String> difficultyLabels = {
 
 const Map<String, String> categoryLabels = {
   'all': 'كل الملاعب',
+  'legends': 'أساطير أوروبا',
   'world': 'أوروبا والعالم',
   'arab': 'نجوم عرب',
-  'legends': 'أساطير اللعبة',
   'custom': 'أسماؤكم الخاصة',
 };
 

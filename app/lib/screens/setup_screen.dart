@@ -23,6 +23,14 @@ class _SetupScreenState extends State<SetupScreen> {
   late int _seconds;
   late int _target;
   late String _difficulty;
+  late String _category;
+
+  static const _packs = <String, String>{
+    'all': 'كل الملاعب',
+    'legends': 'أساطير أوروبا',
+    'arab': 'نجوم عرب',
+    'world': 'أوروبا والعالم',
+  };
 
   @override
   void initState() {
@@ -36,9 +44,10 @@ class _SetupScreenState extends State<SetupScreen> {
     _m11 = TextEditingController(text: c.teams[1].members[1]);
     _seconds = c.seconds == 0 ? 60 : c.seconds;
     _target = [5, 7, 11].contains(c.target) ? c.target : 11;
-    _difficulty = ['easy', 'medium', 'hard'].contains(c.difficulty)
+    _difficulty = ['all', 'easy', 'medium', 'hard'].contains(c.difficulty)
         ? c.difficulty
-        : 'easy';
+        : 'all';
+    _category = _packs.containsKey(c.category) ? c.category : 'all';
   }
 
   @override
@@ -71,25 +80,60 @@ class _SetupScreenState extends State<SetupScreen> {
         ],
         seconds: _seconds,
         target: _target,
-        category: 'all',
+        category: _category,
         difficulty: _difficulty,
       );
 
-  void _sync() {
+  /// Text edits: persist quietly (no full rebuild / hang).
+  void _persistNames() {
+    context.read<MatchController>().updateSetup(_buildConfig(), notify: false);
+  }
+
+  /// Pack / level / time: rebuild pool count.
+  void _persistAndRefresh() {
     context.read<MatchController>().updateSetup(_buildConfig());
     setState(() {});
   }
 
+  InputDecoration _fieldDeco(String label, String hint) {
+    return InputDecoration(
+      labelText: label,
+      hintText: hint,
+      filled: true,
+      fillColor: const Color(0xFF1A3A2E),
+      labelStyle: const TextStyle(
+        color: Usa94Colors.lime,
+        fontWeight: FontWeight.w700,
+      ),
+      hintStyle: TextStyle(color: Usa94Colors.muted.withValues(alpha: 0.7)),
+      floatingLabelBehavior: FloatingLabelBehavior.always,
+      contentPadding: const EdgeInsets.symmetric(horizontal: 14, vertical: 16),
+      border: OutlineInputBorder(
+        borderRadius: BorderRadius.circular(12),
+        borderSide: const BorderSide(color: Usa94Colors.line, width: 1.4),
+      ),
+      enabledBorder: OutlineInputBorder(
+        borderRadius: BorderRadius.circular(12),
+        borderSide: const BorderSide(color: Usa94Colors.line, width: 1.4),
+      ),
+      focusedBorder: OutlineInputBorder(
+        borderRadius: BorderRadius.circular(12),
+        borderSide: const BorderSide(color: Usa94Colors.lime, width: 2),
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
-    final ctrl = context.watch<MatchController>();
-    final pool = ctrl.poolPreviewCount;
+    final pool = context.select<MatchController, int>((c) => c.poolPreviewCount);
+    final err = context.select<MatchController, String?>((c) => c.errorMessage);
 
     return ListView(
       padding: const EdgeInsets.fromLTRB(20, 12, 20, 40),
+      keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
       children: [
         TextButton.icon(
-          onPressed: ctrl.goHome,
+          onPressed: () => context.read<MatchController>().goHome(),
           icon: const Icon(Icons.chevron_right),
           label: const Text('الرئيسية'),
         ),
@@ -108,7 +152,7 @@ class _SetupScreenState extends State<SetupScreen> {
         ),
         const SizedBox(height: 6),
         const Text(
-          'فريقان، أربعة أسماء، مستوى واحد، ووقت الجولة. الحكم يمسك الجهاز.',
+          'فريقان، أربعة أسماء، ملعب، مستوى، ووقت الجولة.',
           style: TextStyle(color: Usa94Colors.muted, height: 1.6),
         ),
         const SizedBox(height: 20),
@@ -128,6 +172,8 @@ class _SetupScreenState extends State<SetupScreen> {
           color: Usa94Colors.red,
         ),
         const SizedBox(height: 18),
+        _packCard(),
+        const SizedBox(height: 14),
         _levelCard(),
         const SizedBox(height: 14),
         _timeAndTargetCard(),
@@ -146,26 +192,25 @@ class _SetupScreenState extends State<SetupScreen> {
                 decoration: BoxDecoration(
                   color: Usa94Colors.lime.withValues(alpha: 0.15),
                   borderRadius: BorderRadius.circular(10),
-                  border: Border.all(color: Usa94Colors.lime.withValues(alpha: 0.35)),
+                  border: Border.all(
+                    color: Usa94Colors.lime.withValues(alpha: 0.35),
+                  ),
                 ),
                 child: const Icon(Icons.groups, color: Usa94Colors.lime),
               ),
               const SizedBox(width: 12),
               Expanded(
                 child: Text(
-                  '$pool لاعب جاهز في المستوى المختار',
+                  '$pool لاعب جاهز في الاختيار الحالي',
                   style: const TextStyle(fontWeight: FontWeight.w700),
                 ),
               ),
             ],
           ),
         ),
-        if (ctrl.errorMessage != null) ...[
+        if (err != null) ...[
           const SizedBox(height: 12),
-          Text(
-            ctrl.errorMessage!,
-            style: const TextStyle(color: Usa94Colors.red),
-          ),
+          Text(err, style: const TextStyle(color: Usa94Colors.red)),
         ],
         const SizedBox(height: 20),
         SizedBox(
@@ -173,6 +218,7 @@ class _SetupScreenState extends State<SetupScreen> {
           height: 54,
           child: ElevatedButton(
             onPressed: () {
+              final ctrl = context.read<MatchController>();
               ctrl.updateSetup(_buildConfig());
               ctrl.startNewMatch();
             },
@@ -198,7 +244,7 @@ class _SetupScreenState extends State<SetupScreen> {
         border: Border.all(color: Usa94Colors.line),
       ),
       child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
+        crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           Row(
             children: [
@@ -210,37 +256,125 @@ class _SetupScreenState extends State<SetupScreen> {
               const SizedBox(width: 8),
               Text(
                 'الفريق ${index == 0 ? 'الأول' : 'الثاني'}',
-                style: const TextStyle(fontWeight: FontWeight.w800),
+                style: const TextStyle(
+                  fontWeight: FontWeight.w800,
+                  color: Usa94Colors.ink,
+                ),
               ),
             ],
           ),
-          const SizedBox(height: 12),
+          const SizedBox(height: 14),
           TextField(
             controller: teamCtrl,
-            decoration: InputDecoration(
-              labelText: 'اسم الفريق',
-              hintText: index == 0 ? 'مثال: الصقور' : 'مثال: النمور',
+            style: const TextStyle(
+              color: Usa94Colors.ink,
+              fontWeight: FontWeight.w700,
+              fontSize: 16,
             ),
-            onChanged: (_) => _sync(),
+            cursorColor: Usa94Colors.lime,
+            textInputAction: TextInputAction.next,
+            decoration: _fieldDeco(
+              'اسم الفريق',
+              index == 0 ? 'مثال: الصقور' : 'مثال: النمور',
+            ),
+            onChanged: (_) => _persistNames(),
           ),
-          const SizedBox(height: 10),
+          const SizedBox(height: 12),
           TextField(
             controller: m0,
-            decoration: InputDecoration(
-              labelText: 'اللاعب الأول',
-              hintText: index == 0 ? 'عمر' : 'محمد',
+            style: const TextStyle(
+              color: Usa94Colors.ink,
+              fontWeight: FontWeight.w600,
+              fontSize: 16,
             ),
-            onChanged: (_) => _sync(),
+            cursorColor: Usa94Colors.lime,
+            textInputAction: TextInputAction.next,
+            decoration: _fieldDeco(
+              'اللاعب الأول',
+              index == 0 ? 'عمر' : 'محمد',
+            ),
+            onChanged: (_) => _persistNames(),
           ),
-          const SizedBox(height: 10),
+          const SizedBox(height: 12),
           TextField(
             controller: m1,
-            decoration: InputDecoration(
-              labelText: 'اللاعب الثاني',
-              hintText: index == 0 ? 'أحمد' : 'خالد',
+            style: const TextStyle(
+              color: Usa94Colors.ink,
+              fontWeight: FontWeight.w600,
+              fontSize: 16,
             ),
-            onChanged: (_) => _sync(),
+            cursorColor: Usa94Colors.lime,
+            textInputAction: TextInputAction.done,
+            decoration: _fieldDeco(
+              'اللاعب الثاني',
+              index == 0 ? 'أحمد' : 'خالد',
+            ),
+            onChanged: (_) => _persistNames(),
           ),
+        ],
+      ),
+    );
+  }
+
+  Widget _packCard() {
+    return Container(
+      padding: const EdgeInsets.all(16),
+      decoration: BoxDecoration(
+        color: Usa94Colors.paper,
+        borderRadius: BorderRadius.circular(16),
+        border: Border.all(color: Usa94Colors.line),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          const Text(
+            'الملعب / الحزمة',
+            style: TextStyle(fontWeight: FontWeight.w800),
+          ),
+          const SizedBox(height: 12),
+          ..._packs.entries.map((e) {
+            final selected = _category == e.key;
+            return Padding(
+              padding: const EdgeInsets.only(bottom: 8),
+              child: InkWell(
+                onTap: () {
+                  setState(() {
+                    _category = e.key;
+                    // أساطير أوروبا: كل المستويات عشان العدد يكبر
+                    if (e.key == 'legends' && _difficulty != 'all') {
+                      _difficulty = 'all';
+                    }
+                  });
+                  _persistAndRefresh();
+                },
+                borderRadius: BorderRadius.circular(12),
+                child: AnimatedContainer(
+                  duration: const Duration(milliseconds: 160),
+                  width: double.infinity,
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 14,
+                    vertical: 14,
+                  ),
+                  decoration: BoxDecoration(
+                    color: selected
+                        ? Usa94Colors.royal.withValues(alpha: 0.35)
+                        : Usa94Colors.surface,
+                    borderRadius: BorderRadius.circular(12),
+                    border: Border.all(
+                      color: selected ? Usa94Colors.lime : Usa94Colors.line,
+                    ),
+                  ),
+                  child: Text(
+                    e.value,
+                    style: TextStyle(
+                      color: selected ? Usa94Colors.lime : Usa94Colors.ink,
+                      fontWeight: FontWeight.w800,
+                    ),
+                  ),
+                ),
+              ),
+            );
+          }),
         ],
       ),
     );
@@ -269,7 +403,7 @@ class _SetupScreenState extends State<SetupScreen> {
               child: InkWell(
                 onTap: () {
                   setState(() => _difficulty = e.key);
-                  _sync();
+                  _persistAndRefresh();
                 },
                 borderRadius: BorderRadius.circular(12),
                 child: AnimatedContainer(
@@ -330,7 +464,7 @@ class _SetupScreenState extends State<SetupScreen> {
                 selected: selected,
                 onSelected: (_) {
                   setState(() => _seconds = s);
-                  _sync();
+                  _persistAndRefresh();
                 },
               );
             }).toList(),
@@ -351,7 +485,7 @@ class _SetupScreenState extends State<SetupScreen> {
                 selected: selected,
                 onSelected: (_) {
                   setState(() => _target = t);
-                  _sync();
+                  _persistAndRefresh();
                 },
               );
             }).toList(),

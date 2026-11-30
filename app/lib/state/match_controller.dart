@@ -95,9 +95,9 @@ class MatchController extends ChangeNotifier with WidgetsBindingObserver {
     notifyListeners();
   }
 
-  void updateSetup(MatchConfig config) {
+  void updateSetup(MatchConfig config, {bool notify = true}) {
     setupConfig = config;
-    notifyListeners();
+    if (notify) notifyListeners();
   }
 
   void startNewMatch() {
