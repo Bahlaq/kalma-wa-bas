@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
+import '../l10n/l10n.dart';
 import '../state/match_controller.dart';
 import '../theme/usa94_theme.dart';
 
@@ -10,14 +11,15 @@ class HomeScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final ctrl = context.watch<MatchController>();
+    final l10n = context.l10n;
     final active = ctrl.hasActiveMatch;
 
     return ListView(
       padding: const EdgeInsets.fromLTRB(20, 28, 20, 40),
       children: [
-        const Text(
-          'لعبة جماعية على جهاز واحد',
-          style: TextStyle(
+        Text(
+          l10n.t('homeEyebrow'),
+          style: const TextStyle(
             color: Usa94Colors.lime,
             fontWeight: FontWeight.w700,
             fontSize: 13,
@@ -25,32 +27,32 @@ class HomeScreen extends StatelessWidget {
           ),
         ),
         const SizedBox(height: 14),
-        const Text.rich(
+        Text.rich(
           TextSpan(
-            style: TextStyle(
+            style: const TextStyle(
               fontSize: 38,
               fontWeight: FontWeight.w900,
               height: 1.35,
               color: Usa94Colors.ink,
             ),
             children: [
-              TextSpan(text: 'كلمة '),
+              TextSpan(text: l10n.t('homeTitle1')),
               TextSpan(
-                text: 'واحدة.',
-                style: TextStyle(color: Usa94Colors.lime),
+                text: l10n.t('homeTitle1Accent'),
+                style: const TextStyle(color: Usa94Colors.lime),
               ),
-              TextSpan(text: '\nحماس '),
+              TextSpan(text: l10n.t('homeTitle2')),
               TextSpan(
-                text: 'الملعب.',
-                style: TextStyle(color: Usa94Colors.royal),
+                text: l10n.t('homeTitle2Accent'),
+                style: const TextStyle(color: Usa94Colors.royal),
               ),
             ],
           ),
         ),
         const SizedBox(height: 14),
-        const Text(
-          'فريقان × شخصان. واحد يشوف اللاعب ويعطي تلميح، والثاني يحزر. تتناوبون لحد ما أحد يحزر — وأول من يتجاوز ١٠ يفوز.',
-          style: TextStyle(
+        Text(
+          l10n.t('homeBlurb'),
+          style: const TextStyle(
             color: Usa94Colors.muted,
             height: 1.85,
             fontSize: 14,
@@ -67,14 +69,14 @@ class HomeScreen extends StatelessWidget {
                 ctrl.goSetup();
               }
             },
-            child: Text(active ? 'كمّلوا المباراة' : 'يلا نلعب'),
+            child: Text(active ? l10n.t('resumeMatch') : l10n.t('letsPlay')),
           ),
         ),
         if (active) ...[
           const SizedBox(height: 12),
           TextButton(
             onPressed: () => ctrl.goSetup(fromExisting: true),
-            child: const Text('مباراة جديدة'),
+            child: Text(l10n.t('newMatch')),
           ),
           const SizedBox(height: 12),
           Container(
@@ -97,7 +99,12 @@ class HomeScreen extends StatelessWidget {
                 const SizedBox(width: 10),
                 Expanded(
                   child: Text(
-                    'مباراة محفوظة ${ctrl.match!.config.teams[0].name} ${ctrl.match!.scores[0]} — ${ctrl.match!.scores[1]} ${ctrl.match!.config.teams[1].name}',
+                    l10n.t('savedMatch', {
+                      't0': ctrl.match!.config.teams[0].name,
+                      's0': '${ctrl.match!.scores[0]}',
+                      's1': '${ctrl.match!.scores[1]}',
+                      't1': ctrl.match!.config.teams[1].name,
+                    }),
                     style: const TextStyle(fontWeight: FontWeight.w700),
                   ),
                 ),
@@ -105,25 +112,25 @@ class HomeScreen extends StatelessWidget {
             ),
           ),
         ] else
-          const Padding(
-            padding: EdgeInsets.only(top: 16),
+          Padding(
+            padding: const EdgeInsets.only(top: 16),
             child: Text(
-              'جهاز واحد.\nمرّر التلفون بالاسم.',
-              style: TextStyle(color: Usa94Colors.muted, height: 1.5),
+              l10n.t('oneDevice'),
+              style: const TextStyle(color: Usa94Colors.muted, height: 1.5),
             ),
           ),
         const SizedBox(height: 28),
-        _howCard(),
+        _howCard(l10n),
         const SizedBox(height: 20),
         OutlinedButton(
-          onPressed: () => _showRules(context),
-          child: const Text('كيف نلعب؟'),
+          onPressed: () => _showRules(context, l10n),
+          child: Text(l10n.t('howPlay')),
         ),
       ],
     );
   }
 
-  Widget _howCard() {
+  Widget _howCard(L10n l10n) {
     return Container(
       padding: const EdgeInsets.all(18),
       decoration: BoxDecoration(
@@ -131,60 +138,52 @@ class HomeScreen extends StatelessWidget {
         borderRadius: BorderRadius.circular(16),
         border: Border.all(color: Usa94Colors.line),
       ),
-      child: const Column(
+      child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(
-            'بسرعة',
-            style: TextStyle(
+            l10n.t('howQuick'),
+            style: const TextStyle(
               color: Usa94Colors.lime,
               fontWeight: FontWeight.w800,
             ),
           ),
-          SizedBox(height: 12),
-          Text('١) سجّلوا فريقين وأربعة أسماء'),
-          SizedBox(height: 8),
-          Text('٢) مرّروا التلفون للي بيشوف اللاعب'),
-          SizedBox(height: 8),
-          Text('٣) كلمة… تخمينة… وتناوبوا'),
-          SizedBox(height: 8),
-          Text('٤) أول فريق يتجاوز ١٠ يفوز'),
+          const SizedBox(height: 12),
+          Text(l10n.t('how1')),
+          const SizedBox(height: 8),
+          Text(l10n.t('how2')),
+          const SizedBox(height: 8),
+          Text(l10n.t('how3')),
+          const SizedBox(height: 8),
+          Text(l10n.t('how4')),
         ],
       ),
     );
   }
 
-  void _showRules(BuildContext context) {
+  void _showRules(BuildContext context, L10n l10n) {
     showDialog(
       context: context,
       builder: (ctx) => AlertDialog(
-        title: const Text('كيف نلعب «كلمة وبس»؟'),
-        content: const SingleChildScrollView(
+        title: Text(l10n.t('rulesTitle')),
+        content: SingleChildScrollView(
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text(
-                '١) فريقان، كل فريق شخصين. الحكم يمسك جهاز واحد.',
-              ),
-              SizedBox(height: 10),
-              Text(
-                '٢) التطبيق يطلب تمرير التلفون بالاسم. كل معطي تلميح يضغط مطوّلًا ليشوف اللاعب، ثم التالي.',
-              ),
-              SizedBox(height: 10),
-              Text(
-                '٣) الفريقان يتناوبان: كلمة واحدة من المعطي، وتخمين من زميله.',
-              ),
-              SizedBox(height: 10),
-              Text(
-                '٤) اللي يحزر أول — الحكم يضغط اسم فريقه. أول من يتجاوز ١٠ نقاط يفوز. كل جولة لاعب كروي جديد.',
-              ),
+              Text(l10n.t('rules1')),
+              const SizedBox(height: 10),
+              Text(l10n.t('rules2')),
+              const SizedBox(height: 10),
+              Text(l10n.t('rules3')),
+              const SizedBox(height: 10),
+              Text(l10n.t('rules4')),
             ],
           ),
         ),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(ctx),
-            child: const Text('تمام'),
+            child: Text(l10n.t('ok')),
           ),
         ],
       ),

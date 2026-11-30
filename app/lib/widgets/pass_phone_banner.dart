@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 
+import '../l10n/l10n.dart';
 import '../theme/usa94_theme.dart';
 
-/// Big handoff card: "أعطِ التلفون لـ [name]" then confirm before reveal.
 class PassPhoneBanner extends StatelessWidget {
   const PassPhoneBanner({
     super.key,
@@ -21,6 +21,7 @@ class PassPhoneBanner extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
     return Container(
       width: double.infinity,
       padding: const EdgeInsets.fromLTRB(22, 28, 22, 24),
@@ -58,7 +59,8 @@ class PassPhoneBanner extends StatelessWidget {
             decoration: BoxDecoration(
               shape: BoxShape.circle,
               color: Usa94Colors.bg.withValues(alpha: 0.3),
-              border: Border.all(color: Usa94Colors.lime.withValues(alpha: 0.5)),
+              border:
+                  Border.all(color: Usa94Colors.lime.withValues(alpha: 0.5)),
             ),
             child: const Icon(
               Icons.phone_android,
@@ -68,7 +70,7 @@ class PassPhoneBanner extends StatelessWidget {
           ),
           const SizedBox(height: 16),
           Text(
-            'أعطِ التلفون لـ',
+            l10n.t('passPhoneTo'),
             style: TextStyle(
               color: Usa94Colors.ink.withValues(alpha: 0.75),
               fontSize: 16,
@@ -87,7 +89,7 @@ class PassPhoneBanner extends StatelessWidget {
           ),
           const SizedBox(height: 10),
           Text(
-            'من فريق $teamName',
+            l10n.t('fromTeam', {'name': teamName}),
             style: const TextStyle(
               color: Usa94Colors.lime,
               fontWeight: FontWeight.w700,
@@ -96,7 +98,7 @@ class PassPhoneBanner extends StatelessWidget {
           ),
           const SizedBox(height: 12),
           Text(
-            'خلي $guesserName يبعد نظره عن الشاشة',
+            l10n.t('lookAway', {'name': guesserName}),
             textAlign: TextAlign.center,
             style: TextStyle(
               color: Usa94Colors.ink.withValues(alpha: 0.7),
@@ -109,7 +111,7 @@ class PassPhoneBanner extends StatelessWidget {
             child: ElevatedButton(
               onPressed: onReady,
               child: Text(
-                'التلفون مع $holderName — يلا',
+                l10n.t('phoneWith', {'name': holderName}),
                 style: const TextStyle(fontWeight: FontWeight.w900),
               ),
             ),

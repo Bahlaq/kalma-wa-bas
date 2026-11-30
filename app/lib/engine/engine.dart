@@ -75,7 +75,7 @@ MatchState createMatch(
 ]) {
   final deck = shuffled(makePool(players, config), rng);
   if (deck.length < 2) {
-    throw StateError('اختاروا لاعبين اثنين على الأقل لبدء التحدّي.');
+    throw StateError('errPoolSmall');
   }
   final state = MatchState(
     version: engineVersion,
@@ -184,21 +184,21 @@ MatchState resume(MatchState previous, [int? now]) {
 MatchState addHint(MatchState previous, [String word = '', int? now]) {
   final timestamp = now ?? DateTime.now().millisecondsSinceEpoch;
   if (previous.phase != 'playing' || previous.current?.paused == true) {
-    throw StateError('تابعوا المؤقّت أولًا.');
+    throw StateError('errUnpauseFirst');
   }
   if (remaining(previous, timestamp) == 0) {
-    throw StateError('انتهى الوقت.');
+    throw StateError('errTimeOver');
   }
   final clean = word.trim();
   final normalized = normalizeWord(clean);
   if (clean.isNotEmpty &&
       (!_oneWordPattern.hasMatch(clean) || clean.length > 30)) {
-    throw StateError('كلمة واحدة فقط، بدون مسافات أو رموز.');
+    throw StateError('errOneWord');
   }
   if (clean.isNotEmpty &&
       previous.current!.hints
           .any((h) => normalizeWord(h.word) == normalized)) {
-    throw StateError('هذه الكلمة انقالت! جرّب كلمة جديدة.');
+    throw StateError('errWordUsed');
   }
   final state = previous.copy();
   final team = state.current!.turn;
@@ -218,10 +218,10 @@ MatchState resolveRound(
   final state = previous.copy();
   if (state.phase != 'playing' || state.current == null) return state;
   if (winner != null && winner != 0 && winner != 1) {
-    throw StateError('فريق غير صالح.');
+    throw StateError('errBadTeam');
   }
   if (winner != null && state.current!.paused) {
-    throw StateError('تابعوا الجولة قبل تسجيل النقطة.');
+    throw StateError('errUnpauseBeforePoint');
   }
   state.current!.remaining = remaining(state, timestamp);
   state.current!.deadline = null;

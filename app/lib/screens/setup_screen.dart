@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
-import '../data/players.dart';
 import '../engine/models.dart';
+import '../l10n/l10n.dart';
 import '../state/match_controller.dart';
 import '../theme/usa94_theme.dart';
 
@@ -25,11 +25,19 @@ class _SetupScreenState extends State<SetupScreen> {
   late String _difficulty;
   late String _category;
 
-  static const _packs = <String, String>{
-    'all': 'كل الملاعب',
-    'legends': 'أساطير أوروبا',
-    'arab': 'نجوم عرب',
-    'world': 'أوروبا والعالم',
+  static const _packKeys = ['all', 'legends', 'arab', 'world'];
+  static const _packL10n = {
+    'all': 'packAll',
+    'legends': 'packLegends',
+    'arab': 'packArab',
+    'world': 'packWorld',
+  };
+  static const _levelKeys = ['all', 'easy', 'medium', 'hard'];
+  static const _levelL10n = {
+    'all': 'levelAll',
+    'easy': 'levelEasy',
+    'medium': 'levelMedium',
+    'hard': 'levelHard',
   };
 
   @override
@@ -44,10 +52,8 @@ class _SetupScreenState extends State<SetupScreen> {
     _m11 = TextEditingController(text: c.teams[1].members[1]);
     _seconds = c.seconds == 0 ? 60 : c.seconds;
     _target = [5, 7, 11].contains(c.target) ? c.target : 11;
-    _difficulty = ['all', 'easy', 'medium', 'hard'].contains(c.difficulty)
-        ? c.difficulty
-        : 'all';
-    _category = _packs.containsKey(c.category) ? c.category : 'all';
+    _difficulty = _levelKeys.contains(c.difficulty) ? c.difficulty : 'all';
+    _category = _packKeys.contains(c.category) ? c.category : 'all';
   }
 
   @override
@@ -61,20 +67,32 @@ class _SetupScreenState extends State<SetupScreen> {
     super.dispose();
   }
 
-  MatchConfig _buildConfig() => MatchConfig(
+  MatchConfig _buildConfig(L10n l10n) => MatchConfig(
         teams: [
           TeamConfig(
-            name: _team0.text.trim().isEmpty ? 'الصقور' : _team0.text.trim(),
+            name: _team0.text.trim().isEmpty
+                ? l10n.t('defaultTeam0')
+                : _team0.text.trim(),
             members: [
-              _m00.text.trim().isEmpty ? 'عمر' : _m00.text.trim(),
-              _m01.text.trim().isEmpty ? 'أحمد' : _m01.text.trim(),
+              _m00.text.trim().isEmpty
+                  ? l10n.t('defaultM00')
+                  : _m00.text.trim(),
+              _m01.text.trim().isEmpty
+                  ? l10n.t('defaultM01')
+                  : _m01.text.trim(),
             ],
           ),
           TeamConfig(
-            name: _team1.text.trim().isEmpty ? 'النمور' : _team1.text.trim(),
+            name: _team1.text.trim().isEmpty
+                ? l10n.t('defaultTeam1')
+                : _team1.text.trim(),
             members: [
-              _m10.text.trim().isEmpty ? 'محمد' : _m10.text.trim(),
-              _m11.text.trim().isEmpty ? 'خالد' : _m11.text.trim(),
+              _m10.text.trim().isEmpty
+                  ? l10n.t('defaultM10')
+                  : _m10.text.trim(),
+              _m11.text.trim().isEmpty
+                  ? l10n.t('defaultM11')
+                  : _m11.text.trim(),
             ],
           ),
         ],
@@ -84,14 +102,14 @@ class _SetupScreenState extends State<SetupScreen> {
         difficulty: _difficulty,
       );
 
-  /// Text edits: persist quietly (no full rebuild / hang).
-  void _persistNames() {
-    context.read<MatchController>().updateSetup(_buildConfig(), notify: false);
+  void _persistNames(L10n l10n) {
+    context
+        .read<MatchController>()
+        .updateSetup(_buildConfig(l10n), notify: false);
   }
 
-  /// Pack / level / time: rebuild pool count.
-  void _persistAndRefresh() {
-    context.read<MatchController>().updateSetup(_buildConfig());
+  void _persistAndRefresh(L10n l10n) {
+    context.read<MatchController>().updateSetup(_buildConfig(l10n));
     setState(() {});
   }
 
@@ -123,8 +141,15 @@ class _SetupScreenState extends State<SetupScreen> {
     );
   }
 
+  String _errText(L10n l10n, String? code) {
+    if (code == null) return '';
+    if (code.startsWith('err')) return l10n.t(code);
+    return code;
+  }
+
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
     final pool = context.select<MatchController, int>((c) => c.poolPreviewCount);
     final err = context.select<MatchController, String?>((c) => c.errorMessage);
 
@@ -135,48 +160,36 @@ class _SetupScreenState extends State<SetupScreen> {
         TextButton.icon(
           onPressed: () => context.read<MatchController>().goHome(),
           icon: const Icon(Icons.chevron_right),
-          label: const Text('الرئيسية'),
+          label: Text(l10n.t('home')),
         ),
-        const Text(
-          'قبل صافرة البداية',
-          style: TextStyle(
+        Text(
+          l10n.t('beforeKickoff'),
+          style: const TextStyle(
             color: Usa94Colors.lime,
             fontWeight: FontWeight.w700,
             fontSize: 13,
           ),
         ),
         const SizedBox(height: 6),
-        const Text(
-          'سجّلوا الفريقين',
-          style: TextStyle(fontSize: 28, fontWeight: FontWeight.w900),
+        Text(
+          l10n.t('registerTeams'),
+          style: const TextStyle(fontSize: 28, fontWeight: FontWeight.w900),
         ),
         const SizedBox(height: 6),
-        const Text(
-          'فريقان، أربعة أسماء، ملعب، مستوى، ووقت الجولة.',
-          style: TextStyle(color: Usa94Colors.muted, height: 1.6),
+        Text(
+          l10n.t('setupBlurb'),
+          style: const TextStyle(color: Usa94Colors.muted, height: 1.6),
         ),
         const SizedBox(height: 20),
-        _teamCard(
-          index: 0,
-          teamCtrl: _team0,
-          m0: _m00,
-          m1: _m01,
-          color: Usa94Colors.royal,
-        ),
+        _teamCard(l10n, index: 0, teamCtrl: _team0, m0: _m00, m1: _m01, color: Usa94Colors.royal),
         const SizedBox(height: 14),
-        _teamCard(
-          index: 1,
-          teamCtrl: _team1,
-          m0: _m10,
-          m1: _m11,
-          color: Usa94Colors.red,
-        ),
+        _teamCard(l10n, index: 1, teamCtrl: _team1, m0: _m10, m1: _m11, color: Usa94Colors.red),
         const SizedBox(height: 18),
-        _packCard(),
+        _packCard(l10n),
         const SizedBox(height: 14),
-        _levelCard(),
+        _levelCard(l10n),
         const SizedBox(height: 14),
-        _timeAndTargetCard(),
+        _timeAndTargetCard(l10n),
         const SizedBox(height: 14),
         Container(
           padding: const EdgeInsets.all(14),
@@ -201,7 +214,7 @@ class _SetupScreenState extends State<SetupScreen> {
               const SizedBox(width: 12),
               Expanded(
                 child: Text(
-                  '$pool لاعب جاهز في الاختيار الحالي',
+                  l10n.t('poolReady', {'n': '$pool'}),
                   style: const TextStyle(fontWeight: FontWeight.w700),
                 ),
               ),
@@ -210,7 +223,10 @@ class _SetupScreenState extends State<SetupScreen> {
         ),
         if (err != null) ...[
           const SizedBox(height: 12),
-          Text(err, style: const TextStyle(color: Usa94Colors.red)),
+          Text(
+            _errText(l10n, err),
+            style: const TextStyle(color: Usa94Colors.red),
+          ),
         ],
         const SizedBox(height: 20),
         SizedBox(
@@ -219,17 +235,18 @@ class _SetupScreenState extends State<SetupScreen> {
           child: ElevatedButton(
             onPressed: () {
               final ctrl = context.read<MatchController>();
-              ctrl.updateSetup(_buildConfig());
+              ctrl.updateSetup(_buildConfig(l10n));
               ctrl.startNewMatch();
             },
-            child: const Text('يلا نبدأ'),
+            child: Text(l10n.t('startMatch')),
           ),
         ),
       ],
     );
   }
 
-  Widget _teamCard({
+  Widget _teamCard(
+    L10n l10n, {
     required int index,
     required TextEditingController teamCtrl,
     required TextEditingController m0,
@@ -255,7 +272,7 @@ class _SetupScreenState extends State<SetupScreen> {
               ),
               const SizedBox(width: 8),
               Text(
-                'الفريق ${index == 0 ? 'الأول' : 'الثاني'}',
+                index == 0 ? l10n.t('teamFirst') : l10n.t('teamSecond'),
                 style: const TextStyle(
                   fontWeight: FontWeight.w800,
                   color: Usa94Colors.ink,
@@ -274,10 +291,10 @@ class _SetupScreenState extends State<SetupScreen> {
             cursorColor: Usa94Colors.lime,
             textInputAction: TextInputAction.next,
             decoration: _fieldDeco(
-              'اسم الفريق',
-              index == 0 ? 'مثال: الصقور' : 'مثال: النمور',
+              l10n.t('teamName'),
+              index == 0 ? l10n.t('teamHint0') : l10n.t('teamHint1'),
             ),
-            onChanged: (_) => _persistNames(),
+            onChanged: (_) => _persistNames(l10n),
           ),
           const SizedBox(height: 12),
           TextField(
@@ -290,10 +307,10 @@ class _SetupScreenState extends State<SetupScreen> {
             cursorColor: Usa94Colors.lime,
             textInputAction: TextInputAction.next,
             decoration: _fieldDeco(
-              'اللاعب الأول',
-              index == 0 ? 'عمر' : 'محمد',
+              l10n.t('playerOne'),
+              index == 0 ? l10n.t('defaultM00') : l10n.t('defaultM10'),
             ),
-            onChanged: (_) => _persistNames(),
+            onChanged: (_) => _persistNames(l10n),
           ),
           const SizedBox(height: 12),
           TextField(
@@ -306,17 +323,56 @@ class _SetupScreenState extends State<SetupScreen> {
             cursorColor: Usa94Colors.lime,
             textInputAction: TextInputAction.done,
             decoration: _fieldDeco(
-              'اللاعب الثاني',
-              index == 0 ? 'أحمد' : 'خالد',
+              l10n.t('playerTwo'),
+              index == 0 ? l10n.t('defaultM01') : l10n.t('defaultM11'),
             ),
-            onChanged: (_) => _persistNames(),
+            onChanged: (_) => _persistNames(l10n),
           ),
         ],
       ),
     );
   }
 
-  Widget _packCard() {
+  Widget _packCard(L10n l10n) {
+    return _optionCard(
+      title: l10n.t('packTitle'),
+      children: [
+        for (final key in _packKeys)
+          _optionTile(
+            label: l10n.t(_packL10n[key]!),
+            selected: _category == key,
+            onTap: () {
+              setState(() {
+                _category = key;
+                if (key == 'legends' && _difficulty != 'all') {
+                  _difficulty = 'all';
+                }
+              });
+              _persistAndRefresh(l10n);
+            },
+          ),
+      ],
+    );
+  }
+
+  Widget _levelCard(L10n l10n) {
+    return _optionCard(
+      title: l10n.t('levelTitle'),
+      children: [
+        for (final key in _levelKeys)
+          _optionTile(
+            label: l10n.t(_levelL10n[key]!),
+            selected: _difficulty == key,
+            onTap: () {
+              setState(() => _difficulty = key);
+              _persistAndRefresh(l10n);
+            },
+          ),
+      ],
+    );
+  }
+
+  Widget _optionCard({required String title, required List<Widget> children}) {
     return Container(
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
@@ -327,118 +383,50 @@ class _SetupScreenState extends State<SetupScreen> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          const Text(
-            'الملعب / الحزمة',
-            style: TextStyle(fontWeight: FontWeight.w800),
-          ),
+          Text(title, style: const TextStyle(fontWeight: FontWeight.w800)),
           const SizedBox(height: 12),
-          ..._packs.entries.map((e) {
-            final selected = _category == e.key;
-            return Padding(
-              padding: const EdgeInsets.only(bottom: 8),
-              child: InkWell(
-                onTap: () {
-                  setState(() {
-                    _category = e.key;
-                    // أساطير أوروبا: كل المستويات عشان العدد يكبر
-                    if (e.key == 'legends' && _difficulty != 'all') {
-                      _difficulty = 'all';
-                    }
-                  });
-                  _persistAndRefresh();
-                },
-                borderRadius: BorderRadius.circular(12),
-                child: AnimatedContainer(
-                  duration: const Duration(milliseconds: 160),
-                  width: double.infinity,
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: 14,
-                    vertical: 14,
-                  ),
-                  decoration: BoxDecoration(
-                    color: selected
-                        ? Usa94Colors.royal.withValues(alpha: 0.35)
-                        : Usa94Colors.surface,
-                    borderRadius: BorderRadius.circular(12),
-                    border: Border.all(
-                      color: selected ? Usa94Colors.lime : Usa94Colors.line,
-                    ),
-                  ),
-                  child: Text(
-                    e.value,
-                    style: TextStyle(
-                      color: selected ? Usa94Colors.lime : Usa94Colors.ink,
-                      fontWeight: FontWeight.w800,
-                    ),
-                  ),
-                ),
-              ),
-            );
-          }),
+          ...children,
         ],
       ),
     );
   }
 
-  Widget _levelCard() {
-    return Container(
-      padding: const EdgeInsets.all(16),
-      decoration: BoxDecoration(
-        color: Usa94Colors.paper,
-        borderRadius: BorderRadius.circular(16),
-        border: Border.all(color: Usa94Colors.line),
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          const Text(
-            'المستوى',
-            style: TextStyle(fontWeight: FontWeight.w800),
+  Widget _optionTile({
+    required String label,
+    required bool selected,
+    required VoidCallback onTap,
+  }) {
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 8),
+      child: InkWell(
+        onTap: onTap,
+        borderRadius: BorderRadius.circular(12),
+        child: AnimatedContainer(
+          duration: const Duration(milliseconds: 160),
+          width: double.infinity,
+          padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 14),
+          decoration: BoxDecoration(
+            color: selected
+                ? Usa94Colors.royal.withValues(alpha: 0.35)
+                : Usa94Colors.surface,
+            borderRadius: BorderRadius.circular(12),
+            border: Border.all(
+              color: selected ? Usa94Colors.lime : Usa94Colors.line,
+            ),
           ),
-          const SizedBox(height: 12),
-          ...difficultyLabels.entries.map((e) {
-            final selected = _difficulty == e.key;
-            return Padding(
-              padding: const EdgeInsets.only(bottom: 8),
-              child: InkWell(
-                onTap: () {
-                  setState(() => _difficulty = e.key);
-                  _persistAndRefresh();
-                },
-                borderRadius: BorderRadius.circular(12),
-                child: AnimatedContainer(
-                  duration: const Duration(milliseconds: 160),
-                  width: double.infinity,
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: 14,
-                    vertical: 14,
-                  ),
-                  decoration: BoxDecoration(
-                    color: selected
-                        ? Usa94Colors.royal.withValues(alpha: 0.35)
-                        : Usa94Colors.surface,
-                    borderRadius: BorderRadius.circular(12),
-                    border: Border.all(
-                      color: selected ? Usa94Colors.lime : Usa94Colors.line,
-                    ),
-                  ),
-                  child: Text(
-                    e.value,
-                    style: TextStyle(
-                      color: selected ? Usa94Colors.lime : Usa94Colors.ink,
-                      fontWeight: FontWeight.w800,
-                    ),
-                  ),
-                ),
-              ),
-            );
-          }),
-        ],
+          child: Text(
+            label,
+            style: TextStyle(
+              color: selected ? Usa94Colors.lime : Usa94Colors.ink,
+              fontWeight: FontWeight.w800,
+            ),
+          ),
+        ),
       ),
     );
   }
 
-  Widget _timeAndTargetCard() {
+  Widget _timeAndTargetCard(L10n l10n) {
     return Container(
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
@@ -449,9 +437,9 @@ class _SetupScreenState extends State<SetupScreen> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          const Text(
-            'وقت الجولة',
-            style: TextStyle(fontWeight: FontWeight.w800),
+          Text(
+            l10n.t('roundTime'),
+            style: const TextStyle(fontWeight: FontWeight.w800),
           ),
           const SizedBox(height: 10),
           Wrap(
@@ -460,19 +448,19 @@ class _SetupScreenState extends State<SetupScreen> {
             children: [30, 45, 60, 90].map((s) {
               final selected = _seconds == s;
               return ChoiceChip(
-                label: Text('$s ث'),
+                label: Text(l10n.t('secondsShort', {'n': '$s'})),
                 selected: selected,
                 onSelected: (_) {
                   setState(() => _seconds = s);
-                  _persistAndRefresh();
+                  _persistAndRefresh(l10n);
                 },
               );
             }).toList(),
           ),
           const SizedBox(height: 18),
-          const Text(
-            'الفوز (تجاوز ١٠ = ١١ نقطة)',
-            style: TextStyle(fontWeight: FontWeight.w800),
+          Text(
+            l10n.t('winTitle'),
+            style: const TextStyle(fontWeight: FontWeight.w800),
           ),
           const SizedBox(height: 10),
           Wrap(
@@ -481,11 +469,15 @@ class _SetupScreenState extends State<SetupScreen> {
             children: [5, 7, 11].map((t) {
               final selected = _target == t;
               return ChoiceChip(
-                label: Text(t == 11 ? 'أول من يتجاوز ١٠' : 'أول من يوصل $t'),
+                label: Text(
+                  t == 11
+                      ? l10n.t('winPast10')
+                      : l10n.t('winFirstTo', {'n': '$t'}),
+                ),
                 selected: selected,
                 onSelected: (_) {
                   setState(() => _target = t);
-                  _persistAndRefresh();
+                  _persistAndRefresh(l10n);
                 },
               );
             }).toList(),

@@ -2,8 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
 import '../data/player_photos.dart';
-import '../data/players.dart';
 import '../engine/models.dart';
+import '../l10n/l10n.dart';
 import '../platform/screen_secure.dart';
 import '../theme/usa94_theme.dart';
 import 'player_meta_badge.dart';
@@ -40,14 +40,27 @@ class _SecretCardState extends State<SecretCard> {
     if (!_revealed) return;
     setState(() => _revealed = false);
     widget.onReleased();
-    // Keep secure while match is open; MatchScreen owns lifecycle.
+  }
+
+  String _difficultyLabel(L10n l10n) {
+    switch (widget.player.difficulty) {
+      case 'easy':
+        return l10n.t('levelEasy');
+      case 'medium':
+        return l10n.t('levelMedium');
+      case 'hard':
+        return l10n.t('levelHard');
+      case 'custom':
+        return l10n.t('customDifficulty');
+      default:
+        return widget.player.difficulty;
+    }
   }
 
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
     final photo = photoAssetFor(widget.player.id);
-    final difficulty = difficultyLabels[widget.player.difficulty] ??
-        widget.player.difficulty;
 
     return Listener(
       onPointerDown: (_) => _show(),
@@ -81,14 +94,16 @@ class _SecretCardState extends State<SecretCard> {
                 decoration: BoxDecoration(
                   shape: BoxShape.circle,
                   color: Usa94Colors.bg.withValues(alpha: 0.35),
-                  border: Border.all(color: Usa94Colors.lime.withValues(alpha: 0.4)),
+                  border: Border.all(
+                    color: Usa94Colors.lime.withValues(alpha: 0.4),
+                  ),
                 ),
                 child: const Icon(Icons.lock, color: Usa94Colors.lime, size: 34),
               ),
               const SizedBox(height: 16),
-              const Text(
-                'اللاعب مخبّأ',
-                style: TextStyle(
+              Text(
+                l10n.t('playerHidden'),
+                style: const TextStyle(
                   color: Usa94Colors.ink,
                   fontSize: 22,
                   fontWeight: FontWeight.w800,
@@ -96,7 +111,7 @@ class _SecretCardState extends State<SecretCard> {
               ),
               const SizedBox(height: 8),
               Text(
-                'شخص واحد فقط من كل فريق يشوف اللاعب',
+                l10n.t('onePerTeamSees'),
                 textAlign: TextAlign.center,
                 style: TextStyle(
                   color: Usa94Colors.ink.withValues(alpha: 0.75),
@@ -111,14 +126,14 @@ class _SecretCardState extends State<SecretCard> {
                   color: Usa94Colors.lime,
                   borderRadius: BorderRadius.circular(12),
                 ),
-                child: const Row(
+                child: Row(
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
-                    Icon(Icons.visibility, color: Usa94Colors.bg),
-                    SizedBox(width: 8),
+                    const Icon(Icons.visibility, color: Usa94Colors.bg),
+                    const SizedBox(width: 8),
                     Text(
-                      'اضغط مطوّلًا للكشف',
-                      style: TextStyle(
+                      l10n.t('holdToReveal'),
+                      style: const TextStyle(
                         fontWeight: FontWeight.w900,
                         color: Usa94Colors.bg,
                       ),
@@ -127,9 +142,9 @@ class _SecretCardState extends State<SecretCard> {
                 ),
               ),
             ] else ...[
-              const Text(
-                'السرّ معك فقط',
-                style: TextStyle(
+              Text(
+                l10n.t('secretYours'),
+                style: const TextStyle(
                   color: Usa94Colors.lime,
                   fontWeight: FontWeight.w700,
                 ),
@@ -158,7 +173,7 @@ class _SecretCardState extends State<SecretCard> {
                   border: Border.all(color: Usa94Colors.line),
                 ),
                 child: Text(
-                  difficulty,
+                  _difficultyLabel(l10n),
                   style: const TextStyle(
                     color: Usa94Colors.lime,
                     fontWeight: FontWeight.w700,
@@ -166,9 +181,9 @@ class _SecretCardState extends State<SecretCard> {
                 ),
               ),
               const SizedBox(height: 12),
-              const Text(
-                'افلِت عشان تختفي الصورة',
-                style: TextStyle(color: Usa94Colors.muted),
+              Text(
+                l10n.t('releaseToHide'),
+                style: const TextStyle(color: Usa94Colors.muted),
               ),
             ],
           ],

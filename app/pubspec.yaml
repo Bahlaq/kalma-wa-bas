@@ -26,3 +26,4 @@ flutter:
   assets:
     - assets/players/
     - assets/icons/
+    - assets/l10n/

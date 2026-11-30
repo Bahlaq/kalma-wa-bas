@@ -2,9 +2,9 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
 import '../data/player_photos.dart';
-import '../data/players.dart';
 import '../engine/engine.dart' as E;
 import '../engine/models.dart';
+import '../l10n/l10n.dart';
 import '../platform/screen_secure.dart';
 import '../state/match_controller.dart';
 import '../theme/usa94_theme.dart';
@@ -43,10 +43,11 @@ class _MatchScreenState extends State<MatchScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
     final ctrl = context.watch<MatchController>();
     final match = ctrl.match;
     if (match == null) {
-      return const Center(child: Text('لا توجد مباراة'));
+      return Center(child: Text(l10n.t('noMatch')));
     }
 
     return ListView(
@@ -57,7 +58,7 @@ class _MatchScreenState extends State<MatchScreen> {
             TextButton.icon(
               onPressed: ctrl.goHome,
               icon: const Icon(Icons.chevron_right),
-              label: const Text('الرئيسية'),
+              label: Text(l10n.t('home')),
             ),
             const Spacer(),
             Container(
@@ -69,8 +70,8 @@ class _MatchScreenState extends State<MatchScreen> {
               ),
               child: Text(
                 match.phase == 'finished'
-                    ? 'النتيجة'
-                    : 'الجولة ${match.current?.number ?? ''}',
+                    ? l10n.t('result')
+                    : l10n.t('roundN', {'n': '${match.current?.number ?? ''}'}),
                 style: const TextStyle(
                   fontWeight: FontWeight.w700,
                   color: Usa94Colors.lime,
@@ -80,7 +81,7 @@ class _MatchScreenState extends State<MatchScreen> {
             ),
             TextButton(
               onPressed: () => _confirmEnd(context, ctrl),
-              child: const Text('إنهاء'),
+              child: Text(l10n.t('end')),
             ),
           ],
         ),
@@ -88,7 +89,7 @@ class _MatchScreenState extends State<MatchScreen> {
           Scoreboard(match: match),
           const SizedBox(height: 8),
           Text(
-            'الفوز بتجاوز ١٠ نقاط (أول من يوصل ${match.config.target})',
+            l10n.t('winRule', {'n': '${match.config.target}'}),
             textAlign: TextAlign.center,
             style: const TextStyle(
               color: Usa94Colors.muted,
@@ -111,6 +112,7 @@ class _MatchScreenState extends State<MatchScreen> {
   }
 
   Widget _reveal(MatchState match, MatchController ctrl) {
+    final l10n = context.l10n;
     final step = match.current!.revealStep;
     final clue = E.cluePerson(match, step);
     final guess = E.guessPerson(match, step);
@@ -122,9 +124,9 @@ class _MatchScreenState extends State<MatchScreen> {
       children: [
         Row(
           children: [
-            _pill('١ ${E.cluePerson(match, 0)}', step == 0, step > 0),
+            _pill('1 ${E.cluePerson(match, 0)}', step == 0, step > 0),
             const SizedBox(width: 8),
-            _pill('٢ ${E.cluePerson(match, 1)}', step == 1, false),
+            _pill('2 ${E.cluePerson(match, 1)}', step == 1, false),
           ],
         ),
         const SizedBox(height: 16),
@@ -133,17 +135,17 @@ class _MatchScreenState extends State<MatchScreen> {
             holderName: clue,
             teamName: team.name,
             guesserName: guess,
-            stepLabel: step == 0 ? 'كشف ١ من ٢' : 'كشف ٢ من ٢',
+            stepLabel: l10n.t('revealStep', {'a': '${step + 1}', 'b': '2'}),
             onReady: () => setState(() => _phoneReady = true),
           )
         else ...[
           Text(
-            'يا $clue — اضغط مطوّلًا لتشوف اللاعب',
+            l10n.t('holdToSee', {'name': clue}),
             style: const TextStyle(fontSize: 20, fontWeight: FontWeight.w900),
           ),
           const SizedBox(height: 6),
           Text(
-            'بعد ما تشوف، افلِت ثم اضغط التالي. خلي $guess بعيد.',
+            l10n.t('holdHint', {'name': guess}),
             style: const TextStyle(color: Usa94Colors.muted, height: 1.6),
           ),
           const SizedBox(height: 16),
@@ -163,8 +165,8 @@ class _MatchScreenState extends State<MatchScreen> {
                 },
                 child: Text(
                   step == 0
-                      ? 'التالي — مرّر التلفون'
-                      : 'التالي — الحكم يمسك الجهاز',
+                      ? l10n.t('nextPassPhone')
+                      : l10n.t('nextRef'),
                 ),
               ),
             ),
@@ -211,6 +213,7 @@ class _MatchScreenState extends State<MatchScreen> {
   }
 
   Widget _ready(MatchState match, MatchController ctrl) {
+    final l10n = context.l10n;
     final starter = match.config.teams[match.current!.turn].name;
     return Column(
       children: [
@@ -225,23 +228,23 @@ class _MatchScreenState extends State<MatchScreen> {
           child: const Icon(Icons.sports, color: Usa94Colors.lime, size: 36),
         ),
         const SizedBox(height: 14),
-        const Text(
-          'السر صار مع الاثنين',
-          style: TextStyle(
+        Text(
+          l10n.t('secretShared'),
+          style: const TextStyle(
             color: Usa94Colors.lime,
             fontWeight: FontWeight.w700,
           ),
         ),
         const SizedBox(height: 6),
-        const Text(
-          'يا حكم… صفّر!',
-          style: TextStyle(fontSize: 28, fontWeight: FontWeight.w900),
+        Text(
+          l10n.t('refWhistle'),
+          style: const TextStyle(fontSize: 28, fontWeight: FontWeight.w900),
         ),
         const SizedBox(height: 8),
-        const Text(
-          'الجهاز مع الحكم. الأسماء مخبّأة. الفريقان يتناوبان كلمة بكلمة.',
+        Text(
+          l10n.t('readyBlurb'),
           textAlign: TextAlign.center,
-          style: TextStyle(color: Usa94Colors.muted, height: 1.6),
+          style: const TextStyle(color: Usa94Colors.muted, height: 1.6),
         ),
         const SizedBox(height: 18),
         ...List.generate(2, (i) {
@@ -265,16 +268,19 @@ class _MatchScreenState extends State<MatchScreen> {
                   ),
                 ),
                 const SizedBox(height: 4),
-                Text('${E.cluePerson(match, i)} → يعطي التلميح'),
-                Text('${E.guessPerson(match, i)} → يحزر'),
+                Text(l10n.t('givesClue', {'name': E.cluePerson(match, i)})),
+                Text(l10n.t('guesses', {'name': E.guessPerson(match, i)})),
               ],
             ),
           );
         }),
         Text(
           match.config.seconds == 0
-              ? 'بدون مؤقّت · $starter يبدأ'
-              : '${match.config.seconds} ثانية · $starter يبدأ',
+              ? l10n.t('noTimerStart', {'name': starter})
+              : l10n.t('timerStart', {
+                  'n': '${match.config.seconds}',
+                  'name': starter,
+                }),
           style: const TextStyle(fontWeight: FontWeight.w700),
         ),
         const SizedBox(height: 16),
@@ -282,7 +288,7 @@ class _MatchScreenState extends State<MatchScreen> {
           width: double.infinity,
           child: ElevatedButton(
             onPressed: ctrl.startRound,
-            child: const Text('ابدأ الجولة'),
+            child: Text(l10n.t('startRound')),
           ),
         ),
       ],
@@ -290,6 +296,7 @@ class _MatchScreenState extends State<MatchScreen> {
   }
 
   Widget _playing(MatchState match, MatchController ctrl) {
+    final l10n = context.l10n;
     final c = match.current!;
     final left = E.remaining(match);
     final timeLabel = left == null
@@ -301,6 +308,10 @@ class _MatchScreenState extends State<MatchScreen> {
             return '${m.toString().padLeft(2, '0')}:${s.toString().padLeft(2, '0')}';
           }();
     final teamColor = c.turn == 0 ? Usa94Colors.royal : Usa94Colors.red;
+    final rawError = _hintError;
+    final hintError = rawError == null
+        ? null
+        : (rawError.startsWith('err') ? l10n.t(rawError) : rawError);
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -320,7 +331,7 @@ class _MatchScreenState extends State<MatchScreen> {
               ),
               Expanded(
                 child: Text(
-                  c.paused ? 'متوقّفة' : 'الوقت يمشي',
+                  c.paused ? l10n.t('paused') : l10n.t('timeRunning'),
                   style: const TextStyle(fontWeight: FontWeight.w700),
                 ),
               ),
@@ -348,14 +359,17 @@ class _MatchScreenState extends State<MatchScreen> {
             ),
             child: Column(
               children: [
-                const Text(
-                  'خذوا نفس…',
-                  style: TextStyle(fontSize: 22, fontWeight: FontWeight.w800),
+                Text(
+                  l10n.t('takeBreath'),
+                  style: const TextStyle(
+                    fontSize: 22,
+                    fontWeight: FontWeight.w800,
+                  ),
                 ),
                 const SizedBox(height: 12),
                 ElevatedButton(
                   onPressed: ctrl.togglePause,
-                  child: const Text('متابعة الجولة'),
+                  child: Text(l10n.t('resumeRound')),
                 ),
               ],
             ),
@@ -372,7 +386,7 @@ class _MatchScreenState extends State<MatchScreen> {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  'دور فريق ${match.config.teams[c.turn].name}',
+                  l10n.t('teamTurn', {'name': match.config.teams[c.turn].name}),
                   style: TextStyle(
                     color: c.turn == 0 ? Usa94Colors.lime : Usa94Colors.red,
                     fontWeight: FontWeight.w900,
@@ -381,22 +395,25 @@ class _MatchScreenState extends State<MatchScreen> {
                 ),
                 const SizedBox(height: 10),
                 Text(
-                  '${E.cluePerson(match, c.turn)} يقول كلمة واحدة',
+                  l10n.t('saysOneWord', {'name': E.cluePerson(match, c.turn)}),
                   style: const TextStyle(
                     fontSize: 18,
                     fontWeight: FontWeight.w700,
                   ),
                 ),
                 Text(
-                  '${E.guessPerson(match, c.turn)} يحزر اللاعب',
+                  l10n.t(
+                    'guessesPlayer',
+                    {'name': E.guessPerson(match, c.turn)},
+                  ),
                   style: const TextStyle(color: Usa94Colors.muted),
                 ),
                 const SizedBox(height: 14),
                 TextField(
                   controller: _hintCtrl,
                   decoration: InputDecoration(
-                    labelText: 'سجّل الكلمة (اختياري) ثم بدّل الدور',
-                    errorText: _hintError,
+                    labelText: l10n.t('hintField'),
+                    errorText: hintError,
                   ),
                 ),
                 const SizedBox(height: 10),
@@ -410,7 +427,7 @@ class _MatchScreenState extends State<MatchScreen> {
                         if (err == null) _hintCtrl.clear();
                       });
                     },
-                    child: const Text('بدّل الدور للفريق الثاني'),
+                    child: Text(l10n.t('switchTurn')),
                   ),
                 ),
               ],
@@ -431,9 +448,9 @@ class _MatchScreenState extends State<MatchScreen> {
             ),
           ],
           const SizedBox(height: 18),
-          const Text(
-            'مين حزر؟',
-            style: TextStyle(fontWeight: FontWeight.w800, fontSize: 16),
+          Text(
+            l10n.t('whoGuessed'),
+            style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 16),
           ),
           const SizedBox(height: 10),
           SizedBox(
@@ -445,7 +462,7 @@ class _MatchScreenState extends State<MatchScreen> {
               ),
               onPressed: () => ctrl.award(0),
               child: Text(
-                'نقطة لـ ${match.config.teams[0].name}',
+                l10n.t('pointFor', {'name': match.config.teams[0].name}),
                 style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w800),
               ),
             ),
@@ -460,7 +477,7 @@ class _MatchScreenState extends State<MatchScreen> {
               ),
               onPressed: () => ctrl.award(1),
               child: Text(
-                'نقطة لـ ${match.config.teams[1].name}',
+                l10n.t('pointFor', {'name': match.config.teams[1].name}),
                 style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w800),
               ),
             ),
@@ -468,7 +485,7 @@ class _MatchScreenState extends State<MatchScreen> {
           const SizedBox(height: 12),
           OutlinedButton(
             onPressed: () => _confirmSkip(context, ctrl),
-            child: const Text('تخطّي الجولة (بدون نقطة)'),
+            child: Text(l10n.t('skipRound')),
           ),
         ],
       ],
@@ -476,11 +493,16 @@ class _MatchScreenState extends State<MatchScreen> {
   }
 
   Widget _result(MatchState match, MatchController ctrl) {
+    final l10n = context.l10n;
     final outcome = match.current!.outcome!;
     final won = outcome.winner != null;
     final photo = photoAssetFor(match.current!.player.id);
-    final difficulty =
-        difficultyLabels[match.current!.player.difficulty] ?? 'خاص';
+    final difficulty = switch (match.current!.player.difficulty) {
+      'easy' => l10n.t('levelEasy'),
+      'medium' => l10n.t('levelMedium'),
+      'hard' => l10n.t('levelHard'),
+      _ => l10n.t('customDifficulty'),
+    };
     final targetHit = E.matchWinner(match) != -1;
 
     return Column(
@@ -493,12 +515,12 @@ class _MatchScreenState extends State<MatchScreen> {
         const SizedBox(height: 10),
         Text(
           targetHit
-              ? 'تجاوزوا ١٠… خلصت المباراة!'
+              ? l10n.t('matchOverPast10')
               : won
-                  ? 'قولوا جوووول!'
+                  ? l10n.t('sayGoal')
                   : outcome.reason == 'timeout'
-                      ? 'خلص الوقت'
-                      : 'بدون نقاط هالجولة',
+                      ? l10n.t('timeUp')
+                      : l10n.t('noPointsRound'),
           style: const TextStyle(
             color: Usa94Colors.lime,
             fontWeight: FontWeight.w700,
@@ -507,10 +529,12 @@ class _MatchScreenState extends State<MatchScreen> {
         const SizedBox(height: 6),
         Text(
           won
-              ? 'نقطة لـ ${match.config.teams[outcome.winner!].name}'
+              ? l10n.t('pointFor', {
+                  'name': match.config.teams[outcome.winner!].name,
+                })
               : outcome.reason == 'timeout'
-                  ? 'صفّر الجولة الجاية'
-                  : 'نغيّر اللاعب ونكمّل',
+                  ? l10n.t('nextRoundWhistle')
+                  : l10n.t('changePlayer'),
           style: const TextStyle(fontSize: 26, fontWeight: FontWeight.w900),
           textAlign: TextAlign.center,
         ),
@@ -525,7 +549,7 @@ class _MatchScreenState extends State<MatchScreen> {
           ),
           child: Column(
             children: [
-              const Text('اللاعب كان'),
+              Text(l10n.t('thePlayerWas')),
               if (photo != null) ...[
                 const SizedBox(height: 12),
                 PlayerPortrait(assetPath: photo, size: 140),
@@ -560,28 +584,33 @@ class _MatchScreenState extends State<MatchScreen> {
               ctrl.continueMatch();
             },
             child: Text(
-              targetHit ? 'عرض الأبطال' : 'لاعب جديد — الجولة التالية',
+              targetHit ? l10n.t('showChampions') : l10n.t('nextPlayerRound'),
             ),
           ),
         ),
         if (won)
           TextButton(
             onPressed: ctrl.undoResult,
-            child: const Text('تراجع عن النقطة'),
+            child: Text(l10n.t('undoPoint')),
           ),
       ],
     );
   }
 
   Widget _finished(MatchState match, MatchController ctrl) {
+    final l10n = context.l10n;
     final scores = match.scores;
     final tie = scores[0] == scores[1];
     final winner = tie ? null : (scores[0] > scores[1] ? 0 : 1);
     final title = tie
-        ? 'تعادل… بدها إعادة!'
+        ? l10n.t('tieRematch')
         : match.endReason == 'target'
-            ? 'فريق ${match.config.teams[winner!].name} تجاوز ١٠ — فاز!'
-            : '${match.config.teams[winner!].name} في الصدارة';
+            ? l10n.t('teamWonPast10', {
+                'name': match.config.teams[winner!].name,
+              })
+            : l10n.t('teamLeading', {
+                'name': match.config.teams[winner!].name,
+              });
 
     return Column(
       children: [
@@ -603,7 +632,7 @@ class _MatchScreenState extends State<MatchScreen> {
           ),
         ),
         const SizedBox(height: 8),
-        Text('${match.history.length} جولات'),
+        Text(l10n.t('roundsCount', {'n': '${match.history.length}'})),
         const SizedBox(height: 20),
         SizedBox(
           width: double.infinity,
@@ -612,36 +641,35 @@ class _MatchScreenState extends State<MatchScreen> {
               ctrl.clearFinishedAndHome();
               ctrl.goSetup();
             },
-            child: const Text('مباراة جديدة'),
+            child: Text(l10n.t('newMatch')),
           ),
         ),
         TextButton(
           onPressed: ctrl.clearFinishedAndHome,
-          child: const Text('الرئيسية'),
+          child: Text(l10n.t('home')),
         ),
       ],
     );
   }
 
   void _confirmSkip(BuildContext context, MatchController ctrl) {
+    final l10n = L10n.read(context);
     showDialog(
       context: context,
       builder: (ctx) => AlertDialog(
-        title: const Text('نتخطّى هذه الجولة؟'),
-        content: const Text(
-          'رح نكشف اسم اللاعب وتنتهي الجولة بدون نقطة لأي فريق.',
-        ),
+        title: Text(l10n.t('skipConfirmTitle')),
+        content: Text(l10n.t('skipConfirmBody')),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(ctx),
-            child: const Text('خلّينا نكمّل'),
+            child: Text(l10n.t('keepPlaying')),
           ),
           ElevatedButton(
             onPressed: () {
               Navigator.pop(ctx);
               ctrl.skipRound();
             },
-            child: const Text('تخطّي الجولة'),
+            child: Text(l10n.t('skipRoundShort')),
           ),
         ],
       ),
@@ -649,22 +677,23 @@ class _MatchScreenState extends State<MatchScreen> {
   }
 
   void _confirmEnd(BuildContext context, MatchController ctrl) {
+    final l10n = L10n.read(context);
     showDialog(
       context: context,
       builder: (ctx) => AlertDialog(
-        title: const Text('ننهي المباراة؟'),
-        content: const Text('رح نعرض النتيجة الحالية.'),
+        title: Text(l10n.t('endConfirmTitle')),
+        content: Text(l10n.t('endConfirmBody')),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(ctx),
-            child: const Text('خلّينا نكمّل'),
+            child: Text(l10n.t('keepPlaying')),
           ),
           ElevatedButton(
             onPressed: () {
               Navigator.pop(ctx);
               ctrl.endMatch();
             },
-            child: const Text('إنهاء'),
+            child: Text(l10n.t('end')),
           ),
         ],
       ),
