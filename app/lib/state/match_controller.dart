@@ -15,6 +15,9 @@ class MatchController extends ChangeNotifier with WidgetsBindingObserver {
 
   static const _saveKey = 'kalma-match-v1';
   static const _soundKey = 'kalma-sound';
+  static const _recentKey = 'kalma-recent-players-v1';
+  static const _recentCap = 90;
+  static const _recentFrontWindow = 36;
 
   AppView view = AppView.home;
   MatchConfig setupConfig = MatchConfig.defaults();
@@ -22,11 +25,13 @@ class MatchController extends ChangeNotifier with WidgetsBindingObserver {
   bool soundOn = true;
   String? errorMessage;
   Timer? _ticker;
+  Map<String, List<String>> _recentByBucket = {};
 
   Future<void> init() async {
     WidgetsBinding.instance.addObserver(this);
     final prefs = await SharedPreferences.getInstance();
     soundOn = prefs.getString(_soundKey) != 'off';
+    _loadRecent(prefs);
     final raw = prefs.getString(_saveKey);
     if (raw != null) {
       try {
@@ -40,6 +45,64 @@ class MatchController extends ChangeNotifier with WidgetsBindingObserver {
       } catch (_) {}
     }
     notifyListeners();
+  }
+
+  String _bucketFor(MatchConfig config) =>
+      '${config.category}|${config.difficulty}';
+
+  void _loadRecent(SharedPreferences prefs) {
+    final raw = prefs.getString(_recentKey);
+    if (raw == null || raw.isEmpty) {
+      _recentByBucket = {};
+      return;
+    }
+    try {
+      final decoded = jsonDecode(raw);
+      if (decoded is! Map) {
+        _recentByBucket = {};
+        return;
+      }
+      _recentByBucket = {
+        for (final e in decoded.entries)
+          e.key.toString(): (e.value as List).map((v) => v.toString()).toList(),
+      };
+    } catch (_) {
+      _recentByBucket = {};
+    }
+  }
+
+  Future<void> _persistRecent() async {
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.setString(_recentKey, jsonEncode(_recentByBucket));
+  }
+
+  /// Remember names that already showed up so the next match prefers others.
+  void _rememberRecentFromMatch(MatchState state) {
+    final bucket = _bucketFor(state.config);
+    final next = List<String>.from(_recentByBucket[bucket] ?? const []);
+    final seen = next.toSet();
+    void push(String id) {
+      if (id.isEmpty || seen.contains(id)) return;
+      seen.add(id);
+      next.add(id);
+    }
+
+    for (final entry in state.history) {
+      push(entry.player.id);
+    }
+    if (state.current != null) {
+      push(state.current!.player.id);
+    }
+    final front = state.deck.take(_recentFrontWindow);
+    for (final p in front) {
+      push(p.id);
+    }
+    if (next.length > _recentCap) {
+      _recentByBucket[bucket] = next.sublist(next.length - _recentCap);
+    } else {
+      _recentByBucket[bucket] = next;
+    }
+    _persistRecent();
   }
 
   @override
@@ -108,7 +171,19 @@ class MatchController extends ChangeNotifier with WidgetsBindingObserver {
   void startNewMatch() {
     errorMessage = null;
     try {
-      match = E.createMatch(setupConfig, builtinPlayers);
+      if (match != null) {
+        _rememberRecentFromMatch(match!);
+      }
+      final avoid = Set<String>.from(
+        _recentByBucket[_bucketFor(setupConfig)] ?? const [],
+      );
+      match = E.createMatch(
+        setupConfig,
+        builtinPlayers,
+        null,
+        avoid,
+      );
+      _rememberRecentFromMatch(match!);
       view = AppView.match;
       _persist();
       _ensureTicker();
@@ -221,6 +296,9 @@ class MatchController extends ChangeNotifier with WidgetsBindingObserver {
         match!.config.seconds > 0 &&
         E.remaining(match!) == 0) {
       match = E.resolveRound(match!, null, 'timeout');
+    }
+    if (match!.phase == 'finished') {
+      _rememberRecentFromMatch(match!);
     }
     _persist();
     _ensureTicker();

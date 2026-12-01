@@ -1,3 +1,5 @@
+import 'dart:math';
+
 import 'models.dart';
 
 const int engineVersion = 1;
@@ -57,10 +59,10 @@ List<Player> makePool(List<Player> players, MatchConfig config) {
 }
 
 List<T> shuffled<T>(List<T> list, [double Function()? rng]) {
-  final random = rng ?? () => (DateTime.now().microsecondsSinceEpoch % 10000) / 10000.0;
+  final random = rng ?? Random().nextDouble;
   final a = List<T>.from(list);
   for (var i = a.length - 1; i > 0; i--) {
-    final j = (random() * (i + 1)).floor();
+    final j = (random() * (i + 1)).floor().clamp(0, i);
     final tmp = a[i];
     a[i] = a[j];
     a[j] = tmp;
@@ -68,12 +70,38 @@ List<T> shuffled<T>(List<T> list, [double Function()? rng]) {
   return a;
 }
 
+/// Build a deck that prefers players not seen recently.
+/// Recent ids are pushed to the back so 1–2 repeats can still appear late,
+/// but a fresh match won't open with the same set again.
+List<Player> buildDeck(
+  List<Player> pool, {
+  Set<String> avoidIds = const {},
+  double Function()? rng,
+}) {
+  if (avoidIds.isEmpty) return shuffled(pool, rng);
+  final fresh = <Player>[];
+  final recent = <Player>[];
+  for (final p in pool) {
+    if (avoidIds.contains(p.id)) {
+      recent.add(p);
+    } else {
+      fresh.add(p);
+    }
+  }
+  return [...shuffled(fresh, rng), ...shuffled(recent, rng)];
+}
+
 MatchState createMatch(
   MatchConfig config,
   List<Player> players, [
   double Function()? rng,
+  Set<String> avoidIds = const {},
 ]) {
-  final deck = shuffled(makePool(players, config), rng);
+  final deck = buildDeck(
+    makePool(players, config),
+    avoidIds: avoidIds,
+    rng: rng,
+  );
   if (deck.length < 2) {
     throw StateError('errPoolSmall');
   }

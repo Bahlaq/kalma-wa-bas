@@ -193,6 +193,19 @@ void main() {
     expect(E.historyCorrectCount(s), 1);
   });
 
+  test('buildDeck puts avoided ids later so rematches feel fresh', () {
+    final pool = E.makePool(
+      builtinPlayers,
+      baseConfig(category: 'all', difficulty: 'easy'),
+    );
+    expect(pool.length, greaterThan(20));
+    final avoid = pool.take(12).map((p) => p.id).toSet();
+    final deck = E.buildDeck(pool, avoidIds: avoid, rng: () => 0.2);
+    final front = deck.take(10).map((p) => p.id).toSet();
+    expect(front.intersection(avoid).length, lessThan(3));
+    expect(deck.map((p) => p.id).toSet().length, pool.length);
+  });
+
   test('rerollPlayer swaps footballer and restarts reveal', () {
     var s = newMatch();
     final first = s.current!.player.id;
