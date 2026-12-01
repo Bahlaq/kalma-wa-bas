@@ -1,0 +1,54 @@
+محمد الأمين عمورة|easy|alg
+عبدالله بن سبعيني|easy|alg
+سالم الهجرس|easy|qsl
+طلال الخالدي|easy|qsl
+محمد كاسولا|hard|qsl
+عبدالرحمن المزيعل|easy|kwt
+سلمان العازمي|easy|kwt
+محمد فريح|medium|kwt
+محمد عطوي|easy|leb
+جلال الحسن|easy|leb
+أحمد مبارك الوهيبي|easy|omn
+سعيد السليمي|easy|omn
+يعقوب المعشري|hard|omn
+هاني الضاحي|hard|omn
+كالفين ستينغس|medium|ered
+ماتيس دي ليخت|hard|ered
+رافا سيلفا|easy|ligapt
+بيدرو نيتو|easy|ligapt
+ويليام كارفاليو|hard|ligapt
+ريناتو سانشيس|hard|ligapt
+جواو بالمينيا|hard|ligapt
+كيرم أكتورك أوغلو|easy|superlig
+أوركون كوكجو|easy|superlig
+تشاغتار سويونجو|hard|superlig
+أوزان توفان|hard|superlig
+هانز فانكن|hard|bel
+تونيس فيليبس|hard|bel
+أودسون إدوارد|easy|sco
+كيفن نيسبت|easy|sco
+جو نيوبل|easy|sco
+أوربلين بينيدا|easy|ligamx
+دييغو روسي|easy|mls
+أليخاندرو بوزويلو|easy|mls
+ريتسو دوان|easy|jleague
+يويا أوساكو|easy|jleague
+يوتو ناغاتومو|hard|jleague
+سون هيونغ مين|easy|kleague
+بارك جي سونغ|hard|kleague
+كي سونغ يونغ|hard|kleague
+إلكسون|easy|csl
+باوليستا|easy|csl
+ليلوي مابوي|easy|psl
+إيفينس كاكو|easy|psl
+سبيسو زواني|medium|psl
+ثيبا سيباني|hard|psl
+كينغسلي أوباه|easy|npfl
+هنري أونييكورو|easy|npfl
+جوزيف يوبو|hard|npfl
+ميلان دورتونتشيتش|easy|aleague
+أليستر روي|easy|aleague
+براندون بوريلو|easy|aleague
+أندرو ريدماين|hard|aleague
+كيم جين سو|easy|kleague
+تيبوخو موكوينا|easy|psl

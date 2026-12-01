@@ -6,6 +6,7 @@ import 'package:kalma_wa_bas/engine/models.dart';
 MatchConfig baseConfig({
   String category = 'all',
   String difficulty = 'all',
+  String league = 'all',
   String customNames = '',
   int seconds = 90,
   int target = 5,
@@ -19,6 +20,7 @@ MatchConfig baseConfig({
     target: target,
     category: category,
     difficulty: difficulty,
+    league: league,
     customNames: customNames,
   );
 }
@@ -168,7 +170,7 @@ void main() {
   });
 
   test('all category/difficulty pairs have a playable pool', () {
-    for (final category in ['all', 'arab', 'world', 'legends']) {
+    for (final category in ['all', 'arab', 'europe', 'world', 'legends']) {
       for (final difficulty in ['all', 'easy', 'medium', 'hard']) {
         final pool = E.makePool(
           builtinPlayers,
@@ -191,6 +193,16 @@ void main() {
     expect(s.history.first.answererName, guesser);
     expect(E.historyAnswerer(s, s.history.first), guesser);
     expect(E.historyCorrectCount(s), 1);
+  });
+
+  test('league plus level keeps only that league', () {
+    final pool = E.makePool(
+      builtinPlayers,
+      baseConfig(category: 'all', difficulty: 'easy', league: 'jor'),
+    );
+    expect(pool.length, greaterThanOrEqualTo(4));
+    expect(pool.every((p) => p.tags.contains('lg:jor')), isTrue);
+    expect(pool.every((p) => p.difficulty == 'easy'), isTrue);
   });
 
   test('buildDeck puts avoided ids later so rematches feel fresh', () {

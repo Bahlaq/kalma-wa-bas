@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
+import '../data/leagues.dart';
 import '../engine/models.dart';
 import '../l10n/l10n.dart';
 import '../state/match_controller.dart';
@@ -24,12 +25,14 @@ class _SetupScreenState extends State<SetupScreen> {
   late int _target;
   late String _difficulty;
   late String _category;
+  late String _league;
 
-  static const _packKeys = ['all', 'legends', 'arab', 'world'];
+  static const _packKeys = ['all', 'arab', 'europe', 'world', 'legends'];
   static const _packL10n = {
     'all': 'packAll',
     'legends': 'packLegends',
     'arab': 'packArab',
+    'europe': 'packEurope',
     'world': 'packWorld',
   };
   static const _levelKeys = ['all', 'easy', 'medium', 'hard'];
@@ -54,6 +57,7 @@ class _SetupScreenState extends State<SetupScreen> {
     _target = [5, 7, 11].contains(c.target) ? c.target : 11;
     _difficulty = _levelKeys.contains(c.difficulty) ? c.difficulty : 'all';
     _category = _packKeys.contains(c.category) ? c.category : 'all';
+    _league = leagueIds.contains(c.league) ? c.league : 'all';
   }
 
   @override
@@ -100,6 +104,7 @@ class _SetupScreenState extends State<SetupScreen> {
         target: _target,
         category: _category,
         difficulty: _difficulty,
+        league: _league,
       );
 
   void _persistNames(L10n l10n) {
@@ -186,6 +191,8 @@ class _SetupScreenState extends State<SetupScreen> {
         _teamCard(l10n, index: 1, teamCtrl: _team1, m0: _m10, m1: _m11, color: Usa94Colors.red),
         const SizedBox(height: 18),
         _packCard(l10n),
+        const SizedBox(height: 14),
+        _leagueCard(l10n),
         const SizedBox(height: 14),
         _levelCard(l10n),
         const SizedBox(height: 14),
@@ -344,14 +351,56 @@ class _SetupScreenState extends State<SetupScreen> {
             onTap: () {
               setState(() {
                 _category = key;
-                if (key == 'legends' && _difficulty != 'all') {
-                  _difficulty = 'all';
-                }
+                if (key != 'all') _league = 'all';
               });
               _persistAndRefresh(l10n);
             },
           ),
       ],
+    );
+  }
+
+  Widget _leagueCard(L10n l10n) {
+    return Container(
+      padding: const EdgeInsets.all(16),
+      decoration: BoxDecoration(
+        color: Usa94Colors.paper,
+        borderRadius: BorderRadius.circular(16),
+        border: Border.all(color: Usa94Colors.line),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            l10n.t('leagueTitle'),
+            style: const TextStyle(fontWeight: FontWeight.w800),
+          ),
+          const SizedBox(height: 6),
+          Text(
+            l10n.t('leagueHint'),
+            style: const TextStyle(color: Usa94Colors.muted, height: 1.4),
+          ),
+          const SizedBox(height: 12),
+          Wrap(
+            spacing: 8,
+            runSpacing: 8,
+            children: [
+              for (final id in leagueIds)
+                ChoiceChip(
+                  label: Text(l10n.t(leagueL10n[id]!)),
+                  selected: _league == id,
+                  onSelected: (_) {
+                    setState(() {
+                      _league = id;
+                      if (id != 'all') _category = 'all';
+                    });
+                    _persistAndRefresh(l10n);
+                  },
+                ),
+            ],
+          ),
+        ],
+      ),
     );
   }
 

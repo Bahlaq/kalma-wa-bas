@@ -57,6 +57,7 @@ class MatchConfig {
     required this.target,
     required this.category,
     required this.difficulty,
+    this.league = 'all',
     this.customNames = '',
   });
 
@@ -65,6 +66,7 @@ class MatchConfig {
   final int target;
   final String category;
   final String difficulty;
+  final String league;
   final String customNames;
 
   MatchConfig copy() => MatchConfig(
@@ -73,6 +75,7 @@ class MatchConfig {
         target: target,
         category: category,
         difficulty: difficulty,
+        league: league,
         customNames: customNames,
       );
 
@@ -82,6 +85,7 @@ class MatchConfig {
         'target': target,
         'category': category,
         'difficulty': difficulty,
+        'league': league,
         'customNames': customNames,
       };
 
@@ -93,6 +97,7 @@ class MatchConfig {
         target: json['target'] as int,
         category: json['category'] as String,
         difficulty: json['difficulty'] as String,
+        league: (json['league'] as String?) ?? 'all',
         customNames: (json['customNames'] as String?) ?? '',
       );
 

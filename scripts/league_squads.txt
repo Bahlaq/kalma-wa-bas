@@ -1,0 +1,556 @@
+يزيد أبو ليلى|easy|jor
+صالح راتب|easy|jor
+إبراهيم سيف|easy|jor
+إحسان حداد|easy|jor
+محمد أبو زريق|easy|jor
+أحمد العيساوي|easy|jor
+رجائي عايد|medium|jor
+محمود شوابكة|medium|jor
+يزن العرب|medium|jor
+شادي أبو هشهش|medium|jor
+عمر قنديل|medium|jor
+محمد الباشا|medium|jor
+أحمد سريوين|hard|jor
+نور بني عطية|hard|jor
+سامي الداوود|hard|jor
+خضر الياس|hard|jor
+فارس شلباية|hard|jor
+أنس طربوش|hard|jor
+محمد الدميري|hard|jor
+أحمد أبو خوصة|hard|jor
+عبدالله المعيوف|easy|spl
+محمد العويس|easy|spl
+سالم النجدي|medium|spl
+عبدالإله العمري|medium|spl
+مد الله العليان|medium|spl
+مصعب الجوير|hard|spl
+سعد بالعبيد|hard|spl
+حمدان الشمراني|hard|spl
+أحمد فتحي|easy|egy
+حسين الشحات|easy|egy
+إمام عاشور|easy|egy
+مصطفى فتحي|medium|egy
+ياسر إبراهيم|medium|egy
+محمد هاني|medium|egy
+أكرم توفيق|medium|egy
+محمود كهربا|easy|egy
+أحمد قندوسي|hard|egy
+محمد عبدالشافي|medium|egy
+علي جبر|hard|egy
+عمرو وردة|medium|egy
+جنش|hard|egy
+باسم مرسي|hard|egy
+يحيى جبران|easy|botola
+سفيان رحيمي|easy|botola
+أيوب الكعبي|easy|botola
+يحيى عطية الله|medium|botola
+نايف أكرد|medium|botola
+أشرف داري|medium|botola
+عبدالرزاق حمدالله|easy|botola
+محمد الناهيري|hard|botola
+بدر بانون|medium|botola
+عبدالإله الحافيظي|hard|botola
+وليد الكرتي|hard|botola
+حمزة منديل|hard|botola
+يوسف بلايلي|easy|alg
+رياض بودبوز|easy|alg
+سعيد بن رحمة|easy|alg
+إسلام سليماني|easy|alg
+حسين بن عيادة|medium|alg
+آدم أوناس|medium|alg
+يوسف عطال|medium|alg
+مهدي زرقان|hard|alg
+رايس مبولحي|medium|alg
+حسين بلحاج|hard|alg
+مهدي زفان|hard|alg
+نبيل بن طالب|medium|alg
+يوسف المساكني|easy|tun
+وهبي الخزري|easy|tun
+إلياس السخيري|easy|tun
+حنبعل المجبري|medium|tun
+علي معلول|easy|tun
+أنس البدري|medium|tun
+فرجاني ساسي|medium|tun
+حمدي النقاز|hard|tun
+ياسين الشيخاوي|medium|tun
+محمد علي بن رمضان|hard|tun
+وهبي الخزري|easy|tun
+سيف الدين الخاوي|hard|tun
+علي مبخوت|easy|uae
+عمر عبدالرحمن|easy|uae
+كايو كانيدو|easy|uae
+فابيو ليما|medium|uae
+خليل إبراهيم|medium|uae
+بندر محمد|medium|uae
+وليد عباس|hard|uae
+محمد الشامسي|hard|uae
+عبدالله الرشيدي|hard|uae
+طارق أحمد|medium|uae
+أحمد خليل|easy|uae
+خالد عيسى|medium|uae
+أكرم عفيف|easy|qsl
+المعز علي|easy|qsl
+حسن الهيدوس|easy|qsl
+بوعلام خوخي|medium|qsl
+عبدالكريم حسن|medium|qsl
+عبدالعزيز حاتم|medium|qsl
+مشعل برشم|hard|qsl
+يوسف أبو علي|hard|qsl
+سالم الهندي|hard|qsl
+أحمد علاء الدين|medium|qsl
+بدر المطوع|easy|kwt
+عبدالله وبران|medium|kwt
+مؤيد الحداد|hard|kwt
+جاسم الهويدي|hard|kwt
+فهد الأنصاري|medium|kwt
+سعد الحوطي|medium|kwt
+عبدالله ماوي|hard|kwt
+يوسف ناصر|easy|kwt
+أحمد الحاوي|hard|kwt
+حمود سلطان|hard|uae
+يونس محمود|easy|irq
+مهند علي|easy|irq
+أيمن حسين|easy|irq
+بشار رسن|medium|irq
+علي عدنان|medium|irq
+مصطفى كريم|medium|irq
+سعد عبدالأمير|hard|irq
+جليل كاظم|hard|irq
+سلام شاكر|hard|irq
+نشار علي|medium|irq
+حسين علي بيليه|hard|kwt
+حسن معتوق|easy|leb
+محمد حيدر|medium|leb
+نادر متوسل|medium|leb
+جوان الحاج|hard|leb
+خالد التكه جي|hard|leb
+عباس أحمد عطوي|medium|leb
+مهدي خليفة|hard|leb
+محمد غدار|easy|leb
+حسن شمسين|medium|leb
+وليد إسماعيل|hard|leb
+عمر خربين|easy|syr
+عمر السومة|easy|syr
+محمود المواس|medium|syr
+فراس الخطيب|medium|syr
+عبدالله الشامي|hard|syr
+معتز ياسين|hard|syr
+إبراهيم العالمة|medium|syr
+جهاد الحسين|hard|syr
+وائل أيوب|medium|syr
+عبد الرزاق الحمدوني|hard|syr
+علي الحبسي|easy|omn
+عيسى العواضي|medium|omn
+أحمد مبارك|medium|omn
+سعيد الرزيقي|hard|omn
+فوزي بشير|hard|omn
+هاشم صالح|hard|omn
+عبدالعزيز المقبالي|medium|omn
+خالد الكعبي|hard|omn
+جميل العويسي|medium|omn
+محسن الغساني|easy|omn
+إيرلينغ هالاند|easy|epl
+محمد صلاح|easy|epl
+كيفن دي بروين|easy|epl
+بوكايو ساكا|easy|epl
+كول بالمر|easy|epl
+فيل فودين|easy|epl
+سون هيونغ مين|easy|epl
+ديكلان رايس|medium|epl
+برونو فيرنانديز|easy|epl
+ترينت ألكسندر أرنولد|medium|epl
+أندرو روبرتسون|medium|epl
+ويليام ساليبا|medium|epl
+غابرييل ماغاليايس|medium|epl
+كايل ووكر|medium|epl
+أليسون بيكر|easy|epl
+فيرجيل فان دايك|easy|epl
+مارتن أوديغارد|medium|epl
+جيمس ماديسون|medium|epl
+إنزو فرنانديز|medium|epl
+مويسس كايسيدو|medium|epl
+داروين نونيز|medium|epl
+لويس دياز|medium|epl
+ألكسندر إيساك|medium|epl
+جاك غريليش|medium|epl
+جون ستونز|hard|epl
+إريك داير|hard|epl
+كالن ويلسون|hard|epl
+ريفيل جيمس|hard|epl
+بن تشيلويل|hard|epl
+ليفي كولويل|hard|epl
+مايكل أوليسه|hard|epl
+برونو غيمارايس|medium|epl
+غابرييل مارتينيلي|medium|epl
+كريس وود|hard|epl
+دومينيك كالفيرت لوين|medium|epl
+جوردان هندرسون|medium|epl
+فابينيو|hard|epl
+ساديو ماني|easy|epl
+إيدين هازارد|easy|epl
+سيرجيو أغويرو|easy|epl
+لامين يامال|easy|laliga
+فينيسيوس جونيور|easy|laliga
+جود بيلينغهام|easy|laliga
+روبرت ليفاندوفسكي|easy|laliga
+بيدري|easy|laliga
+غافي|medium|laliga
+فرينكي دي يونغ|medium|laliga
+أوريليان تشواميني|medium|laliga
+إدواردو كامافينغا|medium|laliga
+دانيال كارفاخال|medium|laliga
+إيدر ميليتاو|medium|laliga
+تيبو كورتوا|easy|laliga
+أنطونيو روديغر|medium|laliga
+فيديريكو فالفيردي|medium|laliga
+براهييم دياز|medium|laliga
+جواو فيليكس|medium|laliga
+أنطوان غريزمان|easy|laliga
+ألفارو موراتا|medium|laliga
+رونالد أراوخو|medium|laliga
+فيرمين لوبيز|hard|laliga
+نيكو ويليامز|medium|laliga
+مارك أندريه تير شتيغن|medium|laliga
+يان أوبلاك|medium|laliga
+داني سيبايوس|hard|laliga
+إيسكو|medium|laliga
+ماركو أسينسيو|medium|laliga
+ناتشو فيرنانديز|hard|laliga
+لوكاس فاسكيز|hard|laliga
+فيرلاند ميندي|hard|laliga
+ديفيد ألابا|medium|laliga
+كيلور نافاس|medium|laliga
+لوكا مودريتش|easy|laliga
+كريم بنزيما|easy|laliga
+لويس سواريز|easy|laliga
+ليونيل ميسي|easy|laliga
+فيكتور أوسيمين|easy|seriea
+لاوتارو مارتينيز|easy|seriea
+رافائيل لياو|easy|seriea
+نيكولو باريلا|medium|seriea
+هاكان تشالهان أوغلو|medium|seriea
+فيديريكو كييزا|medium|seriea
+لورينزو بيليغريني|medium|seriea
+دوسان فلاهوفيتش|medium|seriea
+باولو ديبالا|easy|seriea
+ماورو إيكاردي|medium|seriea
+روميلو لوكاكو|easy|seriea
+أليساندرو باستوني|medium|seriea
+فيديريكو دي ماركو|hard|seriea
+نيكولا باريلا|medium|seriea
+ستانيسلاف لوبوتكا|hard|seriea
+خفيتشا كفاراتسخيليا|easy|seriea
+تامي أبراهام|medium|seriea
+ماتيو زانيولو|hard|seriea
+ساندرو تونالي|medium|seriea
+جيانلويجي دوناروما|easy|seriea
+مايك ماينان|medium|seriea
+تيو هيرنانديز|medium|seriea
+رافائيل لياو|easy|seriea
+أوليفر جيرو|medium|seriea
+إيدين دجيكو|easy|seriea
+ليوناردو بونوتشي|hard|seriea
+جورجيو كييليني|hard|seriea
+جمال موسيالا|easy|bund
+فلوريان فيرتز|easy|bund
+هاري كين|easy|bund
+جمال موسيالا|easy|bund
+مانويل نوير|easy|bund
+جوشوا كيميش|medium|bund
+توماس مولر|easy|bund
+ليروي ساني|medium|bund
+سيرج غنابري|medium|bund
+ألفونسو ديفيز|medium|bund
+دايوت أوباميكانو|medium|bund
+كيم مين جاي|medium|bund
+جريجور كوبل|hard|bund
+يوسكو غفارديول|medium|bund
+إلكاي غوندوغان|easy|bund
+ماركو رويس|medium|bund
+ماتس هوملز|medium|bund
+روبرت ليفاندوفسكي|easy|bund
+كريستوفر نكونكو|medium|bund
+لويس دياز|easy|bund
+جوناثان تاه|hard|bund
+إكسكيل بالاثيوس|hard|bund
+باتريك شيك|medium|bund
+فكتور بونيفاس|medium|bund
+يوليان براندت|hard|bund
+نيكو شلوتربك|hard|bund
+ماتياس غينتر|hard|bund
+كيليان مبابي|easy|ligue1
+عثمان ديمبيلي|easy|ligue1
+أشرف حكيمي|easy|ligue1
+خفيتشا كفاراتسخيليا|easy|ligue1
+جيانلويجي دوناروما|easy|ligue1
+وارن زائير إيميري|medium|ligue1
+برادلي باركولا|medium|ligue1
+أكرم حسان|hard|ligue1
+راندال كولو مواني|medium|ligue1
+غونزالو راموس|medium|ligue1
+نونو مينديش|medium|ligue1
+ماركينهوس|medium|ligue1
+فيتينا|hard|ligue1
+أليكساندر لاكازيت|medium|ligue1
+ميمفيس ديباي|medium|ligue1
+جوناثان ديفيد|medium|ligue1
+لوسيانو سانشيز|hard|ligue1
+مايكل أوليسي|medium|ligue1
+برادلي باركولا|medium|ligue1
+أديمولا لوكمان|hard|ligue1
+جان كلير توديبو|hard|ligue1
+محمد أمين جويري|hard|ligue1
+موسى التعمري|easy|ligue1
+فيرجل فان دايك|easy|ered
+كودي غاكبو|medium|ered
+ريان غرافينبيرخ|medium|ered
+بريان بروبي|medium|ered
+تشافي سيمونز|easy|ered
+ستيفن بيرخويس|hard|ered
+تيمو فيرنر|medium|ered
+دونيل مالين|medium|ered
+يوسف النصيري|easy|ligapt
+برونو فيرنانديز|easy|ligapt
+رفائيل لياو|easy|ligapt
+أوتاڤيو|medium|ligapt
+غونزالو راموس|medium|ligapt
+ديوغو كوستا|medium|ligapt
+فيتور فيريرا|hard|ligapt
+نصير مزراوي|medium|ligapt
+بيدرو غونسالفيس|medium|ligapt
+جواو نيفيس|medium|ligapt
+رفائيل غيريرو|medium|ligapt
+أوتافيو|medium|ligapt
+حكيم زياش|easy|superlig
+إدين دجيكو|easy|superlig
+دوسان تاديتش|medium|superlig
+سيباستيان شيماني|medium|superlig
+فريد|medium|superlig
+إيرين ديرفيش أوغلو|hard|superlig
+عبدالكريم برداكجي|hard|superlig
+يوسوف يازجي|medium|superlig
+جنك توسون|medium|superlig
+أردا غولر|easy|superlig
+إنزو فرنانديز|easy|bel
+موسى التعمري|easy|bel
+شارل دي كتيلايير|medium|bel
+ياري فيرسخايرين|hard|bel
+سيمون مينيوليه|medium|bel
+تيموثي كاستاني|hard|bel
+يوري تيليمانس|easy|bel
+كيفن دي بروين|easy|bel
+روميلو لوكاكو|easy|bel
+جيريمي دوكو|medium|bel
+سكوت ماكتوميناي|medium|sco
+مات أورايلي|medium|sco
+كالوم ماكغريغور|hard|sco
+جو هارت|medium|sco
+كييران تيرني|medium|sco
+أندي روبرتسون|easy|sco
+جيمس فورست|hard|sco
+سكوت براون|hard|sco
+ألفريدو موريلوس|medium|sco
+جيمس تافيرنير|hard|sco
+نيمار|easy|bra
+فينيسيوس جونيور|easy|bra
+إندريك|medium|bra
+غابرييل مارتينيلي|medium|bra
+برونو غيمارايس|medium|bra
+لوكاس باكيتا|medium|bra
+ريتشارليسون|easy|bra
+أليسون بيكر|easy|bra
+إديرونسون مورايس|medium|bra
+كاسيميرو|medium|bra
+هالك|easy|bra
+فيليب كوتينيو|medium|bra
+داني ألفيس|medium|bra
+تيوغو سيلفا|hard|bra
+ماركينهوس|medium|bra
+رافينيا|easy|bra
+رودريغو|easy|bra
+غابرييل جيسوس|medium|bra
+أنتوني إلانغا|hard|bra
+بيدرو|medium|bra
+رافائيل فيغا|hard|bra
+ليونيل ميسي|easy|arg
+أنخيل دي ماريا|easy|arg
+خوليان ألفاريز|easy|arg
+إنزو فرنانديز|easy|arg
+أليكسس ماك أليستر|medium|arg
+كريستيان روميرو|medium|arg
+ليسندرو مارتينيز|medium|arg
+إيميليانو مارتينيز|easy|arg
+رودريغو دي بول|medium|arg
+ناهيول مولينا|hard|arg
+إكسيكيل بالاثيوس|hard|arg
+غونزالو مونتيل|hard|arg
+باولو ديبالا|easy|arg
+لوتارو مارتينيز|easy|arg
+نيكولا غونزاليس|medium|arg
+جيرمان كانو|medium|arg
+خوان فيرناندو كوينتيرو|medium|arg
+إيفر بانيغا|hard|arg
+ماركوس روجو|hard|arg
+رافائيل ماركيز|hard|ligamx
+هيرلينغ لوزانو|easy|ligamx
+راؤول خيمينيز|easy|ligamx
+غييرمو أوتشوا|medium|ligamx
+أندريس غواردادو|medium|ligamx
+هيكتور هيريرا|medium|ligamx
+هيكتور مورينو|hard|ligamx
+كارلوس فيلا|medium|ligamx
+سانتياغو خيمينيز|easy|ligamx
+إدسون ألفاريز|medium|ligamx
+سيزار مونتيس|hard|ligamx
+خورخي سانشيز|hard|ligamx
+أوريبي بيرالتا|hard|ligamx
+ليونيل ميسي|easy|mls
+سيرجيو بوسكيتس|medium|mls
+جوردي ألبا|medium|mls
+لويس سواريز|easy|mls
+إيفيرتون|medium|mls
+جوزيف مارتينيز|medium|mls
+لوتشيانو أكوستا|hard|mls
+كارلس جيل|hard|mls
+لورينزو إنسيني|medium|mls
+هيكتور هيريرا|medium|mls
+والكر زيمرمان|hard|mls
+جوردان موريس|hard|mls
+سون هيونغ مين|easy|kleague
+كيم مين جاي|easy|kleague
+لي كانغ إن|easy|kleague
+هوانغ هي تشان|medium|kleague
+سون جونغ مين|easy|kleague
+كيم يونغ غوون|hard|kleague
+تشو غيو سونغ|medium|kleague
+هوانغ إن بيوم|hard|kleague
+كيم سيونغ غيو|medium|kleague
+لي جاي سونغ|medium|kleague
+كاورو ميتوما|easy|jleague
+تاكيفوسا كوبو|easy|jleague
+دايزن مايدا|medium|jleague
+وايتارو إندو|medium|jleague
+هيدماسا موريتا|hard|jleague
+تاكيهيرو تومياسو|medium|jleague
+أيسيه أويدا|medium|jleague
+جونيا إيتو|hard|jleague
+تاكومي مينامينو|medium|jleague
+مايا يوشيدا|hard|jleague
+أوسكار|medium|csl
+هالك|easy|csl
+أوسكار إميليو|medium|csl
+بولينيو|hard|csl
+أكسل فيتسل|hard|csl
+غرازيانو بيلي|medium|csl
+ماركوس تيكسيرا|medium|csl
+آلان كارفاليو|easy|csl
+إليكسيو|hard|csl
+جياو زهي|hard|csl
+بيرسي تاو|easy|psl
+ثيبا مورينا|medium|psl
+رونوين ويليامز|medium|psl
+إيتوميلينغ خواني|hard|psl
+بيرسي تاو|easy|psl
+تبوخو موكوينا|hard|psl
+بيتر شالوليلي|medium|psl
+ديلين ماكوبولا|hard|psl
+فيكتور أوسيمين|easy|npfl
+أليكس إيوبم|medium|npfl
+صامويل تشوكويزي|medium|npfl
+كيليتشي إيهيناتشو|easy|npfl
+ويليام تروست إيكونغ|medium|npfl
+جون أوبى ميكيل|hard|npfl
+أحمد موسى|easy|npfl
+إيمانويل دينيس|medium|npfl
+جوسف أريبو|hard|npfl
+كالفن باسي|hard|npfl
+مات رايان|medium|aleague
+أديس أومور|medium|aleague
+جاك هينغ|hard|aleague
+كريغ غودوين|medium|aleague
+عجاي دين|hard|aleague
+ميلوس ديجينيك|hard|aleague
+ماثيو ليكى|medium|aleague
+جيمي ماكلارين|easy|aleague
+آدم تاجارت|medium|aleague
+عزيز بيهيتش|medium|aleague
+سفيان البوفال|easy|botola
+أمين زحزوح|easy|botola
+حمزة الجلاصي|easy|tun
+محمد علي بن عمور|easy|tun
+نادر الغندري|easy|tun
+غيث الحدادي|hard|tun
+يوسف عطال|easy|alg
+حسين بلحاج|easy|alg
+إسلام سليماني|easy|alg
+محمد بن خماسة|hard|alg
+بوعلام خوخي|easy|qsl
+عبدالكريم حسن|easy|qsl
+الحسن الهيدوس|easy|qsl
+مشعل برشم|hard|qsl
+علي جاسم|easy|irq
+حسين علي جبار|easy|irq
+محمود داود|easy|irq
+يوسف ناصر الكويتي|easy|kwt
+فهد الأنصاري|easy|kwt
+سعد الحوطي|easy|kwt
+عبدالله ماوي|medium|kwt
+محمد غدار|easy|leb
+حسن معتوق|easy|leb
+جوان عبيد|easy|leb
+تامر حاج محمد|easy|syr
+سانهارب ملكيان|easy|syr
+محمد قفيز|easy|syr
+إيهاب مكي|easy|syr
+محسن الغساني|easy|omn
+عبدالعزيز المقبالي|easy|omn
+فوزي بشير|hard|omn
+هاشم صالح|hard|omn
+إيناكي ويليامز|hard|laliga
+ميكل ميرينو|hard|laliga
+فابيان رويز|hard|laliga
+أوناي سيمون|hard|laliga
+ستيفن بيرخويس|medium|ered
+تشافي سيمونز|hard|ered
+ديوغو كوستا|easy|ligapt
+جواو نيفيس|easy|ligapt
+فيتور فيريرا|hard|ligapt
+بيدرو غونسالفيس|hard|ligapt
+رفائيل غيريرو|hard|ligapt
+أردا غولر|easy|superlig
+حكيم زياش|easy|superlig
+عبدالكريم برداكجي|hard|superlig
+إيرين ديرفيش أوغلو|hard|superlig
+ياري فيرسخايرين|hard|bel
+تيموثي كاستاني|hard|bel
+أندي روبرتسون|easy|sco
+كييران تيرني|easy|sco
+جيمس فورست|easy|sco
+لياندرو باريديس|hard|arg
+نيكولاس تاغليافيكو|hard|arg
+جيرمان بيزيلا|hard|arg
+إكسكيل غاراي|hard|arg
+سانتياغو خيمينيز|easy|ligamx
+لويس سواريز|easy|mls
+جوردي ألبا|easy|mls
+كاورو ميتوما|easy|jleague
+تاكيفوسا كوبو|easy|jleague
+جونيا إيتو|hard|jleague
+لي كانغ إن|easy|kleague
+هوانغ هي تشان|hard|kleague
+كيم يونغ غوون|hard|kleague
+أوسكار البرازيلي|easy|csl
+هالك|easy|csl
+غرازيانو بيلي|easy|csl
+بيرسي تاو|easy|psl
+ثيبا مورينا|easy|psl
+رونوين ويليامز|easy|psl
+بيتر شالوليلي|medium|psl
+إيتوميلينغ خواني|hard|psl
+أليكس إيوبم|easy|npfl
+أحمد موسى|easy|npfl
+جوسف أريبو|hard|npfl
+جيمي ماكلارين|easy|aleague
+آدم تاجارت|easy|aleague
+عجاي دين|easy|aleague
+جاك هينغ|hard|aleague

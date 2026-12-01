@@ -103,6 +103,39 @@ $curated = @{
 
 function Infer-Meta($playerKey, $name, $tags) {
   if ($curated.ContainsKey($playerKey)) { return $curated[$playerKey] }
+  if ($tags -match "lg:jor") { return @("JO", "الأردن", @("الوحدات", "الفيصلي", "الحسين")) }
+  if ($tags -match "lg:spl") { return @("SA", "السعودية", @("الهلال", "النصر", "الاتحاد")) }
+  if ($tags -match "lg:egy") { return @("EG", "مصر", @("الأهلي", "الزمالك")) }
+  if ($tags -match "lg:botola") { return @("MA", "المغرب", @("الوداد", "الرجاء")) }
+  if ($tags -match "lg:tun") { return @("TN", "تونس", @("الترجي", "النجم الساحلي")) }
+  if ($tags -match "lg:alg") { return @("DZ", "الجزائر", @("شباب بلوزداد")) }
+  if ($tags -match "lg:uae") { return @("AE", "الإمارات", @("العين", "الجزيرة")) }
+  if ($tags -match "lg:qsl") { return @("QA", "قطر", @("السد", "الدحيل")) }
+  if ($tags -match "lg:irq") { return @("IQ", "العراق", @("الزوراء", "القوة الجوية")) }
+  if ($tags -match "lg:kwt") { return @("KW", "الكويت", @("العربي", "القادسية")) }
+  if ($tags -match "lg:leb") { return @("LB", "لبنان", @("النجمة", "الأنصار")) }
+  if ($tags -match "lg:syr") { return @("SY", "سوريا", @("الوحدة", "الجيش")) }
+  if ($tags -match "lg:omn") { return @("OM", "عُمان", @("السيب", "ظفار")) }
+  if ($tags -match "lg:epl") { return @("GB", "إنجلترا", @("الدوري الإنجليزي")) }
+  if ($tags -match "lg:laliga") { return @("ES", "إسبانيا", @("الليغا")) }
+  if ($tags -match "lg:seriea") { return @("IT", "إيطاليا", @("الكالتشيو")) }
+  if ($tags -match "lg:bund") { return @("DE", "ألمانيا", @("بوندسليغا")) }
+  if ($tags -match "lg:ligue1") { return @("FR", "فرنسا", @("الدوري الفرنسي")) }
+  if ($tags -match "lg:ered") { return @("NL", "هولندا", @("أياكس", "فينورد")) }
+  if ($tags -match "lg:ligapt") { return @("PT", "البرتغال", @("بنفيكا", "بورتو")) }
+  if ($tags -match "lg:superlig") { return @("TR", "تركيا", @("غلطة سراي", "فنربخشة")) }
+  if ($tags -match "lg:bel") { return @("BE", "بلجيكا", @("أندرلخت", "كلوب بروج")) }
+  if ($tags -match "lg:sco") { return @("GB", "اسكتلندا", @("سيلتيك", "رينجرز")) }
+  if ($tags -match "lg:bra") { return @("BR", "البرازيل", @("فلامينغو", "بالميراس")) }
+  if ($tags -match "lg:arg") { return @("AR", "الأرجنتين", @("بوكا", "ريفر بليت")) }
+  if ($tags -match "lg:ligamx") { return @("MX", "المكسيك", @("أمريكا", "غوادالاخارا")) }
+  if ($tags -match "lg:mls") { return @("US", "أمريكا", @("إنتر ميامي")) }
+  if ($tags -match "lg:jleague") { return @("JP", "اليابان", @("كاواساكي", "يوكوهاما")) }
+  if ($tags -match "lg:kleague") { return @("KR", "كوريا الجنوبية", @("أولسان", "جيونبوك")) }
+  if ($tags -match "lg:csl") { return @("CN", "الصين", @("شنغهاي", "بكين")) }
+  if ($tags -match "lg:psl") { return @("ZA", "جنوب أفريقيا", @("صن داونز", "كايزر تشيفز")) }
+  if ($tags -match "lg:npfl") { return @("NG", "نيجيريا", @("إينييمبا", "كانو بيلارس")) }
+  if ($tags -match "lg:aleague") { return @("AU", "أستراليا", @("سيدني", "ملبورن")) }
   if ($tags -match "arab") {
     if ($name -match "تريكة|حضري|متعب|شيكابالا|مرموش|شناوي|صبحي|حسام حسن|أحمد حسن|زيدان|عمرو|الأهلي") {
       return @("EG", "مصر", @("الأهلي", "الزمالك"))

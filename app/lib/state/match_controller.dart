@@ -48,7 +48,7 @@ class MatchController extends ChangeNotifier with WidgetsBindingObserver {
   }
 
   String _bucketFor(MatchConfig config) =>
-      '${config.category}|${config.difficulty}';
+      '${config.category}|${config.difficulty}|${config.league}';
 
   void _loadRecent(SharedPreferences prefs) {
     final raw = prefs.getString(_recentKey);

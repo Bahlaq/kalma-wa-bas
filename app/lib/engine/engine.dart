@@ -43,6 +43,8 @@ List<Player> makePool(List<Player> players, MatchConfig config) {
             (p) =>
                 (config.category == 'all' ||
                     p.tags.contains(config.category)) &&
+                (config.league == 'all' ||
+                    p.tags.contains('lg:${config.league}')) &&
                 (config.difficulty == 'all' ||
                     p.difficulty == config.difficulty),
           )
