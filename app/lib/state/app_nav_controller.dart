@@ -1,7 +1,7 @@
 import 'package:flutter/widgets.dart';
 
 /// Top-level navigation: games hub vs a specific game module.
-enum AppSection { hub, kalma, quiz }
+enum AppSection { hub, kalma, quiz, party, whoami }
 
 class AppNavController extends ChangeNotifier {
   AppSection section = AppSection.hub;
@@ -21,6 +21,16 @@ class AppNavController extends ChangeNotifier {
   void openQuiz() {
     if (section == AppSection.quiz) return;
     section = AppSection.quiz;
+    notifyListeners();
+  }
+
+  void openParty() {
+    section = AppSection.party;
+    notifyListeners();
+  }
+
+  void openWhoami() {
+    section = AppSection.whoami;
     notifyListeners();
   }
 }

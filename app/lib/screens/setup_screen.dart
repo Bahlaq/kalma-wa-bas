@@ -6,6 +6,7 @@ import '../engine/models.dart';
 import '../l10n/l10n.dart';
 import '../state/match_controller.dart';
 import '../theme/usa94_theme.dart';
+import '../widgets/rules_card.dart';
 
 class SetupScreen extends StatefulWidget {
   const SetupScreen({super.key});
@@ -236,6 +237,18 @@ class _SetupScreenState extends State<SetupScreen> {
           ),
         ],
         const SizedBox(height: 20),
+        RulesCard(
+          title: l10n.t('kalmaRulesTitle'),
+          rules: [
+            l10n.t('kalmaRule1'),
+            l10n.t('kalmaRule2'),
+            l10n.t('kalmaRule3'),
+            l10n.t('kalmaRule4'),
+            l10n.t('kalmaRule5'),
+            l10n.t('kalmaRule6'),
+          ],
+        ),
+        const SizedBox(height: 16),
         SizedBox(
           width: double.infinity,
           height: 54,

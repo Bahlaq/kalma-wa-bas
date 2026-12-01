@@ -25,11 +25,20 @@ class QuizPlayScreen extends StatelessWidget {
       children: [
         Row(
           children: [
-            Expanded(child: _scorePill(match.sides[0].label, match.scores[0], match.active == 0 && match.phase == QuizPhase.question)),
+            Expanded(child: _scorePill(match.sides[0].name, match.scores[0], match.active == 0 && match.phase == QuizPhase.question)),
             const SizedBox(width: 10),
-            Expanded(child: _scorePill(match.sides[1].label, match.scores[1], match.active == 1 && match.phase == QuizPhase.question)),
+            Expanded(child: _scorePill(match.sides[1].name, match.scores[1], match.active == 1 && match.phase == QuizPhase.question)),
           ],
         ),
+        if (match.sides.any((side) => side.members.isNotEmpty)) ...[
+          const SizedBox(height: 8),
+          Text(
+            '${match.sides[0].name}: ${match.sides[0].members.join(' · ')}\n${match.sides[1].name}: ${match.sides[1].members.join(' · ')}',
+            maxLines: 4,
+            overflow: TextOverflow.ellipsis,
+            style: const TextStyle(color: Usa94Colors.muted, height: 1.4),
+          ),
+        ],
         const SizedBox(height: 14),
         Text(
           match.stealing ? l10n.t('quizStealTurn', {'name': match.sides[match.active].name}) : l10n.t('quizTurn', {'name': match.sides[match.active].name}),
@@ -187,14 +196,14 @@ class _Result extends StatelessWidget {
   Widget build(BuildContext context) {
     final title = match.winner == null
         ? l10n.t('quizTie')
-        : l10n.t('quizWinner', {'name': match.sides[match.winner!].label});
+        : l10n.t('quizWinner', {'name': match.sides[match.winner!].name});
     return ListView(
       padding: const EdgeInsets.fromLTRB(20, 28, 20, 28),
       children: [
         Text(title, style: const TextStyle(fontSize: 32, fontWeight: FontWeight.w900)),
         const SizedBox(height: 8),
         Text(
-          '${match.sides[0].label} ${match.scores[0]}  ·  ${match.sides[1].label} ${match.scores[1]}',
+          '${match.sides[0].name} ${match.scores[0]}  ·  ${match.sides[1].name} ${match.scores[1]}',
           style: const TextStyle(color: Usa94Colors.muted, fontSize: 18),
         ),
         const SizedBox(height: 22),

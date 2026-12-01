@@ -4,16 +4,23 @@ import 'package:provider/provider.dart';
 
 import 'l10n/app_languages.dart';
 import 'l10n/l10n.dart';
+import 'party/party_models.dart';
 import 'screens/games_hub_screen.dart';
 import 'screens/home_screen.dart';
 import 'screens/match_screen.dart';
+import 'screens/party_play_screen.dart';
+import 'screens/party_setup_screen.dart';
 import 'screens/quiz_play_screen.dart';
 import 'screens/quiz_setup_screen.dart';
 import 'screens/setup_screen.dart';
+import 'screens/whoami_play_screen.dart';
+import 'screens/whoami_setup_screen.dart';
 import 'state/app_nav_controller.dart';
 import 'state/locale_controller.dart';
 import 'state/match_controller.dart';
+import 'state/party_controller.dart';
 import 'state/quiz_controller.dart';
+import 'state/whoami_controller.dart';
 import 'theme/usa94_theme.dart';
 import 'widgets/language_picker.dart';
 import 'widgets/stadium_backdrop.dart';
@@ -27,6 +34,10 @@ Future<void> main() async {
   await matchCtrl.init();
   final quizCtrl = QuizController();
   await quizCtrl.init();
+  final partyCtrl = PartyController();
+  await partyCtrl.init();
+  final whoamiCtrl = WhoamiController();
+  await whoamiCtrl.init();
   final navCtrl = AppNavController();
   runApp(
     KalmaApp(
@@ -34,6 +45,8 @@ Future<void> main() async {
       localeController: localeCtrl,
       navController: navCtrl,
       quizController: quizCtrl,
+      partyController: partyCtrl,
+      whoamiController: whoamiCtrl,
     ),
   );
 }
@@ -45,12 +58,16 @@ class KalmaApp extends StatelessWidget {
     required this.localeController,
     required this.navController,
     required this.quizController,
+    required this.partyController,
+    required this.whoamiController,
   });
 
   final MatchController matchController;
   final LocaleController localeController;
   final AppNavController navController;
   final QuizController quizController;
+  final PartyController partyController;
+  final WhoamiController whoamiController;
 
   @override
   Widget build(BuildContext context) {
@@ -60,6 +77,8 @@ class KalmaApp extends StatelessWidget {
         ChangeNotifierProvider.value(value: localeController),
         ChangeNotifierProvider.value(value: navController),
         ChangeNotifierProvider.value(value: quizController),
+        ChangeNotifierProvider.value(value: partyController),
+        ChangeNotifierProvider.value(value: whoamiController),
       ],
       child: Consumer<LocaleController>(
         builder: (context, localeCtrl, _) {
@@ -102,6 +121,8 @@ class RootShell extends StatelessWidget {
       AppSection.hub => const GamesHubScreen(),
       AppSection.kalma => const KalmaShell(),
       AppSection.quiz => const QuizShell(),
+      AppSection.party => const PartyShell(),
+      AppSection.whoami => const WhoamiShell(),
     };
   }
 }
@@ -218,6 +239,70 @@ class QuizShell extends StatelessWidget {
         child: switch (quiz.view) {
           QuizView.setup => const QuizSetupScreen(),
           QuizView.play => const QuizPlayScreen(),
+        },
+      ),
+    );
+  }
+}
+
+class PartyShell extends StatelessWidget {
+  const PartyShell({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    final party = context.watch<PartyController>();
+    final l10n = context.l10n;
+    final nav = context.read<AppNavController>();
+    return Scaffold(
+      backgroundColor: Usa94Colors.bg,
+      appBar: AppBar(
+        leading: IconButton(
+          tooltip: l10n.t('hubGames'),
+          onPressed: () {
+            party.leave();
+            nav.openHub();
+          },
+          icon: const Icon(Icons.grid_view_rounded),
+        ),
+        title: Text(l10n.t(partyNameKey(party.kind)), style: const TextStyle(fontWeight: FontWeight.w900)),
+        actions: const [LanguageButton(), SizedBox(width: 8)],
+      ),
+      body: StadiumBackdrop(
+        child: switch (party.view) {
+          PartyView.setup => const PartySetupScreen(),
+          PartyView.play => const PartyPlayScreen(),
+        },
+      ),
+    );
+  }
+}
+
+class WhoamiShell extends StatelessWidget {
+  const WhoamiShell({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    final game = context.watch<WhoamiController>();
+    final l10n = context.l10n;
+    final nav = context.read<AppNavController>();
+    return Scaffold(
+      backgroundColor: Usa94Colors.bg,
+      appBar: AppBar(
+        leading: IconButton(
+          tooltip: l10n.t('hubGames'),
+          onPressed: () {
+            game.leave();
+            nav.openHub();
+          },
+          icon: const Icon(Icons.grid_view_rounded),
+        ),
+        title: Text(l10n.t('whoName'), style: const TextStyle(fontWeight: FontWeight.w900)),
+        actions: const [LanguageButton(), SizedBox(width: 8)],
+      ),
+      body: StadiumBackdrop(
+        child: switch (game.view) {
+          WhoamiView.setup => const WhoamiSetupScreen(),
+          WhoamiView.play => const WhoamiPlayScreen(),
         },
       ),
     );

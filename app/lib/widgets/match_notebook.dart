@@ -89,11 +89,13 @@ class _MatchNotebookState extends State<MatchNotebook> {
     final teamColor = entry.winner == null
         ? Usa94Colors.muted
         : (entry.winner == 0 ? Usa94Colors.royal : Usa94Colors.red);
-    final answerLabel = entry.winner == null
-        ? (entry.reason == 'timeout'
-            ? l10n.t('notebookTimeout')
-            : l10n.t('notebookSkip'))
-        : l10n.t('notebookAnswered', {'name': answerer});
+    final answerLabel = entry.reason == 'forbidden'
+        ? l10n.t('kalmaForbidden')
+        : entry.winner == null
+            ? (entry.reason == 'timeout'
+                ? l10n.t('notebookTimeout')
+                : l10n.t('notebookSkip'))
+            : l10n.t('notebookAnswered', {'name': answerer});
 
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: 8, horizontal: 4),

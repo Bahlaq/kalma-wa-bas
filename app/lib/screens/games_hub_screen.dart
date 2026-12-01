@@ -2,8 +2,11 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
 import '../l10n/l10n.dart';
+import '../party/party_models.dart';
 import '../state/app_nav_controller.dart';
 import '../state/match_controller.dart';
+import '../state/party_controller.dart';
+import '../state/whoami_controller.dart';
 import '../theme/usa94_theme.dart';
 import '../widgets/language_picker.dart';
 
@@ -102,14 +105,48 @@ class GamesHubScreen extends StatelessWidget {
                     onTap: () => context.read<AppNavController>().openQuiz(),
                   ),
                   const SizedBox(height: 12),
+                  _hubGame(
+                    context,
+                    l10n,
+                    kind: PartyKind.tf,
+                    icon: Icons.rule,
+                    accent: const Color(0xFF0E7A4C),
+                  ),
+                  const SizedBox(height: 12),
+                  _hubGame(
+                    context,
+                    l10n,
+                    kind: PartyKind.speed,
+                    icon: Icons.flash_on,
+                    accent: const Color(0xFFB45309),
+                  ),
+                  const SizedBox(height: 12),
+                  _hubGame(
+                    context,
+                    l10n,
+                    kind: PartyKind.link,
+                    icon: Icons.hub_outlined,
+                    accent: const Color(0xFF1E4DB7),
+                  ),
+                  const SizedBox(height: 12),
+                  _hubGame(
+                    context,
+                    l10n,
+                    kind: PartyKind.career,
+                    icon: Icons.route,
+                    accent: const Color(0xFF7C3AED),
+                  ),
+                  const SizedBox(height: 12),
                   _GameTile(
-                    title: l10n.t('gameComingSoon'),
-                    subtitle: l10n.t('gameComingSoonBlurb'),
-                    badge: l10n.t('soon'),
-                    icon: Icons.lock_outline,
-                    accent: Usa94Colors.muted,
-                    enabled: false,
-                    onTap: null,
+                    title: l10n.t('whoName'),
+                    subtitle: l10n.t('whoBlurb'),
+                    badge: l10n.t('whoBadge'),
+                    icon: Icons.person_search,
+                    accent: const Color(0xFF9F1239),
+                    onTap: () {
+                      context.read<WhoamiController>().enter();
+                      context.read<AppNavController>().openWhoami();
+                    },
                   ),
                 ]),
               ),
@@ -119,6 +156,32 @@ class GamesHubScreen extends StatelessWidget {
       ),
     );
   }
+}
+
+Widget _hubGame(
+  BuildContext context,
+  L10n l10n, {
+  required PartyKind kind,
+  required IconData icon,
+  required Color accent,
+}) {
+  final prefix = switch (kind) {
+    PartyKind.tf => 'tf',
+    PartyKind.speed => 'speed',
+    PartyKind.link => 'link',
+    PartyKind.career => 'career',
+  };
+  return _GameTile(
+    title: l10n.t('${prefix}Name'),
+    subtitle: l10n.t('${prefix}Blurb'),
+    badge: l10n.t('${prefix}Badge'),
+    icon: icon,
+    accent: accent,
+    onTap: () {
+      context.read<PartyController>().enter(kind);
+      context.read<AppNavController>().openParty();
+    },
+  );
 }
 
 class _GameTile extends StatelessWidget {

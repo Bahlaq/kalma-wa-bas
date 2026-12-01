@@ -431,6 +431,11 @@ class _MatchScreenState extends State<MatchScreen> {
                     fontWeight: FontWeight.w600,
                   ),
                 ),
+                const SizedBox(height: 8),
+                Text(
+                  l10n.t('kalmaForbiddenShort'),
+                  style: const TextStyle(color: Usa94Colors.red, fontWeight: FontWeight.w800, height: 1.4),
+                ),
                 const SizedBox(height: 14),
                 Text(
                   l10n.t('saysOneWord', {'name': E.cluePerson(match, c.turn)}),
@@ -532,6 +537,11 @@ class _MatchScreenState extends State<MatchScreen> {
             onPressed: () => _confirmSkip(context, ctrl),
             child: Text(l10n.t('skipRound')),
           ),
+          const SizedBox(height: 8),
+          OutlinedButton(
+            onPressed: () => _confirmForbidden(context, ctrl, match),
+            child: Text(l10n.t('kalmaForbidden')),
+          ),
         ],
       ],
     );
@@ -549,6 +559,7 @@ class _MatchScreenState extends State<MatchScreen> {
       _ => l10n.t('customDifficulty'),
     };
     final targetHit = E.matchWinner(match) != -1;
+    final forbidden = outcome.reason == 'forbidden';
 
     return Column(
       children: [
@@ -561,11 +572,13 @@ class _MatchScreenState extends State<MatchScreen> {
         Text(
           targetHit
               ? l10n.t('matchOverPast10')
-              : won
-                  ? l10n.t('sayGoal')
-                  : outcome.reason == 'timeout'
-                      ? l10n.t('timeUp')
-                      : l10n.t('noPointsRound'),
+              : forbidden
+                  ? l10n.t('kalmaForbidden')
+                  : won
+                      ? l10n.t('sayGoal')
+                      : outcome.reason == 'timeout'
+                          ? l10n.t('timeUp')
+                          : l10n.t('noPointsRound'),
           style: const TextStyle(
             color: Usa94Colors.lime,
             fontWeight: FontWeight.w700,
@@ -583,7 +596,7 @@ class _MatchScreenState extends State<MatchScreen> {
           style: const TextStyle(fontSize: 26, fontWeight: FontWeight.w900),
           textAlign: TextAlign.center,
         ),
-        if (won) ...[
+        if (won && !forbidden) ...[
           const SizedBox(height: 8),
           Text(
             l10n.t('notebookAnswered', {
@@ -756,6 +769,28 @@ class _MatchScreenState extends State<MatchScreen> {
               }
             },
             child: Text(l10n.t('rerollPlayer')),
+          ),
+        ],
+      ),
+    );
+  }
+
+  void _confirmForbidden(BuildContext context, MatchController ctrl, MatchState match) {
+    final l10n = L10n.read(context);
+    final other = match.config.teams[1 - match.current!.turn].name;
+    showDialog(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        title: Text(l10n.t('kalmaForbiddenTitle')),
+        content: Text(l10n.t('kalmaForbiddenBody', {'name': other})),
+        actions: [
+          TextButton(onPressed: () => Navigator.pop(ctx), child: Text(l10n.t('keepPlaying'))),
+          ElevatedButton(
+            onPressed: () {
+              Navigator.pop(ctx);
+              ctrl.forbiddenWord();
+            },
+            child: Text(l10n.t('kalmaForbidden')),
           ),
         ],
       ),

@@ -249,6 +249,12 @@ class MatchController extends ChangeNotifier with WidgetsBindingObserver {
     _apply((s) => E.resolveRound(s, team, 'correct'));
   }
 
+  void forbiddenWord() {
+    if (match?.phase != 'playing' || match?.current?.paused == true) return;
+    final other = 1 - match!.current!.turn;
+    _apply((s) => E.resolveRound(s, other, 'forbidden'));
+  }
+
   void skipRound() {
     if (match?.phase != 'playing') return;
     if (match!.current?.paused == false) {
