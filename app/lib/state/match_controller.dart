@@ -64,6 +64,11 @@ class MatchController extends ChangeNotifier with WidgetsBindingObserver {
 
   bool get hasActiveMatch => match != null && match!.phase != 'finished';
 
+  bool get hasLastFinishedMatch =>
+      match != null && match!.phase == 'finished';
+
+  bool get hasAnySavedMatch => match != null;
+
   int get poolPreviewCount =>
       E.makePool(builtinPlayers, setupConfig).length;
 
@@ -115,9 +120,22 @@ class MatchController extends ChangeNotifier with WidgetsBindingObserver {
   }
 
   void clearFinishedAndHome() {
+    // Keep finished match saved so home can show last result / winner.
+    view = AppView.home;
+    _persist();
+    notifyListeners();
+  }
+
+  void discardSavedMatch() {
     match = null;
     _clearSave();
     view = AppView.home;
+    notifyListeners();
+  }
+
+  void viewLastResult() {
+    if (match == null || match!.phase != 'finished') return;
+    view = AppView.match;
     notifyListeners();
   }
 
@@ -232,10 +250,11 @@ class MatchController extends ChangeNotifier with WidgetsBindingObserver {
 
   Future<void> _persist() async {
     final prefs = await SharedPreferences.getInstance();
-    if (match == null || match!.phase == 'finished') {
+    if (match == null) {
       await prefs.remove(_saveKey);
       return;
     }
+    // Keep in-progress AND finished matches so last game / winner survive.
     await prefs.setString(_saveKey, jsonEncode(match!.toJson()));
   }
 

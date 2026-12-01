@@ -4,6 +4,7 @@ import 'package:provider/provider.dart';
 import '../l10n/l10n.dart';
 import '../state/match_controller.dart';
 import '../theme/usa94_theme.dart';
+import '../widgets/saved_match_card.dart';
 
 class HomeScreen extends StatelessWidget {
   const HomeScreen({super.key});
@@ -13,6 +14,7 @@ class HomeScreen extends StatelessWidget {
     final ctrl = context.watch<MatchController>();
     final l10n = context.l10n;
     final active = ctrl.hasActiveMatch;
+    final finished = ctrl.hasLastFinishedMatch;
 
     return ListView(
       padding: const EdgeInsets.fromLTRB(20, 28, 20, 40),
@@ -58,60 +60,46 @@ class HomeScreen extends StatelessWidget {
             fontSize: 14,
           ),
         ),
-        const SizedBox(height: 28),
-        SizedBox(
-          height: 54,
-          child: ElevatedButton(
-            onPressed: () {
-              if (active) {
-                ctrl.resumeMatch();
-              } else {
-                ctrl.goSetup();
-              }
-            },
-            child: Text(active ? l10n.t('resumeMatch') : l10n.t('letsPlay')),
-          ),
-        ),
-        if (active) ...[
-          const SizedBox(height: 12),
-          TextButton(
-            onPressed: () => ctrl.goSetup(fromExisting: true),
-            child: Text(l10n.t('newMatch')),
+        const SizedBox(height: 24),
+        if (ctrl.hasAnySavedMatch) ...[
+          SavedMatchCard(
+            match: ctrl.match!,
+            onContinue: active ? ctrl.resumeMatch : null,
+            onViewResult: finished ? ctrl.viewLastResult : null,
+            onNewMatch: () => ctrl.goSetup(fromExisting: true),
           ),
           const SizedBox(height: 12),
-          Container(
-            padding: const EdgeInsets.all(14),
-            decoration: BoxDecoration(
-              color: Usa94Colors.paper,
-              borderRadius: BorderRadius.circular(14),
-              border: Border.all(color: Usa94Colors.line),
+          if (active)
+            TextButton(
+              onPressed: () => ctrl.goSetup(fromExisting: true),
+              child: Text(l10n.t('newMatch')),
             ),
-            child: Row(
-              children: [
-                Container(
-                  width: 10,
-                  height: 10,
-                  decoration: const BoxDecoration(
-                    color: Usa94Colors.lime,
-                    shape: BoxShape.circle,
-                  ),
-                ),
-                const SizedBox(width: 10),
-                Expanded(
-                  child: Text(
-                    l10n.t('savedMatch', {
-                      't0': ctrl.match!.config.teams[0].name,
-                      's0': '${ctrl.match!.scores[0]}',
-                      's1': '${ctrl.match!.scores[1]}',
-                      't1': ctrl.match!.config.teams[1].name,
-                    }),
-                    style: const TextStyle(fontWeight: FontWeight.w700),
-                  ),
-                ),
-              ],
+          if (finished)
+            TextButton(
+              onPressed: ctrl.discardSavedMatch,
+              child: Text(l10n.t('clearLastMatch')),
+            ),
+          const SizedBox(height: 12),
+        ],
+        if (!active)
+          SizedBox(
+            height: 54,
+            child: ElevatedButton(
+              onPressed: ctrl.goSetup,
+              child: Text(
+                finished ? l10n.t('playAgain') : l10n.t('letsPlay'),
+              ),
+            ),
+          )
+        else
+          SizedBox(
+            height: 54,
+            child: ElevatedButton(
+              onPressed: ctrl.resumeMatch,
+              child: Text(l10n.t('resumeMatch')),
             ),
           ),
-        ] else
+        if (!ctrl.hasAnySavedMatch)
           Padding(
             padding: const EdgeInsets.only(top: 16),
             child: Text(
