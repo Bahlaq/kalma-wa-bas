@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../l10n/l10n.dart';
 import '../party/roster.dart';
 import '../theme/usa94_theme.dart';
+import 'league_picker.dart';
 import 'member_list_editor.dart';
 
 class SetupCard extends StatelessWidget {
@@ -172,12 +173,16 @@ class ScopeLevelFields extends StatelessWidget {
     required this.difficulty,
     required this.onScope,
     required this.onDifficulty,
+    this.league = 'all',
+    this.onLeague,
   });
 
   final String scope;
   final String difficulty;
   final ValueChanged<String> onScope;
   final ValueChanged<String> onDifficulty;
+  final String league;
+  final ValueChanged<String>? onLeague;
 
   @override
   Widget build(BuildContext context) {
@@ -195,6 +200,7 @@ class ScopeLevelFields extends StatelessWidget {
                 ('arab', 'quizScopeArab'),
                 ('europe', 'quizScopeEurope'),
                 ('world', 'quizScopeWorld'),
+                ('legends', 'packLegends'),
               ])
                 ChoiceChip(
                   label: Text(l10n.t(item.$2)),
@@ -204,6 +210,14 @@ class ScopeLevelFields extends StatelessWidget {
             ],
           ),
         ),
+        if (onLeague != null) ...[
+          const SizedBox(height: 12),
+          LeaguePicker(
+            pack: scope,
+            value: league,
+            onChanged: onLeague!,
+          ),
+        ],
         const SizedBox(height: 12),
         SetupCard(
           title: l10n.t('levelTitle'),

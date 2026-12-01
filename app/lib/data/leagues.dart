@@ -72,3 +72,62 @@ const Map<String, String> leagueL10n = {
   'npfl': 'leagueNpfl',
   'aleague': 'leagueAleague',
 };
+
+const List<String> arabLeagueIds = [
+  'jor',
+  'spl',
+  'egy',
+  'botola',
+  'tun',
+  'alg',
+  'uae',
+  'qsl',
+  'irq',
+  'kwt',
+  'leb',
+  'syr',
+  'omn',
+];
+
+const List<String> europeLeagueIds = [
+  'epl',
+  'laliga',
+  'seriea',
+  'bund',
+  'ligue1',
+  'ered',
+  'ligapt',
+  'superlig',
+  'bel',
+  'sco',
+];
+
+const List<String> worldLeagueIds = [
+  ...europeLeagueIds,
+  'bra',
+  'arg',
+  'ligamx',
+  'mls',
+  'jleague',
+  'kleague',
+  'csl',
+  'psl',
+  'npfl',
+  'aleague',
+];
+
+/// Leagues offered under a pack/scope. Europe never lists Botola, etc.
+List<String> leaguesForPack(String pack) {
+  final body = switch (pack) {
+    'arab' => arabLeagueIds,
+    'europe' || 'legends' => europeLeagueIds,
+    'world' => worldLeagueIds,
+    _ => leagueIds.where((id) => id != 'all').toList(),
+  };
+  return ['all', ...body];
+}
+
+bool leagueFitsPack(String league, String pack) {
+  if (league == 'all') return true;
+  return leaguesForPack(pack).contains(league);
+}

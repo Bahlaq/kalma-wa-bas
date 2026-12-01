@@ -6,6 +6,7 @@ import '../engine/models.dart';
 import '../l10n/l10n.dart';
 import '../state/match_controller.dart';
 import '../theme/usa94_theme.dart';
+import '../widgets/league_picker.dart';
 import '../widgets/rules_card.dart';
 
 class SetupScreen extends StatefulWidget {
@@ -123,27 +124,6 @@ class _SetupScreenState extends State<SetupScreen> {
     return InputDecoration(
       labelText: label,
       hintText: hint,
-      filled: true,
-      fillColor: const Color(0xFF1A3A2E),
-      labelStyle: const TextStyle(
-        color: Usa94Colors.lime,
-        fontWeight: FontWeight.w700,
-      ),
-      hintStyle: TextStyle(color: Usa94Colors.muted.withValues(alpha: 0.7)),
-      floatingLabelBehavior: FloatingLabelBehavior.always,
-      contentPadding: const EdgeInsets.symmetric(horizontal: 14, vertical: 16),
-      border: OutlineInputBorder(
-        borderRadius: BorderRadius.circular(12),
-        borderSide: const BorderSide(color: Usa94Colors.line, width: 1.4),
-      ),
-      enabledBorder: OutlineInputBorder(
-        borderRadius: BorderRadius.circular(12),
-        borderSide: const BorderSide(color: Usa94Colors.line, width: 1.4),
-      ),
-      focusedBorder: OutlineInputBorder(
-        borderRadius: BorderRadius.circular(12),
-        borderSide: const BorderSide(color: Usa94Colors.lime, width: 2),
-      ),
     );
   }
 
@@ -165,8 +145,8 @@ class _SetupScreenState extends State<SetupScreen> {
       children: [
         TextButton.icon(
           onPressed: () => context.read<MatchController>().goHome(),
-          icon: const Icon(Icons.chevron_right),
-          label: Text(l10n.t('home')),
+          icon: const Icon(Icons.arrow_back),
+          label: Text(l10n.t('back')),
         ),
         Text(
           l10n.t('beforeKickoff'),
@@ -193,7 +173,14 @@ class _SetupScreenState extends State<SetupScreen> {
         const SizedBox(height: 18),
         _packCard(l10n),
         const SizedBox(height: 14),
-        _leagueCard(l10n),
+        LeaguePicker(
+          pack: _category,
+          value: _league,
+          onChanged: (id) {
+            setState(() => _league = id);
+            _persistAndRefresh(l10n);
+          },
+        ),
         const SizedBox(height: 14),
         _levelCard(l10n),
         const SizedBox(height: 14),
@@ -364,56 +351,12 @@ class _SetupScreenState extends State<SetupScreen> {
             onTap: () {
               setState(() {
                 _category = key;
-                if (key != 'all') _league = 'all';
+                if (!leagueFitsPack(_league, key)) _league = 'all';
               });
               _persistAndRefresh(l10n);
             },
           ),
       ],
-    );
-  }
-
-  Widget _leagueCard(L10n l10n) {
-    return Container(
-      padding: const EdgeInsets.all(16),
-      decoration: BoxDecoration(
-        color: Usa94Colors.paper,
-        borderRadius: BorderRadius.circular(16),
-        border: Border.all(color: Usa94Colors.line),
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Text(
-            l10n.t('leagueTitle'),
-            style: const TextStyle(fontWeight: FontWeight.w800),
-          ),
-          const SizedBox(height: 6),
-          Text(
-            l10n.t('leagueHint'),
-            style: const TextStyle(color: Usa94Colors.muted, height: 1.4),
-          ),
-          const SizedBox(height: 12),
-          Wrap(
-            spacing: 8,
-            runSpacing: 8,
-            children: [
-              for (final id in leagueIds)
-                ChoiceChip(
-                  label: Text(l10n.t(leagueL10n[id]!)),
-                  selected: _league == id,
-                  onSelected: (_) {
-                    setState(() {
-                      _league = id;
-                      if (id != 'all') _category = 'all';
-                    });
-                    _persistAndRefresh(l10n);
-                  },
-                ),
-            ],
-          ),
-        ],
-      ),
     );
   }
 

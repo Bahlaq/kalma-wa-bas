@@ -14,6 +14,15 @@ class WhoamiCard {
   final String name;
   final String country;
   final List<String> clubs;
+
+  /// Progressive career lines for the answerer (country + clubs).
+  List<String> get careerHints {
+    final lines = <String>[country, ...clubs.where((c) => c.trim().isNotEmpty)];
+    if (lines.length == 1) {
+      lines.add('منتخب $country');
+    }
+    return lines;
+  }
 }
 
 class WhoamiMatch {
@@ -27,6 +36,7 @@ class WhoamiMatch {
     required this.phase,
     required this.target,
     required this.sides,
+    this.answerLog = const [],
     this.guessedRight = false,
     this.winner,
   });
@@ -40,6 +50,8 @@ class WhoamiMatch {
   final WhoamiPhase phase;
   final int target;
   final List<QuizSide> sides;
+  /// Logged answers for this card: true = نعم, false = لا.
+  final List<bool> answerLog;
   final bool guessedRight;
   final int? winner;
 
@@ -53,9 +65,11 @@ class WhoamiMatch {
     int? turn,
     int? asksLeft,
     WhoamiPhase? phase,
+    List<bool>? answerLog,
     bool? guessedRight,
     int? winner,
     bool clearWinner = false,
+    bool clearLog = false,
   }) {
     return WhoamiMatch(
       deck: deck,
@@ -67,6 +81,7 @@ class WhoamiMatch {
       phase: phase ?? this.phase,
       target: target,
       sides: sides,
+      answerLog: clearLog ? const [] : (answerLog ?? this.answerLog),
       guessedRight: guessedRight ?? this.guessedRight,
       winner: clearWinner ? null : (winner ?? this.winner),
     );

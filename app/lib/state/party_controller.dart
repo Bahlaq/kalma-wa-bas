@@ -4,6 +4,7 @@ import 'dart:math';
 import 'package:flutter/widgets.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import '../data/leagues.dart';
 import '../party/party_decks.dart';
 import '../party/party_engine.dart';
 import '../party/party_models.dart';
@@ -17,6 +18,7 @@ class PartyController extends ChangeNotifier {
   final RosterDraft roster = RosterDraft();
   String scope = 'all';
   String difficulty = 'all';
+  String league = 'all';
   int target = 7;
   String? errorMessage;
   PartyMatch? match;
@@ -48,12 +50,19 @@ class PartyController extends ChangeNotifier {
 
   void setScope(String value) {
     scope = value;
+    if (!leagueFitsPack(league, scope)) league = 'all';
     errorMessage = null;
     notifyListeners();
   }
 
   void setDifficulty(String value) {
     difficulty = value;
+    errorMessage = null;
+    notifyListeners();
+  }
+
+  void setLeague(String value) {
+    league = leagueFitsPack(value, scope) ? value : 'all';
     errorMessage = null;
     notifyListeners();
   }
@@ -149,8 +158,9 @@ class PartyController extends ChangeNotifier {
     return switch (kind) {
       PartyKind.tf => trueFalseCards(scope, difficulty, random),
       PartyKind.speed => speedCards(scope, difficulty),
-      PartyKind.link => linkCards(scope, difficulty, random),
-      PartyKind.career => careerCards(scope, difficulty, random),
+      PartyKind.link => linkCards(scope, difficulty, random, league: league),
+      PartyKind.career =>
+        careerCards(scope, difficulty, random, league: league),
     };
   }
 

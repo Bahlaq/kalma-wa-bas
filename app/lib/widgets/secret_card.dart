@@ -150,7 +150,11 @@ class _SecretCardState extends State<SecretCard> {
                 ),
               ),
               const SizedBox(height: 14),
-              if (photo != null) PlayerPortrait(assetPath: photo, size: 176),
+              PlayerPortrait(
+                assetPath: photo,
+                name: widget.player.name,
+                size: 176,
+              ),
               const SizedBox(height: 14),
               Text(
                 widget.player.name,

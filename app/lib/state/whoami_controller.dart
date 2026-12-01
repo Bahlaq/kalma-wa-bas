@@ -4,6 +4,7 @@ import 'dart:math';
 import 'package:flutter/widgets.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import '../data/leagues.dart';
 import '../party/party_decks.dart';
 import '../party/roster.dart';
 import '../whoami/whoami_engine.dart';
@@ -16,6 +17,7 @@ class WhoamiController extends ChangeNotifier {
   final RosterDraft roster = RosterDraft();
   String scope = 'all';
   String difficulty = 'all';
+  String league = 'all';
   int target = 5;
   int askLimit = 7;
   String? errorMessage;
@@ -24,7 +26,8 @@ class WhoamiController extends ChangeNotifier {
 
   static const _recentKey = 'kalma-whoami-recent-v1';
 
-  int get poolCount => whoamiCards(scope, difficulty).length;
+  int get poolCount =>
+      whoamiCards(scope, difficulty, league: league).length;
 
   Future<void> init() async {
     final prefs = await SharedPreferences.getInstance();
@@ -50,12 +53,19 @@ class WhoamiController extends ChangeNotifier {
 
   void setScope(String value) {
     scope = value;
+    if (!leagueFitsPack(league, scope)) league = 'all';
     errorMessage = null;
     notifyListeners();
   }
 
   void setDifficulty(String value) {
     difficulty = value;
+    errorMessage = null;
+    notifyListeners();
+  }
+
+  void setLeague(String value) {
+    league = leagueFitsPack(value, scope) ? value : 'all';
     errorMessage = null;
     notifyListeners();
   }
@@ -103,7 +113,7 @@ class WhoamiController extends ChangeNotifier {
   }
 
   void start() {
-    final built = whoamiCards(scope, difficulty);
+    final built = whoamiCards(scope, difficulty, league: league);
     if (built.length < 4) {
       errorMessage = 'quizEmpty';
       notifyListeners();
@@ -122,9 +132,15 @@ class WhoamiController extends ChangeNotifier {
     notifyListeners();
   }
 
-  void yesNo() {
+  void answerYes() {
     if (match == null) return;
-    match = whoamiYesNo(match!);
+    match = whoamiYesNo(match!, yes: true);
+    notifyListeners();
+  }
+
+  void answerNo() {
+    if (match == null) return;
+    match = whoamiYesNo(match!, yes: false);
     notifyListeners();
   }
 

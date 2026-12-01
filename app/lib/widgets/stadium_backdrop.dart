@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../theme/usa94_theme.dart';
 
-/// Subtle pitch-night atmosphere behind content.
+/// Red/blue night stadium atmosphere behind content.
 class StadiumBackdrop extends StatelessWidget {
   const StadiumBackdrop({super.key, required this.child});
 
@@ -16,12 +16,12 @@ class StadiumBackdrop extends StatelessWidget {
         const DecoratedBox(
           decoration: BoxDecoration(
             gradient: LinearGradient(
-              begin: Alignment.topCenter,
-              end: Alignment.bottomCenter,
+              begin: Alignment.topLeft,
+              end: Alignment.bottomRight,
               colors: [
-                Color(0xFF0A1F17),
+                Color(0xFF0A1A3A),
                 Usa94Colors.bg,
-                Color(0xFF05110C),
+                Color(0xFF1A0A14),
               ],
             ),
           ),
@@ -35,7 +35,7 @@ class StadiumBackdrop extends StatelessWidget {
               height: 220,
               decoration: BoxDecoration(
                 shape: BoxShape.circle,
-                color: Usa94Colors.royal.withValues(alpha: 0.12),
+                color: Usa94Colors.royal.withValues(alpha: 0.22),
               ),
             ),
           ),
@@ -49,12 +49,11 @@ class StadiumBackdrop extends StatelessWidget {
               height: 180,
               decoration: BoxDecoration(
                 shape: BoxShape.circle,
-                color: Usa94Colors.lime.withValues(alpha: 0.06),
+                color: Usa94Colors.red.withValues(alpha: 0.14),
               ),
             ),
           ),
         ),
-        // Pitch lines hint
         Positioned.fill(
           child: IgnorePointer(
             child: CustomPaint(painter: _PitchLinesPainter()),
@@ -70,7 +69,7 @@ class _PitchLinesPainter extends CustomPainter {
   @override
   void paint(Canvas canvas, Size size) {
     final paint = Paint()
-      ..color = Usa94Colors.lime.withValues(alpha: 0.04)
+      ..color = Usa94Colors.gold.withValues(alpha: 0.05)
       ..style = PaintingStyle.stroke
       ..strokeWidth = 1.2;
 

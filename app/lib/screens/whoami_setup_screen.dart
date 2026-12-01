@@ -42,6 +42,8 @@ class WhoamiSetupScreen extends StatelessWidget {
           difficulty: game.difficulty,
           onScope: game.setScope,
           onDifficulty: game.setDifficulty,
+          league: game.league,
+          onLeague: game.setLeague,
         ),
         const SizedBox(height: 12),
         TargetChips(target: game.target, onTarget: game.setTarget),

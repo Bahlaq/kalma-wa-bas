@@ -101,9 +101,10 @@ void main() {
       target: 1,
       askLimit: 2,
     );
-    match = whoamiYesNo(match);
+    match = whoamiYesNo(match, yes: true);
     expect(match.asksLeft, 1);
-    match = whoamiYesNo(match);
+    expect(match.answerLog, [true]);
+    match = whoamiYesNo(match, yes: false);
     expect(match.phase, WhoamiPhase.judge);
     match = whoamiJudge(match, true);
     expect(match.scores[0], 1);

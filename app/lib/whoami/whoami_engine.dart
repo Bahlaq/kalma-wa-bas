@@ -42,11 +42,12 @@ WhoamiMatch startWhoami({
   );
 }
 
-WhoamiMatch whoamiYesNo(WhoamiMatch match) {
+WhoamiMatch whoamiYesNo(WhoamiMatch match, {required bool yes}) {
   if (match.phase != WhoamiPhase.ask || match.asksLeft <= 0) return match;
   final left = match.asksLeft - 1;
   return match.copy(
     asksLeft: left,
+    answerLog: [...match.answerLog, yes],
     phase: left == 0 ? WhoamiPhase.judge : WhoamiPhase.ask,
   );
 }
@@ -85,6 +86,7 @@ WhoamiMatch nextWhoami(WhoamiMatch match) {
     phase: WhoamiPhase.ask,
     guessedRight: false,
     clearWinner: true,
+    clearLog: true,
   );
 }
 

@@ -140,12 +140,19 @@ class KalmaShell extends StatelessWidget {
       backgroundColor: Usa94Colors.bg,
       appBar: AppBar(
         leading: IconButton(
-          tooltip: l10n.t('hubGames'),
+          tooltip: l10n.t('back'),
           onPressed: () {
-            ctrl.goHome();
+            if (ctrl.view == AppView.match) {
+              ctrl.goHome();
+              return;
+            }
+            if (ctrl.view == AppView.setup) {
+              ctrl.goHome();
+              return;
+            }
             nav.openHub();
           },
-          icon: const Icon(Icons.grid_view_rounded),
+          icon: const Icon(Icons.arrow_back),
         ),
         title: Row(
           children: [
@@ -155,7 +162,7 @@ class KalmaShell extends StatelessWidget {
               decoration: BoxDecoration(
                 borderRadius: BorderRadius.circular(10),
                 gradient: const LinearGradient(
-                  colors: [Color(0xFF1E4DB7), Color(0xFFC62828)],
+                  colors: [Usa94Colors.royal, Usa94Colors.red],
                 ),
               ),
               child: const Icon(
@@ -219,12 +226,16 @@ class QuizShell extends StatelessWidget {
       backgroundColor: Usa94Colors.bg,
       appBar: AppBar(
         leading: IconButton(
-          tooltip: l10n.t('hubGames'),
+          tooltip: l10n.t('back'),
           onPressed: () {
+            if (quiz.view == QuizView.play) {
+              quiz.playAgain();
+              return;
+            }
             quiz.playAgain();
             nav.openHub();
           },
-          icon: const Icon(Icons.grid_view_rounded),
+          icon: const Icon(Icons.arrow_back),
         ),
         title: Text(
           l10n.t('quizName'),
@@ -257,12 +268,16 @@ class PartyShell extends StatelessWidget {
       backgroundColor: Usa94Colors.bg,
       appBar: AppBar(
         leading: IconButton(
-          tooltip: l10n.t('hubGames'),
+          tooltip: l10n.t('back'),
           onPressed: () {
+            if (party.view == PartyView.play) {
+              party.leave();
+              return;
+            }
             party.leave();
             nav.openHub();
           },
-          icon: const Icon(Icons.grid_view_rounded),
+          icon: const Icon(Icons.arrow_back),
         ),
         title: Text(l10n.t(partyNameKey(party.kind)), style: const TextStyle(fontWeight: FontWeight.w900)),
         actions: const [LanguageButton(), SizedBox(width: 8)],
@@ -289,12 +304,16 @@ class WhoamiShell extends StatelessWidget {
       backgroundColor: Usa94Colors.bg,
       appBar: AppBar(
         leading: IconButton(
-          tooltip: l10n.t('hubGames'),
+          tooltip: l10n.t('back'),
           onPressed: () {
+            if (game.view == WhoamiView.play) {
+              game.leave();
+              return;
+            }
             game.leave();
             nav.openHub();
           },
-          icon: const Icon(Icons.grid_view_rounded),
+          icon: const Icon(Icons.arrow_back),
         ),
         title: Text(l10n.t('whoName'), style: const TextStyle(fontWeight: FontWeight.w900)),
         actions: const [LanguageButton(), SizedBox(width: 8)],

@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-import '../data/player_profiles.dart';
+import '../data/profile_lookup.dart';
 import '../theme/usa94_theme.dart';
 
 /// Flag + country + club chips next to a player portrait.
@@ -18,7 +18,7 @@ class PlayerMetaBadge extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final profile = profileFor(playerId) ?? profileFromTags(tags);
+    final profile = lookupProfile(playerId, tags: tags);
     if (profile == null) return const SizedBox.shrink();
 
     return Column(

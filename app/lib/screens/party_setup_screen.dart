@@ -41,6 +41,8 @@ class PartySetupScreen extends StatelessWidget {
           difficulty: party.difficulty,
           onScope: party.setScope,
           onDifficulty: party.setDifficulty,
+          league: party.league,
+          onLeague: party.setLeague,
         ),
         const SizedBox(height: 12),
         TargetChips(target: party.target, onTarget: party.setTarget),

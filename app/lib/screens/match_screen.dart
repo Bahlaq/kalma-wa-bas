@@ -59,7 +59,7 @@ class _MatchScreenState extends State<MatchScreen> {
           children: [
             TextButton.icon(
               onPressed: ctrl.goHome,
-              icon: const Icon(Icons.chevron_right),
+              icon: const Icon(Icons.arrow_back),
               label: Text(l10n.t('home')),
             ),
             const Spacer(),
@@ -620,10 +620,12 @@ class _MatchScreenState extends State<MatchScreen> {
           child: Column(
             children: [
               Text(l10n.t('thePlayerWas')),
-              if (photo != null) ...[
-                const SizedBox(height: 12),
-                PlayerPortrait(assetPath: photo, size: 140),
-              ],
+              const SizedBox(height: 12),
+              PlayerPortrait(
+                assetPath: photo,
+                name: match.current!.player.name,
+                size: 140,
+              ),
               const SizedBox(height: 12),
               Text(
                 match.current!.player.name,

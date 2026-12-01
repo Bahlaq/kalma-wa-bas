@@ -60,7 +60,8 @@ class _WhoamiPlayScreenState extends State<WhoamiPlayScreen> {
       _cardId = card.id;
       _held = false;
     }
-    final showSecret = _held || match.phase == WhoamiPhase.judge || match.phase == WhoamiPhase.reveal;
+    final showSecret =
+        _held || match.phase == WhoamiPhase.judge || match.phase == WhoamiPhase.reveal;
     return ListView(
       padding: const EdgeInsets.fromLTRB(20, 12, 20, 28),
       children: [
@@ -73,13 +74,25 @@ class _WhoamiPlayScreenState extends State<WhoamiPlayScreen> {
         ),
         const SizedBox(height: 14),
         Text(
-          l10n.t('whoTurn', {'ask': match.sides[match.turn].name, 'answer': match.sides[match.answerer].name}),
-          style: const TextStyle(color: Usa94Colors.lime, fontWeight: FontWeight.w800, height: 1.4),
+          l10n.t('whoTurn', {
+            'ask': match.sides[match.turn].name,
+            'answer': match.sides[match.answerer].name,
+          }),
+          style: const TextStyle(
+            color: Usa94Colors.gold,
+            fontWeight: FontWeight.w800,
+            height: 1.4,
+          ),
         ),
         const SizedBox(height: 6),
         Text(
           l10n.t('whoAsksLeft', {'n': '${match.asksLeft}'}),
           style: const TextStyle(color: Usa94Colors.muted, fontWeight: FontWeight.w700),
+        ),
+        const SizedBox(height: 8),
+        Text(
+          l10n.t('whoHowTo'),
+          style: const TextStyle(color: Usa94Colors.muted, height: 1.45),
         ),
         const SizedBox(height: 12),
         Listener(
@@ -92,29 +105,116 @@ class _WhoamiPlayScreenState extends State<WhoamiPlayScreen> {
             decoration: BoxDecoration(
               color: Usa94Colors.paper,
               borderRadius: BorderRadius.circular(16),
-              border: Border.all(color: Usa94Colors.lime.withValues(alpha: 0.4)),
+              border: Border.all(color: Usa94Colors.gold.withValues(alpha: 0.4)),
             ),
             child: showSecret
                 ? Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Text(card.name, style: const TextStyle(fontSize: 28, fontWeight: FontWeight.w900)),
+                      Text(
+                        l10n.t('whoSecretTitle'),
+                        style: const TextStyle(
+                          color: Usa94Colors.gold,
+                          fontWeight: FontWeight.w800,
+                        ),
+                      ),
                       const SizedBox(height: 8),
-                      Text(card.country, style: const TextStyle(color: Usa94Colors.lime, fontWeight: FontWeight.w800)),
-                      const SizedBox(height: 6),
-                      Text(card.clubs.join(' · '), style: const TextStyle(height: 1.4)),
+                      Text(
+                        card.name,
+                        style: const TextStyle(fontSize: 28, fontWeight: FontWeight.w900),
+                      ),
+                      const SizedBox(height: 12),
+                      Text(
+                        l10n.t('whoCareerTitle'),
+                        style: const TextStyle(
+                          color: Usa94Colors.muted,
+                          fontWeight: FontWeight.w700,
+                        ),
+                      ),
+                      const SizedBox(height: 8),
+                      Wrap(
+                        spacing: 8,
+                        runSpacing: 8,
+                        children: [
+                          for (final line in card.careerHints)
+                            Container(
+                              padding: const EdgeInsets.symmetric(
+                                horizontal: 10,
+                                vertical: 6,
+                              ),
+                              decoration: BoxDecoration(
+                                color: Usa94Colors.surface,
+                                borderRadius: BorderRadius.circular(8),
+                                border: Border.all(color: Usa94Colors.line),
+                              ),
+                              child: Text(
+                                line,
+                                style: const TextStyle(fontWeight: FontWeight.w700),
+                              ),
+                            ),
+                        ],
+                      ),
                     ],
                   )
-                : Text(l10n.t('whoHold'), style: const TextStyle(fontWeight: FontWeight.w800, height: 1.4)),
+                : Text(
+                    l10n.t('whoHold'),
+                    style: const TextStyle(fontWeight: FontWeight.w800, height: 1.4),
+                  ),
           ),
         ),
+        if (match.answerLog.isNotEmpty) ...[
+          const SizedBox(height: 14),
+          Text(
+            l10n.t('whoAnswerLog'),
+            style: const TextStyle(fontWeight: FontWeight.w800),
+          ),
+          const SizedBox(height: 8),
+          Wrap(
+            spacing: 8,
+            runSpacing: 8,
+            children: [
+              for (var i = 0; i < match.answerLog.length; i++)
+                Container(
+                  padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
+                  decoration: BoxDecoration(
+                    color: match.answerLog[i]
+                        ? Usa94Colors.royal.withValues(alpha: 0.35)
+                        : Usa94Colors.red.withValues(alpha: 0.25),
+                    borderRadius: BorderRadius.circular(99),
+                    border: Border.all(
+                      color: match.answerLog[i] ? Usa94Colors.royal : Usa94Colors.red,
+                    ),
+                  ),
+                  child: Text(
+                    '${i + 1}. ${match.answerLog[i] ? l10n.t('whoYes') : l10n.t('whoNo')}',
+                    style: const TextStyle(fontWeight: FontWeight.w800),
+                  ),
+                ),
+            ],
+          ),
+        ],
         const SizedBox(height: 16),
         if (match.phase == WhoamiPhase.ask) ...[
+          Text(
+            l10n.t('whoAnswererMarks'),
+            style: const TextStyle(fontWeight: FontWeight.w700, height: 1.4),
+          ),
+          const SizedBox(height: 10),
           Row(
             children: [
-              Expanded(child: ElevatedButton(onPressed: game.yesNo, child: Text(l10n.t('whoYes')))),
+              Expanded(
+                child: ElevatedButton(
+                  onPressed: match.asksLeft > 0 ? game.answerYes : null,
+                  child: Text(l10n.t('whoYes')),
+                ),
+              ),
               const SizedBox(width: 10),
-              Expanded(child: ElevatedButton(onPressed: game.yesNo, child: Text(l10n.t('whoNo')))),
+              Expanded(
+                child: OutlinedButton(
+                  onPressed: match.asksLeft > 0 ? game.answerNo : null,
+                  child: Text(l10n.t('whoNo')),
+                ),
+              ),
             ],
           ),
           const SizedBox(height: 10),
@@ -131,7 +231,7 @@ class _WhoamiPlayScreenState extends State<WhoamiPlayScreen> {
           Text(
             match.guessedRight ? l10n.t('quizCorrect') : l10n.t('quizWrong'),
             style: TextStyle(
-              color: match.guessedRight ? Usa94Colors.lime : Usa94Colors.red,
+              color: match.guessedRight ? Usa94Colors.gold : Usa94Colors.red,
               fontWeight: FontWeight.w900,
               fontSize: 18,
             ),
@@ -139,7 +239,11 @@ class _WhoamiPlayScreenState extends State<WhoamiPlayScreen> {
           const SizedBox(height: 10),
           ElevatedButton(
             onPressed: game.next,
-            child: Text(match.scores.any((score) => score >= match.target) ? l10n.t('quizSeeResult') : l10n.t('quizNext')),
+            child: Text(
+              match.scores.any((score) => score >= match.target)
+                  ? l10n.t('quizSeeResult')
+                  : l10n.t('quizNext'),
+            ),
           ),
         ],
       ],
@@ -152,12 +256,26 @@ class _WhoamiPlayScreenState extends State<WhoamiPlayScreen> {
       decoration: BoxDecoration(
         color: active ? Usa94Colors.royal.withValues(alpha: 0.35) : Usa94Colors.paper,
         borderRadius: BorderRadius.circular(14),
-        border: Border.all(color: active ? Usa94Colors.lime : Usa94Colors.line),
+        border: Border.all(color: active ? Usa94Colors.gold : Usa94Colors.line),
       ),
       child: Row(
         children: [
-          Expanded(child: Text(name, maxLines: 1, overflow: TextOverflow.ellipsis, style: const TextStyle(fontWeight: FontWeight.w800))),
-          Text('$score', style: const TextStyle(fontWeight: FontWeight.w900, fontSize: 20, color: Usa94Colors.lime)),
+          Expanded(
+            child: Text(
+              name,
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              style: const TextStyle(fontWeight: FontWeight.w800),
+            ),
+          ),
+          Text(
+            '$score',
+            style: const TextStyle(
+              fontWeight: FontWeight.w900,
+              fontSize: 20,
+              color: Usa94Colors.gold,
+            ),
+          ),
         ],
       ),
     );

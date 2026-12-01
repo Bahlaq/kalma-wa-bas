@@ -392,7 +392,7 @@ const Map<String, PlayerProfile> playerProfiles = {
   'p372': PlayerProfile(countryCode: 'AR', countryName: 'الأرجنتين', clubs: ['بوكا', 'ريفر بليت']),
   'p373': PlayerProfile(countryCode: 'EU', countryName: 'عالمي', clubs: ['أندية عالمية']),
   'p374': PlayerProfile(countryCode: 'DE', countryName: 'ألمانيا', clubs: ['بوندسليغا']),
-  'p375': PlayerProfile(countryCode: 'DE', countryName: 'ألمانيا', clubs: ['بوندسليغا']),
+  'p375': PlayerProfile(countryCode: 'DE', countryName: 'ألمانيا', clubs: ['باير ليفركوزن', 'ليفربول']),
   'p376': PlayerProfile(countryCode: 'ES', countryName: 'إسبانيا', clubs: ['الليغا']),
   'p377': PlayerProfile(countryCode: 'ES', countryName: 'إسبانيا', clubs: ['الليغا']),
   'p378': PlayerProfile(countryCode: 'ES', countryName: 'إسبانيا', clubs: ['الليغا']),

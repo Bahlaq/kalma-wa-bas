@@ -2,6 +2,7 @@ import 'dart:math';
 
 import '../data/player_profiles.dart';
 import '../data/players.dart';
+import '../data/profile_overrides.dart';
 import '../data/quiz_questions.dart';
 import '../engine/models.dart';
 import '../quiz/quiz_engine.dart';
@@ -22,20 +23,66 @@ Player? playerById(String id) {
   return index[id];
 }
 
-List<CuratedPlayer> curatedPeople(String scope, String difficulty) {
-  final strict = _collect(scope, difficulty);
-  if (difficulty == 'all' || strict.length >= 8) return strict;
-  return _collect(scope, 'all');
+const _placeholderClubs = {
+  'بوندسليغا',
+  'الدوري الألماني',
+  'الدوري الإنجليزي',
+  'الدوري الإسباني',
+  'الدوري الإيطالي',
+  'الدوري الفرنسي',
+  'الدوري المغربي',
+  'الدوري السعودي',
+  'الدوري المصري',
+  'الدوري التونسي',
+  'الدوري الجزائري',
+  'الدوري الأردني',
+  'دوري الإمارات',
+  'دوري قطر',
+  'أندية عربية',
+  'أندية أوروبية',
+  'أندية عالمية',
+};
+
+bool _usableClubs(List<String> clubs) {
+  if (clubs.isEmpty) return false;
+  // Need at least one real club name, not only a league label.
+  return clubs.any((c) => !_placeholderClubs.contains(c.trim()));
 }
 
-List<CuratedPlayer> _collect(String scope, String difficulty) {
+List<String> _cleanClubs(List<String> clubs) =>
+    clubs.where((c) => !_placeholderClubs.contains(c.trim())).toList();
+
+List<CuratedPlayer> curatedPeople(
+  String scope,
+  String difficulty, {
+  String league = 'all',
+}) {
+  final strict = _collect(scope, difficulty, league: league);
+  if (difficulty == 'all' || strict.length >= 8) return strict;
+  return _collect(scope, 'all', league: league);
+}
+
+List<CuratedPlayer> _collect(
+  String scope,
+  String difficulty, {
+  String league = 'all',
+}) {
   final people = <CuratedPlayer>[];
-  for (final entry in playerProfiles.entries) {
-    final player = playerById(entry.key);
-    if (player == null || entry.value.clubs.isEmpty) continue;
+  final ids = {...playerProfiles.keys, ...profileOverrides.keys};
+  for (final id in ids) {
+    final player = playerById(id);
+    final raw = profileOverrides[id] ?? playerProfiles[id];
+    if (player == null || raw == null || !_usableClubs(raw.clubs)) continue;
     if (difficulty != 'all' && player.difficulty != difficulty) continue;
     if (scope != 'all' && !player.tags.contains(scope)) continue;
-    people.add(CuratedPlayer(player, entry.value));
+    if (league != 'all' && !player.tags.contains('lg:$league')) continue;
+    final cleaned = PlayerProfile(
+      countryCode: raw.countryCode,
+      countryName: raw.countryName,
+      clubs: _cleanClubs(raw.clubs),
+    );
+    if (cleaned.clubs.isEmpty) continue;
+    people.add(CuratedPlayer(player, cleaned));
   }
   return people;
 }
@@ -80,8 +127,13 @@ List<PartyCard> speedCards(String scope, String difficulty) {
   ];
 }
 
-List<PartyCard> linkCards(String scope, String difficulty, Random random) {
-  final people = curatedPeople(scope, difficulty);
+List<PartyCard> linkCards(
+  String scope,
+  String difficulty,
+  Random random, {
+  String league = 'all',
+}) {
+  final people = curatedPeople(scope, difficulty, league: league);
   final countries = _countryCards(people, random);
   final clubs = _clubCards(people, random, hardOnly: difficulty == 'hard');
   final cards = switch (difficulty) {
@@ -155,16 +207,26 @@ List<PartyCard> _clubCards(List<CuratedPlayer> people, Random random, {required 
   return cards;
 }
 
-List<PartyCard> careerCards(String scope, String difficulty, Random random) {
-  final people = curatedPeople(scope, difficulty);
+List<PartyCard> careerCards(
+  String scope,
+  String difficulty,
+  Random random, {
+  String league = 'all',
+}) {
+  final people = curatedPeople(scope, difficulty, league: league);
   final cards = <PartyCard>[];
   for (final person in people) {
     final clubs = person.profile.clubs;
-    final shown = _shownClubs(clubs, difficulty == 'all' ? _mixedLevel(person.player.id) : difficulty);
+    final level =
+        difficulty == 'all' ? _mixedLevel(person.player.id) : difficulty;
+    final shown = _shownCareer(clubs, person.profile.countryName, level);
     if (shown.isEmpty) continue;
     final distractors = people
-        .where((other) => other.player.id != person.player.id && other.player.name != person.player.name)
-        .where((other) => shown.every((club) => !other.profile.clubs.contains(club)))
+        .where((other) =>
+            other.player.id != person.player.id &&
+            other.player.name != person.player.name)
+        .where((other) =>
+            shown.every((line) => !other.profile.clubs.contains(line)))
         .map((other) => other.player.name)
         .toSet()
         .toList()
@@ -182,9 +244,13 @@ List<PartyCard> careerCards(String scope, String difficulty, Random random) {
   return cards;
 }
 
-List<WhoamiCard> whoamiCards(String scope, String difficulty) {
+List<WhoamiCard> whoamiCards(
+  String scope,
+  String difficulty, {
+  String league = 'all',
+}) {
   return [
-    for (final person in curatedPeople(scope, difficulty))
+    for (final person in curatedPeople(scope, difficulty, league: league))
       WhoamiCard(
         id: 'who-${person.player.id}',
         name: person.player.name,
@@ -207,6 +273,16 @@ List<String> _shownClubs(List<String> clubs, String level) {
   }
   if (clubs.length <= 3) return clubs;
   return clubs.sublist(clubs.length - 3);
+}
+
+/// Career hints: if the player only has one club, add nationality as a second line.
+List<String> _shownCareer(List<String> clubs, String country, String level) {
+  final base = _shownClubs(clubs, level);
+  if (base.isEmpty) return const [];
+  if (base.length == 1 && country.trim().isNotEmpty) {
+    return [...base, 'منتخب $country'];
+  }
+  return base;
 }
 
 bool _uniqueNames(List<CuratedPlayer> people) =>
