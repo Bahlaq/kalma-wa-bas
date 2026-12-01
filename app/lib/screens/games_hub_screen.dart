@@ -94,6 +94,15 @@ class GamesHubScreen extends StatelessWidget {
                   ),
                   const SizedBox(height: 12),
                   _GameTile(
+                    title: l10n.t('quizName'),
+                    subtitle: l10n.t('quizBlurb'),
+                    badge: l10n.t('quizBadge'),
+                    icon: Icons.quiz_outlined,
+                    accent: const Color(0xFF1E4DB7),
+                    onTap: () => context.read<AppNavController>().openQuiz(),
+                  ),
+                  const SizedBox(height: 12),
+                  _GameTile(
                     title: l10n.t('gameComingSoon'),
                     subtitle: l10n.t('gameComingSoonBlurb'),
                     badge: l10n.t('soon'),

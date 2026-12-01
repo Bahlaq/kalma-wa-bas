@@ -7,10 +7,13 @@ import 'l10n/l10n.dart';
 import 'screens/games_hub_screen.dart';
 import 'screens/home_screen.dart';
 import 'screens/match_screen.dart';
+import 'screens/quiz_play_screen.dart';
+import 'screens/quiz_setup_screen.dart';
 import 'screens/setup_screen.dart';
 import 'state/app_nav_controller.dart';
 import 'state/locale_controller.dart';
 import 'state/match_controller.dart';
+import 'state/quiz_controller.dart';
 import 'theme/usa94_theme.dart';
 import 'widgets/language_picker.dart';
 import 'widgets/stadium_backdrop.dart';
@@ -22,12 +25,15 @@ Future<void> main() async {
   await localeCtrl.init();
   final matchCtrl = MatchController();
   await matchCtrl.init();
+  final quizCtrl = QuizController();
+  await quizCtrl.init();
   final navCtrl = AppNavController();
   runApp(
     KalmaApp(
       matchController: matchCtrl,
       localeController: localeCtrl,
       navController: navCtrl,
+      quizController: quizCtrl,
     ),
   );
 }
@@ -38,11 +44,13 @@ class KalmaApp extends StatelessWidget {
     required this.matchController,
     required this.localeController,
     required this.navController,
+    required this.quizController,
   });
 
   final MatchController matchController;
   final LocaleController localeController;
   final AppNavController navController;
+  final QuizController quizController;
 
   @override
   Widget build(BuildContext context) {
@@ -51,6 +59,7 @@ class KalmaApp extends StatelessWidget {
         ChangeNotifierProvider.value(value: matchController),
         ChangeNotifierProvider.value(value: localeController),
         ChangeNotifierProvider.value(value: navController),
+        ChangeNotifierProvider.value(value: quizController),
       ],
       child: Consumer<LocaleController>(
         builder: (context, localeCtrl, _) {
@@ -92,6 +101,7 @@ class RootShell extends StatelessWidget {
     return switch (section) {
       AppSection.hub => const GamesHubScreen(),
       AppSection.kalma => const KalmaShell(),
+      AppSection.quiz => const QuizShell(),
     };
   }
 }
@@ -169,6 +179,45 @@ class KalmaShell extends StatelessWidget {
           AppView.home => const HomeScreen(),
           AppView.setup => const SetupScreen(),
           AppView.match => const MatchScreen(),
+        },
+      ),
+    );
+  }
+}
+
+class QuizShell extends StatelessWidget {
+  const QuizShell({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    final quiz = context.watch<QuizController>();
+    final l10n = context.l10n;
+    final nav = context.read<AppNavController>();
+
+    return Scaffold(
+      backgroundColor: Usa94Colors.bg,
+      appBar: AppBar(
+        leading: IconButton(
+          tooltip: l10n.t('hubGames'),
+          onPressed: () {
+            quiz.playAgain();
+            nav.openHub();
+          },
+          icon: const Icon(Icons.grid_view_rounded),
+        ),
+        title: Text(
+          l10n.t('quizName'),
+          style: const TextStyle(fontWeight: FontWeight.w900),
+        ),
+        actions: const [
+          LanguageButton(),
+          SizedBox(width: 8),
+        ],
+      ),
+      body: StadiumBackdrop(
+        child: switch (quiz.view) {
+          QuizView.setup => const QuizSetupScreen(),
+          QuizView.play => const QuizPlayScreen(),
         },
       ),
     );
