@@ -20,6 +20,11 @@ List<WhoamiCard> orderWhoami(
   }
   fresh.shuffle(rng);
   recent.shuffle(rng);
+  if (fresh.length >= 3) {
+    final cut = rng.nextInt(fresh.length);
+    final rotated = [...fresh.skip(cut), ...fresh.take(cut)];
+    return [...rotated, ...recent];
+  }
   return [...fresh, ...recent];
 }
 

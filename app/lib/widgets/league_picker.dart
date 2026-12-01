@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 
 import '../data/leagues.dart';
@@ -102,17 +104,28 @@ class _LeagueSheet extends StatefulWidget {
 
 class _LeagueSheetState extends State<_LeagueSheet> {
   final _query = TextEditingController();
+  String _debounced = '';
+  Timer? _debounce;
 
   @override
   void dispose() {
+    _debounce?.cancel();
     _query.dispose();
     super.dispose();
+  }
+
+  void _onQueryChanged(String value) {
+    _debounce?.cancel();
+    _debounce = Timer(const Duration(milliseconds: 220), () {
+      if (!mounted) return;
+      setState(() => _debounced = value.trim().toLowerCase());
+    });
   }
 
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    final q = _query.text.trim().toLowerCase();
+    final q = _debounced;
     final options = leaguesForPack(widget.pack).where((id) {
       if (q.isEmpty) return true;
       return l10n.t(leagueL10n[id]!).toLowerCase().contains(q);
@@ -137,7 +150,7 @@ class _LeagueSheetState extends State<_LeagueSheet> {
             TextField(
               controller: _query,
               autofocus: true,
-              onChanged: (_) => setState(() {}),
+              onChanged: _onQueryChanged,
               decoration: InputDecoration(
                 labelText: l10n.t('leagueSearch'),
                 prefixIcon: const Icon(Icons.search),

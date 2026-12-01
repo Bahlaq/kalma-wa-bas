@@ -175,7 +175,7 @@ class WhoamiController extends ChangeNotifier {
   Future<void> _remember(String id) async {
     if (_recent.contains(id)) _recent.remove(id);
     _recent.add(id);
-    if (_recent.length > 140) _recent = _recent.sublist(_recent.length - 140);
+    if (_recent.length > 220) _recent = _recent.sublist(_recent.length - 220);
     final prefs = await SharedPreferences.getInstance();
     await prefs.setString(_recentKey, jsonEncode(_recent));
   }

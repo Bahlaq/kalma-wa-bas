@@ -72,15 +72,25 @@ List<T> shuffled<T>(List<T> list, [double Function()? rng]) {
   return a;
 }
 
+List<Player> _rotate(List<Player> list, double Function() rng) {
+  if (list.length < 3) return list;
+  final cut = (rng() * list.length).floor().clamp(0, list.length - 1);
+  if (cut == 0) return list;
+  return [...list.skip(cut), ...list.take(cut)];
+}
+
 /// Build a deck that prefers players not seen recently.
 /// Recent ids are pushed to the back so 1–2 repeats can still appear late,
-/// but a fresh match won't open with the same set again.
+/// but a fresh match won't open with the same set / same order again.
 List<Player> buildDeck(
   List<Player> pool, {
   Set<String> avoidIds = const {},
   double Function()? rng,
 }) {
-  if (avoidIds.isEmpty) return shuffled(pool, rng);
+  final random = rng ?? Random().nextDouble;
+  if (avoidIds.isEmpty) {
+    return _rotate(shuffled(pool, random), random);
+  }
   final fresh = <Player>[];
   final recent = <Player>[];
   for (final p in pool) {
@@ -90,7 +100,10 @@ List<Player> buildDeck(
       fresh.add(p);
     }
   }
-  return [...shuffled(fresh, rng), ...shuffled(recent, rng)];
+  return [
+    ..._rotate(shuffled(fresh, random), random),
+    ...shuffled(recent, random),
+  ];
 }
 
 MatchState createMatch(

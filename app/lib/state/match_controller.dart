@@ -1,5 +1,6 @@
 import 'dart:async';
 import 'dart:convert';
+import 'dart:math';
 
 import 'package:flutter/widgets.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -16,8 +17,8 @@ class MatchController extends ChangeNotifier with WidgetsBindingObserver {
   static const _saveKey = 'kalma-match-v1';
   static const _soundKey = 'kalma-sound';
   static const _recentKey = 'kalma-recent-players-v1';
-  static const _recentCap = 90;
-  static const _recentFrontWindow = 36;
+  static const _recentCap = 180;
+  static const _recentFrontWindow = 64;
 
   AppView view = AppView.home;
   MatchConfig setupConfig = MatchConfig.defaults();
@@ -132,8 +133,20 @@ class MatchController extends ChangeNotifier with WidgetsBindingObserver {
 
   bool get hasAnySavedMatch => match != null;
 
-  int get poolPreviewCount =>
-      E.makePool(builtinPlayers, setupConfig).length;
+  String? _poolCacheKey;
+  int? _poolCacheCount;
+
+  int get poolPreviewCount {
+    final key =
+        '${setupConfig.category}|${setupConfig.difficulty}|${setupConfig.league}|${setupConfig.customNames}';
+    if (_poolCacheKey == key && _poolCacheCount != null) {
+      return _poolCacheCount!;
+    }
+    final count = E.makePool(builtinPlayers, setupConfig).length;
+    _poolCacheKey = key;
+    _poolCacheCount = count;
+    return count;
+  }
 
   void goHome() {
     if (match?.phase == 'playing') {
@@ -165,6 +178,8 @@ class MatchController extends ChangeNotifier with WidgetsBindingObserver {
 
   void updateSetup(MatchConfig config, {bool notify = true}) {
     setupConfig = config;
+    _poolCacheKey = null;
+    _poolCacheCount = null;
     if (notify) notifyListeners();
   }
 
@@ -177,10 +192,13 @@ class MatchController extends ChangeNotifier with WidgetsBindingObserver {
       final avoid = Set<String>.from(
         _recentByBucket[_bucketFor(setupConfig)] ?? const [],
       );
+      // Fresh RNG each match so deck order does not repeat across sessions.
+      final seed = DateTime.now().microsecondsSinceEpoch;
+      final rng = Random(seed);
       match = E.createMatch(
         setupConfig,
         builtinPlayers,
-        null,
+        rng.nextDouble,
         avoid,
       );
       _rememberRecentFromMatch(match!);
@@ -297,13 +315,15 @@ class MatchController extends ChangeNotifier with WidgetsBindingObserver {
 
   void _apply(MatchState Function(MatchState) fn) {
     if (match == null) return;
+    final beforeHistory = match!.history.length;
     match = fn(match!);
     if (match!.phase == 'playing' &&
         match!.config.seconds > 0 &&
         E.remaining(match!) == 0) {
       match = E.resolveRound(match!, null, 'timeout');
     }
-    if (match!.phase == 'finished') {
+    // Track each revealed/scored player so the next rounds/matches stay fresh.
+    if (match!.history.length > beforeHistory || match!.phase == 'finished') {
       _rememberRecentFromMatch(match!);
     }
     _persist();

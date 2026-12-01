@@ -28,6 +28,26 @@ class GamesHubScreen extends StatelessWidget {
                 padding: const EdgeInsets.fromLTRB(20, 16, 20, 8),
                 child: Row(
                   children: [
+                    ClipRRect(
+                      borderRadius: BorderRadius.circular(14),
+                      child: Image.asset(
+                        'assets/icons/app_icon.png',
+                        width: 54,
+                        height: 54,
+                        fit: BoxFit.cover,
+                        errorBuilder: (_, __, ___) => Container(
+                          width: 54,
+                          height: 54,
+                          decoration: const BoxDecoration(
+                            gradient: LinearGradient(
+                              colors: [Usa94Colors.royal, Usa94Colors.red],
+                            ),
+                          ),
+                          child: const Icon(Icons.sports_soccer, color: Colors.white),
+                        ),
+                      ),
+                    ),
+                    const SizedBox(width: 12),
                     Expanded(
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,

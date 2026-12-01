@@ -1,7 +1,10 @@
 ﻿$ErrorActionPreference = "Stop"
 $root = Split-Path -Parent $PSScriptRoot
 $playersPath = Join-Path $root "app\lib\data\players.dart"
-$expansionPath = Join-Path $PSScriptRoot "players_expansion.json"
+$expansionPath = if ($args.Count -gt 0) { $args[0] } else { Join-Path $PSScriptRoot "players_expansion.json" }
+if (-not [System.IO.Path]::IsPathRooted($expansionPath)) {
+  $expansionPath = Join-Path $root $expansionPath
+}
 
 function Normalize-Name([string]$name) {
   $n = $name.Trim().ToLowerInvariant()

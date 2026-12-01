@@ -52,14 +52,23 @@ bool _usableClubs(List<String> clubs) {
 List<String> _cleanClubs(List<String> clubs) =>
     clubs.where((c) => !_placeholderClubs.contains(c.trim())).toList();
 
+final Map<String, List<CuratedPlayer>> _peopleCache = {};
+
 List<CuratedPlayer> curatedPeople(
   String scope,
   String difficulty, {
   String league = 'all',
 }) {
+  final key = '$scope|$difficulty|$league';
+  final cached = _peopleCache[key];
+  if (cached != null) return cached;
   final strict = _collect(scope, difficulty, league: league);
-  if (difficulty == 'all' || strict.length >= 8) return strict;
-  return _collect(scope, 'all', league: league);
+  final people =
+      (difficulty == 'all' || strict.length >= 8)
+          ? strict
+          : _collect(scope, 'all', league: league);
+  _peopleCache[key] = people;
+  return people;
 }
 
 List<CuratedPlayer> _collect(

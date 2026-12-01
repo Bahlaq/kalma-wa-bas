@@ -23,22 +23,30 @@ import 'state/quiz_controller.dart';
 import 'state/whoami_controller.dart';
 import 'theme/usa94_theme.dart';
 import 'widgets/language_picker.dart';
+import 'widgets/skeleton.dart';
 import 'widgets/stadium_backdrop.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
+  // Show skeleton immediately while prefs / catalog warm up.
+  runApp(const BootSkeleton());
+
   await L10n.preload();
   final localeCtrl = LocaleController();
-  await localeCtrl.init();
   final matchCtrl = MatchController();
-  await matchCtrl.init();
   final quizCtrl = QuizController();
-  await quizCtrl.init();
   final partyCtrl = PartyController();
-  await partyCtrl.init();
   final whoamiCtrl = WhoamiController();
-  await whoamiCtrl.init();
+  // Parallel local IO — no duplicate sequential awaits.
+  await Future.wait([
+    localeCtrl.init(),
+    matchCtrl.init(),
+    quizCtrl.init(),
+    partyCtrl.init(),
+    whoamiCtrl.init(),
+  ]);
   final navCtrl = AppNavController();
+
   runApp(
     KalmaApp(
       matchController: matchCtrl,
@@ -156,19 +164,23 @@ class KalmaShell extends StatelessWidget {
         ),
         title: Row(
           children: [
-            Container(
-              width: 36,
-              height: 36,
-              decoration: BoxDecoration(
-                borderRadius: BorderRadius.circular(10),
-                gradient: const LinearGradient(
-                  colors: [Usa94Colors.royal, Usa94Colors.red],
+            ClipRRect(
+              borderRadius: BorderRadius.circular(10),
+              child: Image.asset(
+                'assets/icons/app_icon.png',
+                width: 36,
+                height: 36,
+                fit: BoxFit.cover,
+                errorBuilder: (_, __, ___) => Container(
+                  width: 36,
+                  height: 36,
+                  decoration: const BoxDecoration(
+                    gradient: LinearGradient(
+                      colors: [Usa94Colors.royal, Usa94Colors.red],
+                    ),
+                  ),
+                  child: const Icon(Icons.sports_soccer, color: Colors.white, size: 20),
                 ),
-              ),
-              child: const Icon(
-                Icons.sports_soccer,
-                color: Colors.white,
-                size: 20,
               ),
             ),
             const SizedBox(width: 10),

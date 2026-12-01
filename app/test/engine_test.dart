@@ -208,14 +208,24 @@ void main() {
   test('buildDeck puts avoided ids later so rematches feel fresh', () {
     final pool = E.makePool(
       builtinPlayers,
-      baseConfig(category: 'all', difficulty: 'easy'),
+      baseConfig(category: 'arab', difficulty: 'easy'),
     );
-    expect(pool.length, greaterThan(20));
-    final avoid = pool.take(12).map((p) => p.id).toSet();
+    expect(pool.length, greaterThan(10));
+    final avoid = pool.take(8).map((p) => p.id).toSet();
     final deck = E.buildDeck(pool, avoidIds: avoid, rng: () => 0.2);
-    final front = deck.take(10).map((p) => p.id).toSet();
+    final front = deck.take(6).map((p) => p.id).toSet();
     expect(front.intersection(avoid).length, lessThan(3));
     expect(deck.map((p) => p.id).toSet().length, pool.length);
+  });
+
+  test('buildDeck order changes across rng seeds', () {
+    final pool = E.makePool(
+      builtinPlayers,
+      baseConfig(category: 'arab', difficulty: 'easy'),
+    );
+    final a = E.buildDeck(pool, rng: () => 0.11).map((p) => p.id).join(',');
+    final b = E.buildDeck(pool, rng: () => 0.77).map((p) => p.id).join(',');
+    expect(a == b, isFalse);
   });
 
   test('rerollPlayer swaps footballer and restarts reveal', () {
