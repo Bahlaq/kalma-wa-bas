@@ -5,14 +5,20 @@ import '../theme/usa94_theme.dart';
 
 /// Flag + country + club chips next to a player portrait.
 class PlayerMetaBadge extends StatelessWidget {
-  const PlayerMetaBadge({super.key, required this.playerId, this.compact = false});
+  const PlayerMetaBadge({
+    super.key,
+    required this.playerId,
+    this.tags = const [],
+    this.compact = false,
+  });
 
   final String playerId;
+  final List<String> tags;
   final bool compact;
 
   @override
   Widget build(BuildContext context) {
-    final profile = profileFor(playerId);
+    final profile = profileFor(playerId) ?? profileFromTags(tags);
     if (profile == null) return const SizedBox.shrink();
 
     return Column(

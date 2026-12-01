@@ -622,6 +622,7 @@ class _MatchScreenState extends State<MatchScreen> {
               const SizedBox(height: 8),
               PlayerMetaBadge(
                 playerId: match.current!.player.id,
+                tags: match.current!.player.tags,
                 compact: true,
               ),
               const SizedBox(height: 8),

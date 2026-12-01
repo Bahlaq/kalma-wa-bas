@@ -162,7 +162,10 @@ class _SecretCardState extends State<SecretCard> {
                 ),
               ),
               const SizedBox(height: 10),
-              PlayerMetaBadge(playerId: widget.player.id),
+              PlayerMetaBadge(
+                playerId: widget.player.id,
+                tags: widget.player.tags,
+              ),
               const SizedBox(height: 10),
               Container(
                 padding:
