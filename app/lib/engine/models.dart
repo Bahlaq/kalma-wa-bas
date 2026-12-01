@@ -222,6 +222,7 @@ class HistoryEntry {
     required this.reason,
     required this.clues,
     required this.hints,
+    this.answererName,
   });
 
   final int number;
@@ -231,6 +232,9 @@ class HistoryEntry {
   final List<int> clues;
   final List<Hint> hints;
 
+  /// Person who guessed correctly (null on skip/timeout).
+  final String? answererName;
+
   HistoryEntry copy() => HistoryEntry(
         number: number,
         player: player.copy(),
@@ -238,6 +242,7 @@ class HistoryEntry {
         reason: reason,
         clues: List<int>.from(clues),
         hints: hints.map((h) => h.copy()).toList(),
+        answererName: answererName,
       );
 
   Map<String, dynamic> toJson() => {
@@ -247,6 +252,7 @@ class HistoryEntry {
         'reason': reason,
         'clues': clues,
         'hints': hints.map((h) => h.toJson()).toList(),
+        'answererName': answererName,
       };
 
   factory HistoryEntry.fromJson(Map<String, dynamic> json) => HistoryEntry(
@@ -258,6 +264,7 @@ class HistoryEntry {
         hints: (json['hints'] as List)
             .map((e) => Hint.fromJson(e as Map<String, dynamic>))
             .toList(),
+        answererName: json['answererName'] as String?,
       );
 }
 

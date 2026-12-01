@@ -8,6 +8,7 @@ import '../l10n/l10n.dart';
 import '../platform/screen_secure.dart';
 import '../state/match_controller.dart';
 import '../theme/usa94_theme.dart';
+import '../widgets/match_notebook.dart';
 import '../widgets/pass_phone_banner.dart';
 import '../widgets/player_meta_badge.dart';
 import '../widgets/player_portrait.dart';
@@ -551,6 +552,18 @@ class _MatchScreenState extends State<MatchScreen> {
           style: const TextStyle(fontSize: 26, fontWeight: FontWeight.w900),
           textAlign: TextAlign.center,
         ),
+        if (won) ...[
+          const SizedBox(height: 8),
+          Text(
+            l10n.t('notebookAnswered', {
+              'name': E.guessPerson(match, outcome.winner!),
+            }),
+            style: TextStyle(
+              color: outcome.winner == 0 ? Usa94Colors.royal : Usa94Colors.red,
+              fontWeight: FontWeight.w800,
+            ),
+          ),
+        ],
         const SizedBox(height: 16),
         Container(
           width: double.infinity,
@@ -636,27 +649,48 @@ class _MatchScreenState extends State<MatchScreen> {
         ),
         const SizedBox(height: 16),
         Text(
-          '${match.config.teams[0].name}  ${scores[0]} — ${scores[1]}  ${match.config.teams[1].name}',
+          '${scores[0]}  —  ${scores[1]}',
           textAlign: TextAlign.center,
           style: const TextStyle(
-            fontSize: 22,
-            fontWeight: FontWeight.w800,
+            fontSize: 40,
+            fontWeight: FontWeight.w900,
             color: Usa94Colors.lime,
           ),
         ),
-        const SizedBox(height: 8),
-        Text(l10n.t('roundsCount', {'n': '${match.history.length}'})),
-        const SizedBox(height: 20),
+        const SizedBox(height: 4),
+        Text(
+          '${match.config.teams[0].name}  ·  ${match.config.teams[1].name}',
+          textAlign: TextAlign.center,
+          style: const TextStyle(
+            fontWeight: FontWeight.w700,
+            color: Usa94Colors.muted,
+          ),
+        ),
+        const SizedBox(height: 16),
+        MatchStatsStrip(match: match),
+        const SizedBox(height: 16),
         SizedBox(
           width: double.infinity,
-          child: ElevatedButton(
+          child: ElevatedButton.icon(
             onPressed: () {
               ctrl.clearFinishedAndHome();
               ctrl.goSetup();
             },
-            child: Text(l10n.t('newMatch')),
+            icon: const Icon(Icons.refresh),
+            label: Text(l10n.t('playAgain')),
           ),
         ),
+        const SizedBox(height: 10),
+        OutlinedButton(
+          onPressed: () {
+            ctrl.clearFinishedAndHome();
+            ctrl.goSetup(fromExisting: true);
+          },
+          child: Text(l10n.t('changeSettings')),
+        ),
+        const SizedBox(height: 18),
+        MatchNotebook(match: match),
+        const SizedBox(height: 12),
         TextButton(
           onPressed: ctrl.clearFinishedAndHome,
           child: Text(l10n.t('home')),

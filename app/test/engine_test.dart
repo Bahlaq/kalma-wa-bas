@@ -183,6 +183,16 @@ void main() {
     );
   });
 
+  test('resolveRound stores who answered in history notebook', () {
+    var s = playing();
+    final guesser = E.guessPerson(s, 0);
+    s = E.resolveRound(s, 0, 'correct', 2000);
+    expect(s.history, hasLength(1));
+    expect(s.history.first.answererName, guesser);
+    expect(E.historyAnswerer(s, s.history.first), guesser);
+    expect(E.historyCorrectCount(s), 1);
+  });
+
   test('rerollPlayer swaps footballer and restarts reveal', () {
     var s = newMatch();
     final first = s.current!.player.id;

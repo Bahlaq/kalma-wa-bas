@@ -248,11 +248,27 @@ MatchState resolveRound(
       reason: reason,
       clues: List<int>.from(state.current!.clues),
       hints: state.current!.hints.map((h) => h.copy()).toList(),
+      answererName: winner == null ? null : guessPerson(state, winner),
     ),
   );
   state.phase = 'result';
   return state;
 }
+
+/// Guesser name for a history row (stored, or derived for older saves).
+String historyAnswerer(MatchState state, HistoryEntry entry) {
+  if (entry.answererName != null && entry.answererName!.isNotEmpty) {
+    return entry.answererName!;
+  }
+  if (entry.winner == null) return '';
+  return state.config.teams[entry.winner!].members[entry.number % 2];
+}
+
+int historyHintCount(MatchState state) =>
+    state.history.fold(0, (sum, e) => sum + e.hints.where((h) => h.word.isNotEmpty).length);
+
+int historyCorrectCount(MatchState state) =>
+    state.history.where((e) => e.winner != null).length;
 
 MatchState undoResult(MatchState previous) {
   final state = previous.copy();
