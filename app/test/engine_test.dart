@@ -183,6 +183,20 @@ void main() {
     );
   });
 
+  test('rerollPlayer swaps footballer and restarts reveal', () {
+    var s = newMatch();
+    final first = s.current!.player.id;
+    s = E.markSeen(s);
+    s = E.acknowledge(s);
+    expect(s.current!.revealStep, 1);
+    s = E.rerollPlayer(s);
+    expect(s.phase, 'reveal');
+    expect(s.current!.revealStep, 0);
+    expect(s.current!.seen, [false, false]);
+    expect(s.current!.player.id, isNot(first));
+    expect(s.current!.number, 1);
+  });
+
   test('state round-trips through JSON persistence', () {
     final s = E.pause(playing(), 2000);
     final saved = s.toJson();

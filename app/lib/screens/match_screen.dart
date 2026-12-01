@@ -150,6 +150,7 @@ class _MatchScreenState extends State<MatchScreen> {
           ),
           const SizedBox(height: 16),
           SecretCard(
+            key: ValueKey(match.current!.player.id),
             player: match.current!.player,
             onHeld: ctrl.markSeen,
             onReleased: () {},
@@ -172,6 +173,12 @@ class _MatchScreenState extends State<MatchScreen> {
             ),
           ],
         ],
+        const SizedBox(height: 12),
+        OutlinedButton.icon(
+          onPressed: () => _confirmReroll(context, ctrl),
+          icon: const Icon(Icons.shuffle),
+          label: Text(l10n.t('rerollPlayer')),
+        ),
       ],
     );
   }
@@ -290,6 +297,12 @@ class _MatchScreenState extends State<MatchScreen> {
             onPressed: ctrl.startRound,
             child: Text(l10n.t('startRound')),
           ),
+        ),
+        const SizedBox(height: 10),
+        OutlinedButton.icon(
+          onPressed: () => _confirmReroll(context, ctrl),
+          icon: const Icon(Icons.shuffle),
+          label: Text(l10n.t('rerollPlayer')),
         ),
       ],
     );
@@ -649,6 +662,37 @@ class _MatchScreenState extends State<MatchScreen> {
           child: Text(l10n.t('home')),
         ),
       ],
+    );
+  }
+
+  void _confirmReroll(BuildContext context, MatchController ctrl) {
+    final l10n = L10n.read(context);
+    showDialog(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        title: Text(l10n.t('rerollConfirmTitle')),
+        content: Text(l10n.t('rerollConfirmBody')),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(ctx),
+            child: Text(l10n.t('keepPlaying')),
+          ),
+          ElevatedButton(
+            onPressed: () {
+              Navigator.pop(ctx);
+              final err = ctrl.rerollPlayer();
+              setState(() => _phoneReady = false);
+              if (err != null && context.mounted) {
+                final msg = err.startsWith('err') ? l10n.t(err) : err;
+                ScaffoldMessenger.of(context).showSnackBar(
+                  SnackBar(content: Text(msg)),
+                );
+              }
+            },
+            child: Text(l10n.t('rerollPlayer')),
+          ),
+        ],
+      ),
     );
   }
 

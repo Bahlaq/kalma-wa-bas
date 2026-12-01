@@ -164,6 +164,20 @@ class MatchController extends ChangeNotifier with WidgetsBindingObserver {
     _apply((s) => E.resolveRound(s, null, 'skip'));
   }
 
+  /// Swap footballer during reveal/ready (before points).
+  String? rerollPlayer() {
+    if (match == null) return null;
+    if (match!.phase != 'reveal' && match!.phase != 'ready') return null;
+    try {
+      match = E.rerollPlayer(match!);
+      _persist();
+      notifyListeners();
+      return null;
+    } catch (e) {
+      return e.toString().replaceFirst('Bad state: ', '');
+    }
+  }
+
   void timeoutRound() {
     if (match?.phase != 'playing') return;
     _apply((s) => E.resolveRound(s, null, 'timeout'));

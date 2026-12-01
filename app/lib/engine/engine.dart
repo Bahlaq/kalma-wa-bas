@@ -117,6 +117,18 @@ MatchState nextRound(MatchState previous, {bool replace = false}) {
   return state;
 }
 
+/// Swap the current footballer before the round is scored (reveal / ready).
+MatchState rerollPlayer(MatchState previous) {
+  if (previous.phase != 'reveal' && previous.phase != 'ready') {
+    return previous.copy();
+  }
+  if (previous.current == null) return previous.copy();
+  if (previous.cursor >= previous.deck.length) {
+    throw StateError('errNoMorePlayers');
+  }
+  return nextRound(previous, replace: true);
+}
+
 MatchState markSeen(MatchState previous) {
   final state = previous.copy();
   if (state.phase == 'reveal' && state.current != null) {
