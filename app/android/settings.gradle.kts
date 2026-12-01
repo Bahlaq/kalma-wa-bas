@@ -19,8 +19,10 @@ pluginManagement {
 
 plugins {
     id("dev.flutter.flutter-plugin-loader") version "1.0.0"
-    id("com.android.application") version "9.3.1" apply false
-    id("org.jetbrains.kotlin.android") version "2.4.20" apply false
+    // Flutter 3.38 on Codemagic: AGP 9 + built-in Kotlin needs Flutter 3.44+.
+    // Stay on AGP 8 + explicit kotlin-android until the CI Flutter version is bumped.
+    id("com.android.application") version "8.11.1" apply false
+    id("org.jetbrains.kotlin.android") version "2.1.0" apply false
 }
 
 include(":app")
