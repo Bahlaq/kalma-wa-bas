@@ -12,6 +12,7 @@ import '../widgets/match_notebook.dart';
 import '../widgets/pass_phone_banner.dart';
 import '../widgets/player_meta_badge.dart';
 import '../widgets/player_portrait.dart';
+import '../widgets/role_board.dart';
 import '../widgets/scoreboard.dart';
 import '../widgets/secret_card.dart';
 
@@ -125,10 +126,47 @@ class _MatchScreenState extends State<MatchScreen> {
       children: [
         Row(
           children: [
-            _pill('1 ${E.cluePerson(match, 0)}', step == 0, step > 0),
+            _pill(
+              l10n.t('seerPill', {
+                'n': '1',
+                'name': E.cluePerson(match, 0),
+              }),
+              step == 0,
+              step > 0 || match.current!.seen[0],
+            ),
             const SizedBox(width: 8),
-            _pill('2 ${E.cluePerson(match, 1)}', step == 1, false),
+            _pill(
+              l10n.t('seerPill', {
+                'n': '2',
+                'name': E.cluePerson(match, 1),
+              }),
+              step == 1,
+              match.current!.seen[1],
+            ),
           ],
+        ),
+        const SizedBox(height: 10),
+        Container(
+          width: double.infinity,
+          padding: const EdgeInsets.all(12),
+          decoration: BoxDecoration(
+            color: Usa94Colors.surface,
+            borderRadius: BorderRadius.circular(12),
+            border: Border.all(color: Usa94Colors.line),
+          ),
+          child: Text(
+            l10n.t('revealRolesHint', {
+              'seer': clue,
+              'guesser': guess,
+              'team': team.name,
+            }),
+            style: const TextStyle(
+              color: Usa94Colors.muted,
+              height: 1.5,
+              fontWeight: FontWeight.w600,
+              fontSize: 13,
+            ),
+          ),
         ),
         const SizedBox(height: 16),
         if (!_phoneReady)
@@ -222,20 +260,19 @@ class _MatchScreenState extends State<MatchScreen> {
 
   Widget _ready(MatchState match, MatchController ctrl) {
     final l10n = context.l10n;
-    final starter = match.config.teams[match.current!.turn].name;
     return Column(
       children: [
         Container(
-          width: 72,
-          height: 72,
+          width: 64,
+          height: 64,
           decoration: BoxDecoration(
             shape: BoxShape.circle,
-            color: Usa94Colors.royal.withValues(alpha: 0.25),
+            color: Usa94Colors.lime.withValues(alpha: 0.15),
             border: Border.all(color: Usa94Colors.lime.withValues(alpha: 0.45)),
           ),
-          child: const Icon(Icons.sports, color: Usa94Colors.lime, size: 36),
+          child: const Icon(Icons.check, color: Usa94Colors.lime, size: 34),
         ),
-        const SizedBox(height: 14),
+        const SizedBox(height: 12),
         Text(
           l10n.t('secretShared'),
           style: const TextStyle(
@@ -255,55 +292,28 @@ class _MatchScreenState extends State<MatchScreen> {
           style: const TextStyle(color: Usa94Colors.muted, height: 1.6),
         ),
         const SizedBox(height: 18),
-        ...List.generate(2, (i) {
-          final accent = i == 0 ? Usa94Colors.royal : Usa94Colors.red;
-          return Container(
-            margin: const EdgeInsets.only(bottom: 10),
-            padding: const EdgeInsets.all(14),
-            decoration: BoxDecoration(
-              color: Usa94Colors.paper,
-              borderRadius: BorderRadius.circular(14),
-              border: Border.all(color: accent.withValues(alpha: 0.45)),
-            ),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  match.config.teams[i].name,
-                  style: TextStyle(
-                    color: i == 0 ? Usa94Colors.lime : Usa94Colors.red,
-                    fontWeight: FontWeight.w800,
-                  ),
-                ),
-                const SizedBox(height: 4),
-                Text(l10n.t('givesClue', {'name': E.cluePerson(match, i)})),
-                Text(l10n.t('guesses', {'name': E.guessPerson(match, i)})),
-              ],
-            ),
-          );
-        }),
-        Text(
-          match.config.seconds == 0
-              ? l10n.t('noTimerStart', {'name': starter})
-              : l10n.t('timerStart', {
-                  'n': '${match.config.seconds}',
-                  'name': starter,
-                }),
-          style: const TextStyle(fontWeight: FontWeight.w700),
-        ),
+        RoleBoard(match: match, showTurnBadge: true),
+        const SizedBox(height: 12),
+        RoundMetaBar(match: match),
         const SizedBox(height: 16),
         SizedBox(
           width: double.infinity,
-          child: ElevatedButton(
+          child: ElevatedButton.icon(
             onPressed: ctrl.startRound,
-            child: Text(l10n.t('startRound')),
+            icon: const Icon(Icons.play_arrow),
+            label: Text(l10n.t('startRound')),
           ),
         ),
+        const SizedBox(height: 8),
+        Text(
+          l10n.t('turnHelp'),
+          textAlign: TextAlign.center,
+          style: const TextStyle(color: Usa94Colors.muted, fontSize: 12, height: 1.5),
+        ),
         const SizedBox(height: 10),
-        OutlinedButton.icon(
+        TextButton(
           onPressed: () => _confirmReroll(context, ctrl),
-          icon: const Icon(Icons.shuffle),
-          label: Text(l10n.t('rerollPlayer')),
+          child: Text(l10n.t('rerollPlayer')),
         ),
       ],
     );
@@ -389,6 +399,8 @@ class _MatchScreenState extends State<MatchScreen> {
             ),
           )
         else ...[
+          RoleBoard(match: match, showTurnBadge: true, compact: true),
+          const SizedBox(height: 12),
           Container(
             padding: const EdgeInsets.all(18),
             decoration: BoxDecoration(
@@ -407,7 +419,19 @@ class _MatchScreenState extends State<MatchScreen> {
                     fontSize: 22,
                   ),
                 ),
-                const SizedBox(height: 10),
+                const SizedBox(height: 6),
+                Text(
+                  l10n.t('currentTurnDetail', {
+                    'clue': E.cluePerson(match, c.turn),
+                    'guess': E.guessPerson(match, c.turn),
+                  }),
+                  style: const TextStyle(
+                    color: Usa94Colors.muted,
+                    height: 1.5,
+                    fontWeight: FontWeight.w600,
+                  ),
+                ),
+                const SizedBox(height: 14),
                 Text(
                   l10n.t('saysOneWord', {'name': E.cluePerson(match, c.turn)}),
                   style: const TextStyle(
@@ -433,7 +457,7 @@ class _MatchScreenState extends State<MatchScreen> {
                 const SizedBox(height: 10),
                 SizedBox(
                   width: double.infinity,
-                  child: OutlinedButton(
+                  child: OutlinedButton.icon(
                     onPressed: () {
                       final err = ctrl.addHint(_hintCtrl.text);
                       setState(() {
@@ -441,7 +465,8 @@ class _MatchScreenState extends State<MatchScreen> {
                         if (err == null) _hintCtrl.clear();
                       });
                     },
-                    child: Text(l10n.t('switchTurn')),
+                    icon: const Icon(Icons.swap_horiz),
+                    label: Text(l10n.t('switchTurn')),
                   ),
                 ),
               ],
@@ -476,8 +501,11 @@ class _MatchScreenState extends State<MatchScreen> {
               ),
               onPressed: () => ctrl.award(0),
               child: Text(
-                l10n.t('pointFor', {'name': match.config.teams[0].name}),
-                style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w800),
+                l10n.t('pointForGuesser', {
+                  'team': match.config.teams[0].name,
+                  'name': E.guessPerson(match, 0),
+                }),
+                style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w800),
               ),
             ),
           ),
@@ -491,8 +519,11 @@ class _MatchScreenState extends State<MatchScreen> {
               ),
               onPressed: () => ctrl.award(1),
               child: Text(
-                l10n.t('pointFor', {'name': match.config.teams[1].name}),
-                style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w800),
+                l10n.t('pointForGuesser', {
+                  'team': match.config.teams[1].name,
+                  'name': E.guessPerson(match, 1),
+                }),
+                style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w800),
               ),
             ),
           ),
